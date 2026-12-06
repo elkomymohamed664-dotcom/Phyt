@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المعمل الافتراضي للعقاقير · Virtual Pharmacognosy Lab</title>
+<meta name="description" content="معمل عقاقير افتراضي بميكروسكوب ضوئي: افحص 6 عينات نباتية، حدّد العناصر التشخيصية، واختبر نفسك في التعرف العملي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07130d; --bg2:#0a1f16; --panel:#0f2a1e; --panel2:#123524; --line:#1e4d36;
+  --txt:#eef7f0; --muted:#a7c4b2; --accent:#f2b705; --accent2:#34d399; --accent3:#7dd3a8;
+  --danger:#f87171; --radius:18px; --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#14532d55,transparent),radial-gradient(900px 500px at 0% 10%,#f2b70514,transparent),var(--bg);color:var(--txt);font-family:'Cairo',system-ui,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:#07130de6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem}
+.logo-badge{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#14532d,#0f2a1e);border:1px solid var(--line);display:grid;place-items:center}
+.nav-links{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+.nav-links a{padding:8px 14px;border-radius:999px;color:var(--muted);font-weight:700;font-size:.92rem}
+.nav-links a:hover{background:var(--panel);color:var(--txt)}
+.progress-pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:800;color:var(--accent3)}
+.hero{padding:64px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#f2b7051a;border:1px solid #f2b70555;color:var(--accent);padding:6px 14px;border-radius:999px;font-weight:800;font-size:.85rem}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.25;margin:18px 0 14px;font-weight:900}
+h1 em{font-style:normal;color:var(--accent2)}
+.lead{color:var(--muted);font-size:1.08rem;max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:13px 22px;font-weight:900;font-size:1rem;transition:.2s}
+.btn-primary{background:linear-gradient(135deg,#f2b705,#d97706);color:#1a1200;box-shadow:0 10px 30px #f2b70533}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--panel);color:var(--txt);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--panel2)}
+.btn-sm{padding:9px 16px;font-size:.9rem;border-radius:11px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-size:1.7rem;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.85rem;font-weight:700}
+.scope-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow)}
+.scope-view{border-radius:50%;width:min(320px,80vw);aspect-ratio:1;margin:6px auto;background:radial-gradient(circle at 35% 30%,#fef9c3,#fde68a 30%,#a3e635 55%,#14532d 100%);position:relative;overflow:hidden;border:10px solid #1f2937;box-shadow:inset 0 0 60px #0009,0 20px 40px #0008}
+.scope-view::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 55%,#000a)}
+.scope-caption{text-align:center;color:var(--muted);font-weight:700;font-size:.9rem;margin-top:12px}
+section{padding:52px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sec-head h2{margin:0;font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900}
+.sec-head p{margin:6px 0 0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step-num{font-size:2.2rem;font-weight:900;color:#f2b70533;line-height:1}
+.step h3{margin:10px 0 6px}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.9rem}
+.chip.active{background:var(--accent);color:#1a1200;border-color:var(--accent)}
+.search{background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 16px;font-family:inherit;font-size:.95rem;min-width:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#2f7a52}
+.card-thumb{height:190px;position:relative;background:#0b2418}
+.card-thumb canvas{width:100%;height:100%;display:block;object-fit:cover}
+.card-tag{position:absolute;top:12px;inset-inline-start:12px;background:#000c;color:#fff;border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:800}
+.card-body{padding:18px}
+.card-body h3{margin:0 0 2px;font-size:1.25rem}
+.latin{font-family:'Amiri',serif;font-style:italic;color:var(--accent3);font-size:.95rem}
+.meta{color:var(--muted);font-size:.88rem;margin:8px 0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tag{background:#ffffff10;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.78rem;color:var(--muted)}
+.bar{height:8px;background:#0006;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:99px;transition:.4s}
+.bar-label{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);font-weight:700}
+.card-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.lab-grid{display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.panel h3{margin:0 0 12px;font-size:1.05rem}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:800;font-size:.88rem;color:var(--muted);margin-bottom:6px}
+.field select,.field input[type=range]{width:100%}
+.field select{background:var(--bg2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font-family:inherit}
+input[type=range]{accent-color:var(--accent)}
+.obj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.obj{background:var(--bg2);border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:10px 4px;font-weight:900;text-align:center}
+.obj small{display:block;font-weight:700;font-size:.72rem}
+.obj.active{background:var(--accent);color:#1a1200;border-color:var(--accent)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:180px;margin:0 auto}
+.pad button{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px;font-size:1rem}
+.pad button:hover{background:var(--panel2)}
+.toggle-row{display:flex;gap:14px;flex-wrap:wrap}
+.toggle-row label{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.9rem;color:var(--muted)}
+.viewport-wrap{background:#020a05;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.viewport-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--panel);flex-wrap:wrap;gap:8px}
+.viewport-head b{font-size:.95rem}
+.viewport{position:relative;height:480px;overflow:hidden;background:#0b2418;cursor:grab;touch-action:none}
+.viewport:active{cursor:grabbing}
+.stage{position:absolute;top:0;left:0;width:800px;height:600px;transform-origin:0 0}
+.stage canvas{width:800px;height:600px;display:block}
+.hotspot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #fff;background:#f2b705cc;color:#1a1200;font-weight:900;font-size:.8rem;display:grid;place-items:center;box-shadow:0 4px 14px #000a;transition:.2s;z-index:3}
+.hotspot:hover{transform:scale(1.2)}
+.hotspot.done{background:var(--accent2);color:#052e16}
+.hotspot.selected{outline:3px solid #fff;outline-offset:2px;transform:scale(1.25)}
+.hotspot .tip{position:absolute;bottom:120%;inset-inline-start:50%;transform:translateX(50%);background:#000e;color:#fff;padding:4px 10px;border-radius:8px;font-size:.75rem;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+.hotspot:hover .tip{opacity:1}
+.scale-bar{position:absolute;bottom:16px;inset-inline-start:16px;background:#000b;border-radius:10px;padding:8px 14px;font-weight:800;font-size:.85rem;z-index:4}
+.scale-line{height:4px;background:#fff;border-radius:2px;margin-top:4px}
+.hint{background:var(--panel);padding:10px 16px;color:var(--muted);font-size:.85rem;text-align:center;border-top:1px solid var(--line)}
+.info-panel{margin-top:16px;background:linear-gradient(135deg,#123524,#0f2a1e);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.info-panel h3{margin:0 0 4px;font-size:1.3rem}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
+.info-grid div{background:#0004;border-radius:12px;padding:12px}
+.info-grid span{display:block;color:var(--muted);font-size:.78rem;font-weight:800}
+.cat-badge{display:inline-block;background:#f2b70522;border:1px solid #f2b70566;color:var(--accent);border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:800}
+.atlas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.atlas-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:start;color:var(--txt);transition:.2s;width:100%}
+.atlas-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.atlas-card h4{margin:8px 0 2px;font-size:1rem}
+.atlas-card .latin{font-size:.85rem}
+.atlas-card p{color:var(--muted);font-size:.85rem;margin:8px 0 0}
+.quiz-grid{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}
+.score-cards{display:grid;gap:10px}
+.score{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.score b{display:block;font-size:1.6rem}
+.score span{color:var(--muted);font-size:.85rem;font-weight:700}
+.quiz-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.quiz-crop{width:100%;max-width:340px;aspect-ratio:1;border-radius:16px;border:1px solid var(--line);display:block;margin:0 auto 16px;background:#0b2418}
+.options{display:grid;gap:10px;margin-top:14px}
+.option{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px 16px;text-align:start;font-weight:800;font-size:.98rem}
+.option:hover{border-color:var(--accent)}
+.option.correct{background:#14532d;border-color:var(--accent2)}
+.option.wrong{background:#450a0a;border-color:var(--danger)}
+.feedback{border-radius:12px;padding:14px;margin-top:14px;font-weight:700;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:#14532d55;border:1px solid var(--accent2)}
+.feedback.no{background:#450a0a55;border:1px solid var(--danger)}
+.note{background:#f2b70512;border:1px solid #f2b70544;border-radius:var(--radius);padding:20px;color:#fde68a}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem;text-align:center}
+dialog{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:20px;max-width:560px;width:92vw;padding:0}
+dialog::backdrop{background:#000c}
+.dialog-body{padding:24px}
+.dialog-body h3{margin:0 0 4px;font-size:1.4rem}
+.close-x{float:left;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;width:36px;height:36px;font-size:1.1rem}
+@media(max-width:900px){.hero-grid,.lab-grid,.quiz-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.viewport{height:360px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#top"><span class="logo-badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22V10M12 10C12 5 8 2 3 2c0 6 3 9 9 8ZM12 10c0-5 4-8 9-8 0 6-3 9-9 8Z" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/></svg></span> Phyt · المعمل الافتراضي للعقاقير</a>
+  <nav class="nav-links">
+    <a href="#samples">العينات</a><a href="#lab">الميكروسكوب</a><a href="#atlas">الأطلس</a><a href="#quiz">الاختبار</a>
+  </nav>
+  <span class="progress-pill" id="navProgress">التقدم 0%</span>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <span class="badge">محاكاة مجهرية · <span id="heroSamples">6</span> عينات · <span id="heroElements">42</span> عنصر تشخيصي</span>
+      <h1>افحص العينة <em>كأنك قاعد في المعمل</em></h1>
+      <p class="lead">معمل عقاقير افتراضي بميكروسكوب ضوئي: حرّك الشريحة، غيّر التكبير من 4× لـ 100×، اضبط التركيز والإضاءة، ثم <b>حدّد العناصر التشخيصية</b> بنفسك واعرف وظيفتها وأهميتها.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#lab">افتح الميكروسكوب</a>
+        <a class="btn btn-ghost" href="#samples">استعرض مكتبة العينات</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statSamples">6</b><span>عينات نباتية</span></div>
+        <div class="stat"><b id="statElements">42</b><span>عنصر تشخيصي</span></div>
+        <div class="stat"><b>4</b><span>مستويات تكبير</span></div>
+        <div class="stat"><b id="statDone">0</b><span>عنصر حدّدته</span></div>
+      </div>
+    </div>
+    <div class="scope-card">
+      <svg viewBox="0 0 320 240" width="100%" aria-hidden="true">
+        <rect x="150" y="18" width="52" height="120" rx="14" fill="#1f2937" stroke="#374151"/>
+        <rect x="162" y="34" width="28" height="70" rx="8" fill="#111827"/>
+        <circle cx="176" cy="150" r="26" fill="#f2b705" stroke="#92400e" stroke-width="4"/>
+        <rect x="60" y="150" width="230" height="16" rx="8" fill="#374151"/>
+        <rect x="120" y="166" width="110" height="14" rx="7" fill="#1f2937"/>
+        <circle cx="90" cy="110" r="34" fill="none" stroke="#34d399" stroke-width="6"/>
+        <circle cx="90" cy="110" r="34" fill="none" stroke="#f2b705" stroke-width="6" stroke-dasharray="40 180"/>
+        <path d="M90 144v30M70 174h40" stroke="#9ca3af" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="255" cy="60" r="10" fill="#34d399"/><circle cx="275" cy="90" r="7" fill="#f2b705"/><circle cx="240" cy="100" r="6" fill="#7dd3a8"/>
+      </svg>
+      <div class="scope-view" aria-hidden="true"></div>
+      <p class="scope-caption">عدسة 40× · مجال الرؤية 100 µm · جرّب التكبير والتركيز بنفسك بالأسفل</p>
+    </div>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <div class="sec-head"><div><h2>إزاي تشتغل؟</h2><p>ثلاث خطوات من اختيار العينة لحد ما تثبّت التعرف عليها.</p></div></div>
+  <div class="steps">
+    <div class="step"><div class="step-num">01</div><h3>اختر العينة</h3><p>من مكتبة العقاقير: وريقات، أوراق، ريزومات، أو براعم — كل عينة بقطاعها والصبغة المناسبة.</p></div>
+    <div class="step"><div class="step-num">02</div><h3>افحص تحت الميكروسكوب</h3><p>حرّك الشريحة، كبّر من 4× لـ 100×، واضبط التركيز والإضاءة حتى تظهر التفاصيل.</p></div>
+    <div class="step"><div class="step-num">03</div><h3>حدّد العناصر</h3><p>اضغط على أي عنصر تشخيصي لتعرف اسمه، تركيبه، وقيمته في التعرف على العينة.</p></div>
+  </div>
+</div></section>
+
+<section id="samples"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>مكتبة العينات النباتية</h2><p>6 عقاقير طبية، كل واحدة بعناصرها التشخيصية وقطاعها الخاص.</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <input class="search" id="sampleSearch" type="search" placeholder="ابحث باسم العينة أو الاسم العلمي...">
+      <div class="chips" id="sampleFilters">
+        <button class="chip active" data-f="all">الكل</button>
+        <button class="chip" data-f="leaf">أوراق</button>
+        <button class="chip" data-f="powder">مساحيق</button>
+      </div>
+    </div>
+  </div>
+  <div class="grid" id="sampleGrid"></div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <div class="sec-head"><div><h2>الميكروسكوب الضوئي</h2><p>اسحب لتحريك الشريحة · بكرة الماوس للتكبير · اضغط على عنصر لتحديده</p></div></div>
+  <div class="lab-grid">
+    <aside class="panel">
+      <div class="field"><label for="sampleSelect">العينة</label><select id="sampleSelect"></select></div>
+      <div class="field"><label>العدسة (التكبير)</label>
+        <div class="obj-grid" id="objGrid">
+          <button class="obj" data-mag="1">4×<small>مسح</small></button>
+          <button class="obj" data-mag="1.7">10×<small>منخفض</small></button>
+          <button class="obj active" data-mag="2.7">40×<small>عالي</small></button>
+          <button class="obj" data-mag="4.2">100×<small>غمر زيتي</small></button>
+        </div>
+      </div>
+      <div class="field"><label>التكبير الرقمي: <span id="digitalVal">1.0×</span></label><input type="range" id="digitalZoom" min="1" max="3" step="0.1" value="1"></div>
+      <div class="field"><label>التركيز: <span id="focusVal">50</span> <span style="color:var(--accent3)">(أفضل تركيز عند <span id="bestFocusVal">50</span>)</span></label>
+        <input type="range" id="focusRange" min="0" max="100" value="50">
+        <button class="btn btn-ghost btn-sm" id="bestFocusBtn" style="margin-top:8px">ضبط على أفضل تركيز</button>
+      </div>
+      <div class="field"><label>شدة الإضاءة: <span id="illumVal">70%</span></label><input type="range" id="illumRange" min="10" max="100" value="70"></div>
+      <div class="field"><label>تحريك المسرح</label>
+        <div class="pad">
+          <button data-dx="-30" data-dy="-30">↖</button><button data-dx="0" data-dy="-30">↑</button><button data-dx="30" data-dy="-30">↗</button>
+          <button data-dx="-30" data-dy="0">←</button><button data-dx="0" data-dy="0">⊙</button><button data-dx="30" data-dy="0">→</button>
+          <button data-dx="-30" data-dy="30">↙</button><button data-dx="0" data-dy="30">↓</button><button data-dx="30" data-dy="30">↘</button>
+        </div>
+      </div>
+      <div class="toggle-row">
+        <label><input type="checkbox" id="showLabels" checked> إظهار التسميات</label>
+        <label><input type="checkbox" id="showArtefacts" checked> إظهار عيوب التحضير</label>
+      </div>
+      <p style="color:var(--muted);font-size:.85rem;margin:14px 0 0" id="prepInfo"></p>
+    </aside>
+    <div>
+      <div class="viewport-wrap">
+        <div class="viewport-head"><b id="vpTitle">—</b><span id="vpMag" style="color:var(--accent);font-weight:900">40×</span></div>
+        <div class="viewport" id="viewport">
+          <div class="stage" id="stage"><canvas id="stageCanvas" width="800" height="600"></canvas><div id="hotspots"></div></div>
+          <div class="scale-bar"><span id="scaleLabel">100 µm</span><div class="scale-line" id="scaleLine" style="width:90px"></div></div>
+        </div>
+        <div class="hint">اسحب داخل المجال لتحريك الشريحة · عجلة الماوس للتكبير الرقمي · النقاط الصفراء عناصر تشخيصية — اضغط عليها</div>
+      </div>
+      <div class="info-panel" id="infoPanel">
+        <span class="cat-badge">لم تُحدَّد عينة بعد</span>
+        <h3 style="margin-top:10px">اضغط على أي عنصر في مجال الرؤية</h3>
+        <p style="color:var(--muted);margin:6px 0 0">كل نقطة صفراء تمثّل عنصرًا تشخيصيًا حقيقيًا في العينة. اضغط عليها لقراءة اسمها ووظيفتها وقيمتها في التعرف.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="atlas"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>أطلس العناصر التشخيصية</h2><p>كل عنصر مقطوع من نفس الصورة المجهرية — اضغط عليه لتقرأ وظيفته التشخيصية.</p></div>
+    <div class="chips" id="atlasFilters"></div>
+  </div>
+  <div class="atlas-grid" id="atlasGrid"></div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <div class="sec-head"><div><h2>اختبار التعرف العملي</h2><p>أسئلة Spotter مولّدة من نفس الصور: عيّن العنصر، أو نسبة للعينة الصحيحة.</p></div></div>
+  <div class="quiz-grid">
+    <div class="score-cards">
+      <div class="score"><b id="qCorrect" style="color:var(--accent2)">0</b><span>صح</span></div>
+      <div class="score"><b id="qWrong" style="color:var(--danger)">0</b><span>خطأ</span></div>
+      <div class="score"><b id="qStreak" style="color:var(--accent)">0</b><span>متتالية</span></div>
+      <div class="score"><b id="qCount">سؤال —</b><span>رقم السؤال</span></div>
+      <button class="btn btn-primary" id="newQuizBtn">سؤال جديد</button>
+    </div>
+    <div class="quiz-card">
+      <p style="color:var(--muted);margin-top:0" id="quizPrompt">اضغط «سؤال جديد» للبدء.</p>
+      <canvas class="quiz-crop" id="quizCanvas" width="340" height="340" style="display:none"></canvas>
+      <div class="options" id="quizOptions"></div>
+      <div class="feedback" id="quizFeedback"></div>
+      <button class="btn btn-ghost" id="nextQuizBtn" style="margin-top:14px;display:none">السؤال التالي ←</button>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="note">
+  <b>ملاحظة علمية:</b> الصور المجهرية في هذا المعمل مولّدة بمحاكاة بصرية عالية الدقة لتمثيل الصورة الحقيقية تحت الميكروسكوب الضوئي — وليست صورًا لأشرطة أصلية من معمل الجامعة. استخدمها للتدريب على <b>التعرف على الأنماط</b>، وارجع دائمًا للشرائح المرجعية في الامتحان العملي.
+</div></div></section>
+</main>
+
+<footer><div class="wrap">Phyt · المعمل الافتراضي للعقاقير — Virtual Pharmacognosy Lab · للتدريب العملي على التعرف على العينات النباتية</div></footer>
+
+<dialog id="elDialog"><div class="dialog-body">
+  <button class="close-x" id="dialogClose" aria-label="إغلاق">×</button>
+  <span class="cat-badge" id="dCat"></span>
+  <h3 id="dName"></h3><div class="latin" id="dLatin"></div>
+  <p id="dDesc" style="color:var(--muted)"></p>
+  <div class="info-grid">
+    <div><span>العينة</span><b id="dSample"></b></div>
+    <div><span>القيمة التشخيصية</span><b id="dValue"></b></div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap">
+    <button class="btn btn-primary btn-sm" id="dGoto">افحص في الميكروسكوب</button>
+    <button class="btn btn-ghost btn-sm" id="dialogClose2">إغلاق</button>
+  </div>
+</div></dialog>
+
+<script>
+/* ============ DATA ============ */
+const CATS={fibres:'ألياف',crystals:'بلورات',trichomes:'شُعيرات',tissues:'أنسجة',epidermis:'بشرة',artefacts:'عيوب تحضير',stomata:'ثغور',starch:'نشا',vessels:'أوعية',secretions:'إفرازات'};
+const SAMPLES=[
+{id:'senna',name:'سنامكي',latin:'Senna alexandrina Mill.',family:'الفصيلة القيصرية',part:'الوريقات المجففة',kind:'leaf',prep:'قطاع عرضي في الورقة (T.S.)',stain:'صبغة: أخضر سريع + سافرونين',best:50,
+ elements:[
+  {n:'حزمة ألياف محيطية ووعاء خشبي',l:'Pericyclic fibre bundle & xylem',c:'fibres',x:22,y:30,s:'fibre',d:'حزمة ألياف سميكة الجدر تحيط بالحزمة الوعائية، وتظهر مع وعاء خشبي كبير — علامة مميزة لورقة السنامكي في القطاع العرضي.',v:'عالية'},
+  {n:'بلورة عنقودية (Druse)',l:'Calcium oxalate druse',c:'crystals',x:62,y:24,s:'druse',d:'تجمع كروي من بلورات أكسالات الكالسيوم داخل خلية النسيج الإسفنجي، شكله العنقودي ثابت في السنامكي.',v:'عالية'},
+  {n:'بلورة منشورية',l:'Prismatic crystal',c:'crystals',x:78,y:52,s:'prism',d:'بلورة منشورية كبيرة مفردة في خلية النسيج العمادي، تختلف عن العنقودية في الشكل والحجم.',v:'متوسطة'},
+  {n:'شعيرة وارتية منحنية',l:'Warty non-glandular trichome',c:'trichomes',x:40,y:16,s:'trichome',d:'شعيرة غير غدية قصيرة منحنية، جدارها الخارجي وارتي (مغطى بنتوءات)، تنشأ من البشرة العليا.',v:'عالية'},
+  {n:'نسيج عمادي',l:'Palisade mesophyll',c:'tissues',x:30,y:55,s:'palisade',d:'طبقة خلايا عمادية طويلة تحت البشرة العليا مباشرة، غنية بالكلوروفيل — أساس عملية التمثيل الضوئي في الورقة.',v:'متوسطة'},
+  {n:'بشرة عليا وكيوتين',l:'Upper epidermis & cuticle',c:'epidermis',x:55,y:10,s:'epidermis',d:'طبقة بشرة عليا مستوية الجدر مغطاة بكيوتين سميك يحمي الورقة من فقد الماء.',v:'متوسطة'},
+  {n:'نسيج إسفنجي وفواصل هوائية',l:'Spongy mesophyll & air spaces',c:'tissues',x:68,y:74,s:'spongy',d:'نسيج إسفنجي فضفاض أسفل الورقة به فواصل هوائية كبيرة لتبادل الغازات.',v:'منخفضة'},
+  {n:'فقاعة هواء (عارض تحضيري)',l:'Air bubble artefact',c:'artefacts',x:85,y:82,s:'bubble',d:'فقاعة هواء محبوسة أثناء التحضير — ليست عنصرًا نباتيًا، لكن يجب تمييزها حتى لا تُخطئ في التعرف.',v:'تنبيه'}]},
+{id:'datura',name:'داتورة',latin:'Datura stramonium L.',family:'الفصيلة الباذنجانية',part:'الأوراق المجففة',kind:'leaf',prep:'قطاع عرضي في الورقة (T.S.)',stain:'صبغة: أخضر سريع + سافرونين',best:55,
+ elements:[
+  {n:'ثغر شاذ (Anomocytic)',l:'Anomocytic stoma',c:'stomata',x:35,y:38,s:'stoma',d:'ثغر محاط بخلايا مساعدة غير مميزة الشكل (شاذ) — النمط السائد في الفصيلة الباذنجانية.',v:'عالية'},
+  {n:'جدر بشرة متعرجة',l:'Sinuous epidermal walls',c:'epidermis',x:60,y:18,s:'epidermis',d:'جدر الخلايا البشرية متعرجة بشدة في المنظر السطحي، علامة واضحة لأوراق الداتورة.',v:'عالية'},
+  {n:'شعيرة طويلة غير غدية',l:'Long non-glandular trichome',c:'trichomes',x:24,y:62,s:'trichome',d:'شعيرة طويلة رفيعة غير غدية على سطح الورقة، جدارها أملس.',v:'متوسطة'},
+  {n:'شعيرة غدية ناديّة',l:'Clavate glandular trichome',c:'trichomes',x:74,y:44,s:'glandular',d:'شعيرة غدية قصيرة تنتهي برأس نادٍ (Clavate) إفرازي — مرتبطة بالرائحة المميزة للداتورة.',v:'عالية'},
+  {n:'نسيج عمادي',l:'Palisade tissue',c:'tissues',x:48,y:70,s:'palisade',d:'طبقة عمادية واحدة أسفل البشرة العليا في ورقة الداتورة.',v:'منخفضة'},
+  {n:'بلورات رملية (Microsphenoidal)',l:'Microsphenoidal sandy crystals',c:'crystals',x:82,y:78,s:'micro',d:'بلورات صغيرة جدًا تشبه حبيبات الرمل تملأ خلايا النسيج — مميزة للباذنجانيات.',v:'عالية'}]},
+{id:'digitalis',name:'دِيجِيتالِيس (قفاز الثعلب)',latin:'Digitalis purpurea L.',family:'الفصيلة الحمحمية',part:'الأوراق المجففة',kind:'leaf',prep:'قطاع عرضي في الورقة (T.S.)',stain:'صبغة: أخضر سريع + سافرونين',best:45,
+ elements:[
+  {n:'شعيرة طويلة متعددة الخلايا وارتية',l:'Long septate warty trichome',c:'trichomes',x:28,y:26,s:'trichome',d:'شعيرة طويلة مقسمة إلى خلايا متعددة (Septate) جدارها وارتي — العلامة الأشهر للديجيتاليس.',v:'عالية جدًا'},
+  {n:'شعيرة غدية صغيرة',l:'Small glandular trichome',c:'trichomes',x:66,y:20,s:'glandular',d:'شعيرة غدية صغيرة برأس كروي، تظهر بجانب الشعيرات الطويلة.',v:'متوسطة'},
+  {n:'بشرة عليا وكيوتين',l:'Upper epidermis & cuticle',c:'epidermis',x:50,y:10,s:'epidermis',d:'بشرة عليا بكيوتين رقيق نسبيًا في ورقة الديجيتاليس.',v:'منخفضة'},
+  {n:'نسيج عمادي مزدوج الطبقة',l:'Bi-stratified palisade',c:'tissues',x:38,y:52,s:'palisade',d:'نسيج عمادي من طبقتين — صفة تشخيصية مهمة تميز الديجيتاليس عن غيرها.',v:'عالية'},
+  {n:'نسيج إسفنجي',l:'Spongy mesophyll',c:'tissues',x:70,y:68,s:'spongy',d:'نسيج إسفنجي أسفل الورقة بفواصل هوائية متوسطة.',v:'منخفضة'},
+  {n:'تجمعات بلورات أكسالات الكالسيوم',l:'Ca-oxalate crystal aggregates',c:'crystals',x:84,y:40,s:'druse',d:'تجمعات بلورية داخل خلايا النسيج الإسفنجي.',v:'متوسطة'},
+  {n:'ثغر في البشرة السفلية',l:'Stoma on lower epidermis',c:'stomata',x:58,y:84,s:'stoma',d:'ثغور تقع أسفل الورقة فقط (Hypostomatic) — نمط ثابت في الديجيتاليس.',v:'متوسطة'}]},
+{id:'ginger',name:'زنجبيل',latin:'Zingiber officinale Roscoe',family:'الفصيلة الزنجبيلية',part:'الريزوم المجفف (مسحوق)',kind:'powder',prep:'مسحوق خام مرطب بالجلسرين',stain:'صبغة: محلول يود للنشا',best:60,
+ elements:[
+  {n:'حبيبة نشا مفردة + Hilum منزاح',l:'Simple starch grain, eccentric hilum',c:'starch',x:30,y:34,s:'starch',d:'حبيبة نشا بيضاوية كبيرة بنواة (Hilum) منزاحة عن المركز — العلامة الأولى لمسحوق الزنجبيل.',v:'عالية جدًا'},
+  {n:'حبيبة نشا مركبة',l:'Compound starch grain',c:'starch',x:62,y:58,s:'starch',d:'حبيبة مركبة من حبيبتين أو أكثر ملتصقتين، تظهر مع المفردة.',v:'متوسطة'},
+  {n:'وعاء خشبي حلزوني',l:'Spiral xylem vessel',c:'vessels',x:80,y:28,s:'vessel-spiral',d:'وعاء خشبي بسماكات حلزونية (Spiral) — يظهر في مسحوق الريزوم.',v:'عالية'},
+  {n:'وعاء شبكي/منقّر',l:'Reticulate / pitted vessel',c:'vessels',x:22,y:72,s:'vessel-pitted',d:'وعاء بسماكات شبكية أو منقّرة على الجدار.',v:'متوسطة'},
+  {n:'ألياف حاجزية سميكة',l:'Septate thick-walled fibres',c:'fibres',x:48,y:82,s:'fibre',d:'ألياف سميكة الجدر مقسمة بحواجز (Septate) — مميزة لمسحوق الزنجبيل.',v:'عالية'},
+  {n:'خلية زيتية راتنجية',l:'Oleoresin cell',c:'secretions',x:70,y:80,s:'oil',d:'خلية تحتوي زيتًا راتنجيًا أصفر — مصدر النكهة والرائحة الحارة للزنجبيل.',v:'متوسطة'}]},
+{id:'clove',name:'قرنفل',latin:'Syzygium aromaticum (L.) Merr. & L.M.Perry',family:'الفصيلة الآسية',part:'البراعم الزهرية المجففة (مسحوق)',kind:'powder',prep:'مسحوق خام مرطب بالجلسرين',stain:'صبغة: سودان III للزيوت',best:50,
+ elements:[
+  {n:'غدة زيتية شيزوجينية',l:'Schizogenous oil gland',c:'secretions',x:36,y:30,s:'oil',d:'غدة زيتية تتكون بالانشقاق (Schizogenous) تحتوي زيت الأوجينول — أساس رائحة القرنفل.',v:'عالية جدًا'},
+  {n:'بلورة روزيت (Rosette)',l:'Rosette cluster crystal',c:'crystals',x:64,y:22,s:'rosette',d:'بلورة روزيت: تجمع بلوري على شكل وردة من أكسالات الكالسيوم — علامة مميزة للقرنفل.',v:'عالية جدًا'},
+  {n:'بلورة روزيت أخرى!',l:'Rosette cluster crystal',c:'crystals',x:82,y:56,s:'rosette',d:'بلورة روزيت ثانية في نفس المسحوق — تكرار النمط يؤكد التعرف.',v:'عالية'},
+  {n:'ألياف متلجننة مدببة',l:'Lignified pointed fibres',c:'fibres',x:24,y:64,s:'fibre',d:'ألياف متلجننة (متصلبة باللجنين) تنتهي بطرف مدبب.',v:'متوسطة'},
+  {n:'أوعية حلزونية ومنقّرة',l:'Spiral & pitted vessels',c:'vessels',x:52,y:76,s:'vessel-spiral',d:'أوعية خشبية حلزونية ومنقّرة من أنسجة البرعم الزهري.',v:'متوسطة'},
+  {n:'حبيبات نشا صغيرة مركبة',l:'Small compound starch grains',c:'starch',x:72,y:84,s:'starch',d:'حبيبات نشا صغيرة مركبة — تختلف عن نشا الزنجبيل الكبير.',v:'متوسطة'},
+  {n:'بشرة الحامل (epidermis fragment)',l:'Hypanthium epidermis',c:'epidermis',x:14,y:44,s:'epidermis',d:'قطعة بشرة من حامل البرعم الزهري (Hypanthium) بثغور.',v:'منخفضة'}]},
+{id:'turmeric',name:'كركم',latin:'Curcuma longa L.',family:'الفصيلة الزنجبيلية',part:'الريزوم المجفف (مسحوق)',kind:'powder',prep:'مسحوق خام مرطب بالجلسرين',stain:'صبغة: محلول يود + ملاحظة اللون الأصفر',best:55,
+ elements:[
+  {n:'حبيبة نشا ضخمة غير منتظمة',l:'Large irregular starch grain',c:'starch',x:34,y:36,s:'starch',d:'حبيبة نشا ضخمة غير منتظمة الشكل — العلامة الأولى لمسحوق الكركم، أكبر من نشا الزنجبيل.',v:'عالية جدًا'},
+  {n:'حبيبات نشا صغيرة',l:'Small starch grains',c:'starch',x:66,y:60,s:'starch',d:'حبيبات نشا صغيرة مرافقة للحبيبة الضخمة.',v:'متوسطة'},
+  {n:'وعاء سلمي/شبكي',l:'Scalariform vessel',c:'vessels',x:82,y:30,s:'vessel-scalariform',d:'وعاء بسماكات سلمية (Scalariform) تشبه السلم — مميز للكركم.',v:'عالية'},
+  {n:'كتل راتنج/زيت صفراء',l:'Yellow oleoresin masses',c:'secretions',x:50,y:80,s:'oil',d:'كتل صفراء من الزيت الراتنجي المحتوي على الكركمين — يعطي المسحوق لونه الأصفر.',v:'عالية'},
+  {n:'خلايا فلينية (Cork) بسطحية',l:'Cork cells in surface view',c:'epidermis',x:20,y:66,s:'cork',d:'خلايا فلينية في منظر سطحي على شكل طوب — من قشرة الريزوم.',v:'متوسطة'},
+  {n:'ألياف رقيقة',l:'Slender fibres',c:'fibres',x:74,y:82,s:'fibre',d:'ألياف رقيقة الجدر من النسيج الأرضي للريزوم.',v:'منخفضة'}]}
+];
+const ALL_ELEMENTS=SAMPLES.flatMap(s=>s.elements.map(e=>({...e,sampleId:s.id,sampleName:s.name})));
+const totalElements=ALL_ELEMENTS.length;
+
+/* ============ HELPERS ============ */
+const $=id=>document.getElementById(id);
+function rng(seed){let t=seed;return()=>{t+=0x6D2B79F5;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296}}
+function hashStr(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
+
+/* ============ CANVAS DRAWING ============ */
+function drawSample(ctx,sample,W=800,H=600){
+  const R=rng(hashStr(sample.id));
+  ctx.clearRect(0,0,W,H);
+  if(sample.kind==='leaf'){
+    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#d9e8b8');g.addColorStop(.5,'#b7d18a');g.addColorStop(1,'#8fb573');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // palisade band
+    ctx.fillStyle='#7fb06955';ctx.fillRect(0,H*.18,W,H*.22);
+    for(let i=0;i<70;i++){const x=R()*W,y=H*.2+R()*H*.18;ctx.fillStyle=`rgba(46,125,50,${.12+R()*.2})`;ctx.fillRect(x,y,10+R()*14,26+R()*30)}
+    // spongy cells
+    for(let i=0;i<160;i++){const x=R()*W,y=H*.42+R()*H*.5,r=8+R()*22;ctx.beginPath();ctx.ellipse(x,y,r,r*.7,R()*3,0,7);ctx.fillStyle=`rgba(255,255,240,${.10+R()*.18})`;ctx.fill();ctx.strokeStyle='rgba(60,100,40,.25)';ctx.stroke()}
+    // epidermis lines
+    ctx.strokeStyle='#5b8c3e';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,H*.09);for(let x=0;x<=W;x+=40)ctx.lineTo(x,H*.09+Math.sin(x*.02)*6);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,H*.94);for(let x=0;x<=W;x+=40)ctx.lineTo(x,H*.94+Math.sin(x*.02)*6);ctx.stroke();
+    // veins
+    ctx.strokeStyle='rgba(90,140,60,.5)';ctx.lineWidth=3;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(R()*W,0);ctx.lineTo(R()*W,H);ctx.stroke()}
+  }else{
+    const g=ctx.createRadialGradient(W/2,H/2,50,W/2,H/2,W*.7);g.addColorStop(0,'#f5e6c8');g.addColorStop(1,'#d9b87c');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    for(let i=0;i<220;i++){const x=R()*W,y=R()*H;ctx.fillStyle=`rgba(160,120,60,${.05+R()*.12})`;ctx.beginPath();ctx.ellipse(x,y,4+R()*18,3+R()*10,R()*3,0,7);ctx.fill()}
+    for(let i=0;i<40;i++){ctx.strokeStyle=`rgba(120,85,40,${.15+R()*.2})`;ctx.lineWidth=1+R()*2;ctx.beginPath();const x=R()*W,y=R()*H;ctx.moveTo(x,y);ctx.lineTo(x+(R()-.5)*120,y+(R()-.5)*60);ctx.stroke()}
+  }
+  sample.elements.forEach(e=>drawElement(ctx,e,W,H,R));
+}
+function drawElement(ctx,e,W,H,R){
+  const x=e.x/100*W,y=e.y/100*H;ctx.save();ctx.translate(x,y);
+  const col={druse:'#f8fafc',prism:'#e2e8f0',rosette:'#f1f5f9',micro:'#e7e5e4',fibre:'#92400e',trichome:'#78350f',glandular:'#166534',stoma:'#14532d',epidermis:'#365314',palisade:'#15803d',spongy:'#65a30d',starch:'#fef3c7', 'vessel-spiral':'#b45309','vessel-pitted':'#b45309','vessel-scalariform':'#b45309',oil:'#facc15',bubble:'#e0f2fe',cork:'#a16207'}[e.s]||'#fff';
+  switch(e.s){
+    case 'druse':case 'rosette':case 'micro':{
+      const n=e.s==='micro'?26:14;ctx.strokeStyle=col;ctx.lineWidth=e.s==='micro'?1.5:2.5;
+      for(let i=0;i<n;i++){const a=i/n*Math.PI*2,r=e.s==='micro'?10+R()*14:16+R()*16;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);ctx.stroke();ctx.beginPath();ctx.arc(Math.cos(a)*r,Math.sin(a)*r,3,0,7);ctx.fillStyle=col;ctx.fill()}
+      ctx.beginPath();ctx.arc(0,0,6,0,7);ctx.fillStyle='#fff';ctx.fill();break}
+    case 'prism':ctx.fillStyle=col;ctx.strokeStyle='#64748b';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<6;i++){const a=i/6*Math.PI*2;const px=Math.cos(a)*22,py=Math.sin(a)*16;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-22,0);ctx.lineTo(22,0);ctx.moveTo(0,-16);ctx.lineTo(0,16);ctx.strokeStyle='#94a3b8';ctx.stroke();break;
+    case 'fibre':ctx.strokeStyle=col;ctx.lineWidth=3;for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(-34,i*5);ctx.quadraticCurveTo(0,i*7-4,34,i*3);ctx.stroke()}ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(-34,0);ctx.lineTo(-44,-5);ctx.lineTo(-44,5);ctx.fill();ctx.beginPath();ctx.moveTo(34,0);ctx.lineTo(44,-5);ctx.lineTo(44,5);ctx.fill();break;
+    case 'trichome':ctx.strokeStyle=col;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,18);ctx.quadraticCurveTo(6,-6,20,-26);ctx.stroke();ctx.strokeStyle='#d6a05a';ctx.lineWidth=2;for(let i=0;i<5;i++){const t=i/5;const px=2+t*16,py=14-t*34;ctx.beginPath();ctx.moveTo(px-4,py);ctx.lineTo(px+4,py);ctx.stroke()}break;
+    case 'glandular':ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,16);ctx.lineTo(4,-8);ctx.stroke();ctx.beginPath();ctx.arc(6,-14,9,0,7);ctx.fillStyle='#4ade80';ctx.fill();ctx.strokeStyle='#166534';ctx.stroke();break;
+    case 'stoma':ctx.fillStyle='#bbf7d0';ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(-9,0,10,16,.3,0,7);ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(9,0,10,16,-.3,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#052e16';ctx.beginPath();ctx.ellipse(0,0,4,12,0,0,7);ctx.fill();break;
+    case 'epidermis':ctx.strokeStyle=col;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-36,0);for(let i=0;i<=6;i++)ctx.lineTo(-36+i*12,Math.sin(i*1.4)*7);ctx.stroke();break;
+    case 'palisade':ctx.fillStyle='#22c55e88';ctx.strokeStyle='#166534';for(let i=-2;i<=2;i++){ctx.fillRect(i*11-4,-20,8,40);ctx.strokeRect(i*11-4,-20,8,40)}break;
+    case 'spongy':for(let i=0;i<6;i++){ctx.beginPath();ctx.ellipse((R()-.5)*44,(R()-.5)*30,9+R()*8,7+R()*6,R()*3,0,7);ctx.fillStyle='#a3e63566';ctx.fill();ctx.strokeStyle='#4d7c0f';ctx.stroke()}break;
+    case 'starch':ctx.fillStyle=col;ctx.strokeStyle='#b45309';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,26,19,.4,0,7);ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(0,0,17,12,.4,0,7);ctx.strokeStyle='#d97706';ctx.stroke();ctx.beginPath();ctx.arc(9,-4,3.5,0,7);ctx.fillStyle='#92400e';ctx.fill();break;
+    case 'vessel-spiral':ctx.fillStyle='#fde68a';ctx.strokeStyle='#92400e';ctx.lineWidth=2;ctx.fillRect(-14,-26,28,52);ctx.strokeRect(-14,-26,28,52);ctx.beginPath();for(let i=0;i<5;i++){ctx.moveTo(-14,-20+i*10);ctx.lineTo(14,-14+i*10)}ctx.stroke();break;
+    case 'vessel-pitted':ctx.fillStyle='#fde68a';ctx.strokeStyle='#92400e';ctx.fillRect(-14,-26,28,52);ctx.strokeRect(-14,-26,28,52);ctx.fillStyle='#92400e';for(let i=0;i<8;i++){ctx.beginPath();ctx.arc(-7+(i%2)*14,-18+Math.floor(i/2)*10,3,0,7);ctx.fill()}break;
+    case 'vessel-scalariform':ctx.fillStyle='#fde68a';ctx.strokeStyle='#92400e';ctx.fillRect(-14,-26,28,52);ctx.strokeRect(-14,-26,28,52);ctx.beginPath();for(let i=0;i<6;i++){ctx.moveTo(-14,-20+i*8);ctx.lineTo(14,-20+i*8)}ctx.stroke();break;
+    case 'oil':ctx.fillStyle='#facc1566';ctx.strokeStyle='#a16207';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,0,20,0,7);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,0,11,0,7);ctx.fillStyle='#fef08a';ctx.fill();break;
+    case 'bubble':ctx.strokeStyle='#0284c7';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,20,0,7);ctx.stroke();ctx.beginPath();ctx.arc(-6,-6,6,0,7);ctx.strokeStyle='#7dd3fc';ctx.stroke();break;
+    case 'cork':ctx.fillStyle='#fbbf2466';ctx.strokeStyle='#92400e';for(let r=0;r<3;r++)for(let c=0;c<3;c++){ctx.fillRect(-24+c*16,-18+r*12,14,10);ctx.strokeRect(-24+c*16,-18+r*12,14,10)}break;
+  }
+  ctx.restore();
+}
+
+/* ============ STATE & PROGRESS ============ */
+let progress={};try{progress=JSON.parse(localStorage.getItem('phyt-progress')||'{}')}catch(e){progress={}}
+function saveProgress(){localStorage.setItem('phyt-progress',JSON.stringify(progress))}
+function isDone(sampleId,elName){return (progress[sampleId]||[]).includes(elName)}
+function markDone(sampleId,elName){progress[sampleId]=progress[sampleId]||[];if(!progress[sampleId].includes(elName)){progress[sampleId].push(elName);saveProgress();updateProgressUI();renderSamples();renderHotspots()}}
+function updateProgressUI(){
+  const done=ALL_ELEMENTS.filter(e=>isDone(e.sampleId,e.n)).length;
+  $('statDone').textContent=done;$('navProgress').textContent=`التقدم ${Math.round(done/totalElements*100)}% · ${done}/${totalElements}`;
+}
+$('heroSamples').textContent=SAMPLES.length;$('heroElements').textContent=totalElements;$('statSamples').textContent=SAMPLES.length;$('statElements').textContent=totalElements;
+
+/* ============ SAMPLE LIBRARY ============ */
+let sampleFilter='all',sampleQuery='';
+$('sampleFilters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#sampleFilters .chip').forEach(c=>c.classList.remove('active'));b.classList.add('active');sampleFilter=b.dataset.f;renderSamples()});
+$('sampleSearch').addEventListener('input',e=>{sampleQuery=e.target.value.trim();renderSamples()});
+function renderSamples(){
+  const grid=$('sampleGrid');grid.innerHTML='';
+  SAMPLES.filter(s=>(sampleFilter==='all'||s.kind===sampleFilter)&&(!sampleQuery||s.name.includes(sampleQuery)||s.latin.toLowerCase().includes(sampleQuery.toLowerCase()))).forEach(s=>{
+    const done=s.elements.filter(e=>isDone(s.id,e.n)).length;
+    const card=document.createElement('article');card.className='card';
+    card.innerHTML=`<div class="card-thumb"><canvas width="640" height="380"></canvas><span class="card-tag">${s.kind==='leaf'?'T.S.':'POWDER'} · ${done}/${s.elements.length} عناصر</span></div>
+    <div class="card-body"><h3>${s.name}</h3><div class="latin">${s.latin}</div><p class="meta">${s.family} · ${s.part}</p>
+    <div class="tags">${s.elements.slice(0,3).map(e=>`<span class="tag">${e.n}</span>`).join('')}</div>
+    <div class="bar"><i style="width:${done/s.elements.length*100}%"></i></div><div class="bar-label"><span>تقدّم التعرف</span><span>${Math.round(done/s.elements.length*100)}%</span></div>
+    <div class="card-actions"><button class="btn btn-primary btn-sm" data-act="lab" data-id="${s.id}">افحص بالميكروسكوب</button><button class="btn btn-ghost btn-sm" data-act="atlas" data-id="${s.id}">الأطلس</button></div></div>`;
+    drawSample(card.querySelector('canvas').getContext('2d'),s,640,380);
+    grid.appendChild(card);
+  });
+  if(!grid.children.length)grid.innerHTML='<p style="color:var(--muted)">لا توجد عينات مطابقة للبحث.</p>';
+}
+$('sampleGrid').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  if(b.dataset.act==='lab'){loadSample(b.dataset.id);document.getElementById('lab').scrollIntoView({behavior:'smooth'})}
+  else{atlasSampleFilter=b.dataset.id;renderAtlas();document.getElementById('atlas').scrollIntoView({behavior:'smooth'})}
+});
+
+/* ============ MICROSCOPE ============ */
+const state={sampleId:'senna',mag:2.7,magLabel:'40×',digital:1,panX:0,panY:0,focus:50,illum:70,selected:null};
+const MAG_LABELS={'1':'4×','1.7':'10×','2.7':'40×','4.2':'100×'};
+const SCALE={'1':['200 µm',150],'1.7':['150 µm',120],'2.7':['100 µm',90],'4.2':['50 µm',70]};
+function currentSample(){return SAMPLES.find(s=>s.id===state.sampleId)}
+function loadSample(id){
+  state.sampleId=id;state.selected=null;state.panX=0;state.panY=0;
+  const s=currentSample();state.focus=s.best;$('focusRange').value=s.best;$('focusVal').textContent=s.best;$('bestFocusVal').textContent=s.best;
+  $('sampleSelect').value=id;$('vpTitle').textContent=`${s.name} — ${s.prep}`;$('prepInfo').textContent=`${s.family} · ${s.part} · ${s.stain}`;
+  drawSample($('stageCanvas').getContext('2d'),s,800,600);
+  renderHotspots();applyTransform();showPlaceholder();
+}
+function renderHotspots(){
+  const s=currentSample(),box=$('hotspots');box.innerHTML='';
+  s.elements.forEach((e,i)=>{
+    if(e.c==='artefacts'&&!$('showArtefacts').checked)return;
+    const b=document.createElement('button');b.className='hotspot'+(isDone(s.id,e.n)?' done':'')+(state.selected===e.n?' selected':'');
+    b.style.left=e.x+'%';b.style.top=e.y+'%';b.textContent=isDone(s.id,e.n)?'✓':(i+1);
+    b.innerHTML+=`<span class="tip">${e.n}</span>`;b.setAttribute('aria-label',e.n);
+    b.addEventListener('click',ev=>{ev.stopPropagation();selectElement(e)});
+    box.appendChild(b);
+  });
+}
+function applyTransform(){
+  const scale=state.mag*state.digital;
+  $('stage').style.transform=`translate(${state.panX}px,${state.panY}px) scale(${scale})`;
+  const blur=Math.abs(state.focus-currentSample().best)/12;
+  $('stageCanvas').style.filter=`blur(${blur.toFixed(1)}px) brightness(${(0.55+state.illum/100*0.75).toFixed(2)}) contrast(${1+Math.abs(state.focus-currentSample().best)/300})`;
+  $('vpMag').textContent=state.magLabel;
+  const sc=SCALE[String(state.mag)]||SCALE['2.7'];$('scaleLabel').textContent=sc[0];$('scaleLine').style.width=sc[1]/state.digital+'px';
+}
+function selectElement(e){
+  state.selected=e.n;markDone(state.sampleId,e.n);renderHotspots();
+  const s=currentSample();
+  $('infoPanel').innerHTML=`<span class="cat-badge">${CATS[e.c]}</span>
+  <h3 style="margin-top:10px">${e.n}</h3><div class="latin">${e.l}</div>
+  <p style="color:var(--muted)">${e.d}</p>
+  <div class="info-grid"><div><span>العينة</span><b>${s.name}</b></div><div><span>القيمة التشخيصية</span><b>${e.v}</b></div><div><span>الحالة</span><b style="color:var(--accent2)">تم التعرف عليها ✓</b></div></div>`;
+}
+function showPlaceholder(){
+  $('infoPanel').innerHTML=`<span class="cat-badge">لم تُحدَّد عينة بعد</span><h3 style="margin-top:10px">اضغط على أي عنصر في مجال الرؤية</h3><p style="color:var(--muted);margin:6px 0 0">كل نقطة صفراء تمثّل عنصرًا تشخيصيًا حقيقيًا في العينة. اضغط عليها لقراءة اسمها ووظيفتها وقيمتها في التعرف.</p>`;
+}
+$('sampleSelect').innerHTML=SAMPLES.map(s=>`<option value="${s.id}">${s.name} — ${s.latin}</option>`).join('');
+$('sampleSelect').addEventListener('change',e=>loadSample(e.target.value));
+$('objGrid').addEventListener('click',e=>{const b=e.target.closest('.obj');if(!b)return;document.querySelectorAll('.obj').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.mag=parseFloat(b.dataset.mag);state.magLabel=MAG_LABELS[b.dataset.mag];applyTransform()});
+$('digitalZoom').addEventListener('input',e=>{state.digital=parseFloat(e.target.value);$('digitalVal').textContent=state.digital.toFixed(1)+'×';applyTransform()});
+$('focusRange').addEventListener('input',e=>{state.focus=+e.target.value;$('focusVal').textContent=e.target.value;applyTransform()});
+$('bestFocusBtn').addEventListener('click',()=>{state.focus=currentSample().best;$('focusRange').value=state.focus;$('focusVal').textContent=state.focus;applyTransform()});
+$('illumRange').addEventListener('input',e=>{state.illum=+e.target.value;$('illumVal').textContent=e.target.value+'%';applyTransform()});
+$('showArtefacts').addEventListener('change',renderHotspots);
+$('showLabels').addEventListener('change',()=>{$('hotspots').style.display=$('showLabels').checked?'block':'none'});
+document.querySelector('.pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.panX+=+b.dataset.dx;state.panY+=+b.dataset.dy;applyTransform()});
+/* drag + wheel */
+(function(){
+  const vp=$('viewport');let drag=null;
+  vp.addEventListener('pointerdown',e=>{if(e.target.closest('.hotspot'))return;drag={x:e.clientX,y:e.clientY,px:state.panX,py:state.panY};vp.setPointerCapture(e.pointerId)});
+  vp.addEventListener('pointermove',e=>{if(!drag)return;state.panX=drag.px+(e.clientX-drag.x);state.panY=drag.py+(e.clientY-drag.y);applyTransform()});
+  vp.addEventListener('pointerup',()=>drag=null);
+  vp.addEventListener('wheel',e=>{e.preventDefault();state.digital=Math.min(3,Math.max(1,state.digital+(e.deltaY<0?.15:-.15)));$('digitalZoom').value=state.digital;$('digitalVal').textContent=state.digital.toFixed(1)+'×';applyTransform()},{passive:false});
+})();
+
+/* ============ ATLAS ============ */
+let atlasCat='all',atlasSampleFilter='all';
+(function(){
+  const f=$('atlasFilters');
+  f.innerHTML=`<button class="chip active" data-c="all">الكل (${totalElements})</button>`+Object.entries(CATS).map(([k,v])=>`<button class="chip" data-c="${k}">${v} (${ALL_ELEMENTS.filter(e=>e.c===k).length})</button>`).join('');
+  f.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));b.classList.add('active');atlasCat=b.dataset.c;renderAtlas()});
+})();
+function renderAtlas(){
+  const grid=$('atlasGrid');grid.innerHTML='';
+  ALL_ELEMENTS.filter(e=>(atlasCat==='all'||e.c===atlasCat)&&(atlasSampleFilter==='all'||e.sampleId===atlasSampleFilter)).forEach(e=>{
+    const b=document.createElement('button');b.className='atlas-card';
+    b.innerHTML=`<span class="cat-badge">${CATS[e.c]}</span><h4>${e.n}</h4><div class="latin">${e.l}</div><p>${e.d}</p><p style="color:var(--accent3);font-weight:800;margin-top:10px">${e.sampleName} · القيمة: ${e.v}</p>`;
+    b.addEventListener('click',()=>openDialog(e));grid.appendChild(b);
+  });
+  if(!grid.children.length)grid.innerHTML='<p style="color:var(--muted)">لا توجد عناصر في هذا التصنيف.</p>';
+}
+let dialogEl=null;
+function openDialog(e){dialogEl=e;$('dCat').textContent=CATS[e.c];$('dName').textContent=e.n;$('dLatin').textContent=e.l;$('dDesc').textContent=e.d;$('dSample').textContent=e.sampleName;$('dValue').textContent=e.v;$('elDialog').showModal()}
+$('dialogClose').addEventListener('click',()=>$('elDialog').close());
+$('dialogClose2').addEventListener('click',()=>$('elDialog').close());
+$('dGoto').addEventListener('click',()=>{if(!dialogEl)return;$('elDialog').close();loadSample(dialogEl.sampleId);const e=dialogEl;setTimeout(()=>selectElement(e),50);document.getElementById('lab').scrollIntoView({behavior:'smooth'})});
+
+/* ============ QUIZ ============ */
+let q={correct:0,wrong:0,streak:0,count:0,current:null,answered:false};
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function newQuestion(){
+  q.count++;q.answered=false;$('qCount').textContent=q.count;$('nextQuizBtn').style.display='none';$('quizFeedback').className='feedback';
+  const el=ALL_ELEMENTS[Math.floor(Math.random()*ALL_ELEMENTS.length)];
+  const sample=SAMPLES.find(s=>s.id===el.sampleId);
+  const mode=Math.random()<.5?'identify':'assign';
+  q.current={el,sample,mode};
+  const cv=$('quizCanvas');cv.style.display='block';
+  const off=document.createElement('canvas');off.width=800;off.height=600;drawSample(off.getContext('2d'),sample,800,600);
+  const ctx=cv.getContext('2d');const cx=el.x/100*800,cy=el.y/100*600;
+  ctx.drawImage(off,cx-170,cy-170,340,340,0,0,340,340);
+  ctx.strokeStyle='#f2b705';ctx.lineWidth=4;ctx.strokeRect(150,150,40,40);
+  let options,prompt,answer;
+  if(mode==='identify'){
+    prompt=`ما اسم العنصر التشخيصي المحدَّد بالمربع الأصفر في عينة «${sample.name}»؟`;
+    options=shuffle([el,...shuffle(ALL_ELEMENTS.filter(e=>e.sampleId===sample.id&&e.n!==el.n)).slice(0,3)]).map(e=>e.n);answer=el.n;
+  }else{
+    prompt=`العنصر «${el.n}» (${el.l}) ينتمي إلى أي عينة؟`;
+    options=shuffle([sample,...shuffle(SAMPLES.filter(s=>s.id!==sample.id)).slice(0,3)]).map(s=>`${s.name} — ${s.latin}`);answer=`${sample.name} — ${sample.latin}`;
+  }
+  q.answer=answer;
+  $('quizPrompt').textContent=prompt;
+  const box=$('quizOptions');box.innerHTML='';
+  options.forEach(o=>{const b=document.createElement('button');b.className='option';b.textContent=o;b.addEventListener('click',()=>answerQ(b,o));box.appendChild(b)});
+}
+function answerQ(btn,choice){
+  if(q.answered)return;q.answered=true;
+  const ok=choice===q.answer;
+  document.querySelectorAll('#quizOptions .option').forEach(b=>{b.disabled=true;if(b.textContent===q.answer)b.classList.add('correct');else if(b===btn)b.classList.add('wrong')});
+  if(ok){q.correct++;q.streak++}else{q.wrong++;q.streak=0}
+  $('qCorrect').textContent=q.correct;$('qWrong').textContent=q.wrong;$('qStreak').textContent=q.streak;
+  const fb=$('quizFeedback');fb.className='feedback show '+(ok?'ok':'no');
+  fb.innerHTML=ok?`إجابة صحيحة! ${q.current.el.d}`:`الإجابة الصحيحة: <b>${q.answer}</b> — ${q.current.el.d}`;
+  $('nextQuizBtn').style.display='inline-flex';
+}
+$('newQuizBtn').addEventListener('click',newQuestion);
+$('nextQuizBtn').addEventListener('click',newQuestion);
+
+/* ============ INIT ============ */
+renderSamples();renderAtlas();loadSample('senna');updateProgressUI();
+</script>
+</body>
+</html>
