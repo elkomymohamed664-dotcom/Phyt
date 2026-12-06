@@ -102,6 +102,20 @@ input[type=range]{accent-color:var(--accent)}
 .viewport:active{cursor:grabbing}
 .stage{position:absolute;top:0;left:0;width:800px;height:600px;transform-origin:0 0}
 .stage canvas{width:800px;height:600px;display:block}
+.stage img.real-img{width:800px;height:600px;display:none;object-fit:cover;background:#000}
+.real-badge{display:inline-flex;align-items:center;gap:6px;background:#14532d;border:1px solid var(--accent2);color:#d1fae5;border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:800}
+.real-grid{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+.real-frame{background:#000;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:relative}
+.real-frame img{width:100%;display:block;max-height:640px;object-fit:contain;background:#000}
+.real-frame .hotspot{width:38px;height:38px;margin:-19px 0 0 -19px}
+.upload-box{border:2px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;background:var(--panel)}
+.upload-box:hover{border-color:var(--accent)}
+.real-list{display:grid;gap:10px}
+.real-item{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:start;color:var(--txt);width:100%}
+.real-item img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex-shrink:0}
+.real-item b{display:block;font-size:.95rem}
+.real-item span{color:var(--muted);font-size:.82rem}
+@media(max-width:900px){.real-grid{grid-template-columns:1fr}}
 .hotspot{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #fff;background:#f2b705cc;color:#1a1200;font-weight:900;font-size:.8rem;display:grid;place-items:center;box-shadow:0 4px 14px #000a;transition:.2s;z-index:3}
 .hotspot:hover{transform:scale(1.2)}
 .hotspot.done{background:var(--accent2);color:#052e16}
@@ -153,7 +167,7 @@ dialog::backdrop{background:#000c}
 <header><div class="wrap nav">
   <a class="logo" href="#top"><span class="logo-badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22V10M12 10C12 5 8 2 3 2c0 6 3 9 9 8ZM12 10c0-5 4-8 9-8 0 6-3 9-9 8Z" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/></svg></span> Phyt · المعمل الافتراضي للعقاقير</a>
   <nav class="nav-links">
-    <a href="#samples">العينات</a><a href="#lab">الميكروسكوب</a><a href="#atlas">الأطلس</a><a href="#quiz">الاختبار</a>
+    <a href="#samples">العينات</a><a href="#lab">الميكروسكوب</a><a href="#real-photos">صور حقيقية</a><a href="#atlas">الأطلس</a><a href="#quiz">الاختبار</a>
   </nav>
   <span class="progress-pill" id="navProgress">التقدم 0%</span>
 </div></header>
@@ -223,6 +237,13 @@ dialog::backdrop{background:#000c}
   <div class="lab-grid">
     <aside class="panel">
       <div class="field"><label for="sampleSelect">العينة</label><select id="sampleSelect"></select></div>
+      <div class="field"><label>مصدر الصورة</label>
+        <div class="obj-grid" style="grid-template-columns:1fr 1fr">
+          <button class="obj active" id="srcSim">محاكاة</button>
+          <button class="obj" id="srcReal">صورة حقيقية</button>
+        </div>
+        <p style="color:var(--muted);font-size:.8rem;margin:8px 0 0" id="srcNote">الصورة الحقيقية المتاحة حاليًا: مسحوق من ميكروسكوب المعمل.</p>
+      </div>
       <div class="field"><label>العدسة (التكبير)</label>
         <div class="obj-grid" id="objGrid">
           <button class="obj" data-mag="1">4×<small>مسح</small></button>
@@ -254,7 +275,7 @@ dialog::backdrop{background:#000c}
       <div class="viewport-wrap">
         <div class="viewport-head"><b id="vpTitle">—</b><span id="vpMag" style="color:var(--accent);font-weight:900">40×</span></div>
         <div class="viewport" id="viewport">
-          <div class="stage" id="stage"><canvas id="stageCanvas" width="800" height="600"></canvas><div id="hotspots"></div></div>
+          <div class="stage" id="stage"><canvas id="stageCanvas" width="800" height="600"></canvas><img class="real-img" id="realImg" src="assets/real/powder-real-1.jpg" alt="صورة حقيقية لمسحوق نباتي تحت الميكروسكوب"><div id="hotspots"></div></div>
           <div class="scale-bar"><span id="scaleLabel">100 µm</span><div class="scale-line" id="scaleLine" style="width:90px"></div></div>
         </div>
         <div class="hint">اسحب داخل المجال لتحريك الشريحة · عجلة الماوس للتكبير الرقمي · النقاط الصفراء عناصر تشخيصية — اضغط عليها</div>
@@ -265,6 +286,37 @@ dialog::backdrop{background:#000c}
         <p style="color:var(--muted);margin:6px 0 0">كل نقطة صفراء تمثّل عنصرًا تشخيصيًا حقيقيًا في العينة. اضغط عليها لقراءة اسمها ووظيفتها وقيمتها في التعرف.</p>
       </div>
     </div>
+  </div>
+</div></section>
+
+<section id="real-photos"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>صور حقيقية من الميكروسكوب</h2><p>صور طبيعية من معمل الجامعة — اضغط على النقاط الصفراء لتحديد كل قطعة ظاهرة في الصورة، وقارنها بعناصر المحاكاة.</p></div>
+    <span class="real-badge">صورة حقيقية · مسحوق نباتي</span>
+  </div>
+  <div class="real-grid">
+    <div class="real-frame" id="realFrame">
+      <img id="realMainImg" src="assets/real/powder-real-1.jpg" alt="صورة حقيقية لمسحوق نباتي تحت الميكروسكوب الضوئي">
+      <div id="realHotspots"></div>
+    </div>
+    <aside>
+      <div class="panel" style="margin-bottom:14px">
+        <h3>العناصر الظاهرة في الصورة</h3>
+        <div class="real-list" id="realList"></div>
+      </div>
+      <div class="upload-box">
+        <h3 style="margin-top:0">عندك صور حقيقية تانية؟</h3>
+        <p style="color:var(--muted);font-size:.9rem">ارفع أي صورة من ميكروسكوب المعمل وهتظهر هنا فورًا داخل إطار الميكروسكوب — للتدريب على صورتك أنت.</p>
+        <label class="btn btn-primary btn-sm" for="realUpload" style="cursor:pointer">ارفع صورة من جهازك</label>
+        <input type="file" id="realUpload" accept="image/*" hidden>
+        <p style="color:var(--muted);font-size:.8rem;margin:12px 0 0">الصورة بتفضل على جهازك بس (مش بتترفع لأي سيرفر).</p>
+      </div>
+    </aside>
+  </div>
+  <div class="info-panel" id="realInfo" style="margin-top:16px">
+    <span class="cat-badge">صورة حقيقية</span>
+    <h3 style="margin-top:10px">اضغط على أي عنصر في الصورة الحقيقية</h3>
+    <p style="color:var(--muted);margin:6px 0 0">دي صورة طبيعية لمسحوق نباتي تحت الميكروسكوب الضوئي: هتلاقي قطع بشرة كبيرة، وتجمعات نسيجية بنية، وقطع صغيرة متناثرة — قارن كل قطعة بعناصر المساحيق في المحاكاة (زنجبيل / قرنفل / كركم) عشان تتدرب على التعرف في الامتحان العملي.</p>
   </div>
 </div></section>
 
@@ -297,7 +349,7 @@ dialog::backdrop{background:#000c}
 </div></section>
 
 <section><div class="wrap"><div class="note">
-  <b>ملاحظة علمية:</b> الصور المجهرية في هذا المعمل مولّدة بمحاكاة بصرية عالية الدقة لتمثيل الصورة الحقيقية تحت الميكروسكوب الضوئي — وليست صورًا لأشرطة أصلية من معمل الجامعة. استخدمها للتدريب على <b>التعرف على الأنماط</b>، وارجع دائمًا للشرائح المرجعية في الامتحان العملي.
+  <b>ملاحظة علمية:</b> قسم «صور حقيقية» يحتوي صورة طبيعية من ميكروسكوب المعمل، وباقي الصور مولّدة بمحاكاة بصرية لتمثيل الصورة الحقيقية تحت الميكروسكوب الضوئي. استخدمها للتدريب على <b>التعرف على الأنماط</b>، وارجع دائمًا للشرائح المرجعية في الامتحان العملي.
 </div></div></section>
 </main>
 
@@ -498,7 +550,8 @@ function applyTransform(){
   const scale=state.mag*state.digital;
   $('stage').style.transform=`translate(${state.panX}px,${state.panY}px) scale(${scale})`;
   const blur=Math.abs(state.focus-currentSample().best)/12;
-  $('stageCanvas').style.filter=`blur(${blur.toFixed(1)}px) brightness(${(0.55+state.illum/100*0.75).toFixed(2)}) contrast(${1+Math.abs(state.focus-currentSample().best)/300})`;
+  const filt=`blur(${blur.toFixed(1)}px) brightness(${(0.55+state.illum/100*0.75).toFixed(2)}) contrast(${1+Math.abs(state.focus-currentSample().best)/300})`;
+  $('stageCanvas').style.filter=filt;$('realImg').style.filter=filt;
   $('vpMag').textContent=state.magLabel;
   const sc=SCALE[String(state.mag)]||SCALE['2.7'];$('scaleLabel').textContent=sc[0];$('scaleLine').style.width=sc[1]/state.digital+'px';
 }
@@ -594,8 +647,53 @@ function answerQ(btn,choice){
 $('newQuizBtn').addEventListener('click',newQuestion);
 $('nextQuizBtn').addEventListener('click',newQuestion);
 
+/* ============ REAL PHOTOS ============ */
+const REAL_HOTSPOTS=[
+ {n:'قطعة بشرة كبيرة (Epidermis fragment)',l:'Epidermis fragment — surface view',c:'epidermis',x:48,y:52,d:'قطعة بشرة كبيرة مربعة الشكل في منتصف الصورة، خلاياها متعددة الأضلاع متماسكة — من العلامات المميزة لمساحيق البراعم الزهرية (زي القرنفل)، وتظهر دائمًا في منظر سطحي.',v:'عالية'},
+ {n:'تجمع نسيجي بني (Tissue cluster)',l:'Brown tissue cluster',c:'tissues',x:56,y:25,d:'تجمع نسيجي بني اللون أعلى الصورة — أنسجة حامل البرعم الزهري المحتوية على غدد زيتية، وهي مصدر رائحة المسحوق.',v:'متوسطة'},
+ {n:'قطعة نسيج مع وعاء',l:'Tissue fragment with vessel',c:'vessels',x:29,y:33,d:'قطعة نسيج شفافة على الشمال بها وعاء خشبي داكن — الأوعية الخشبية علامة ثابتة في مساحيق الريزومات والبراعم.',v:'متوسطة'},
+ {n:'قطعة بشرة صغيرة مثلثة',l:'Small epidermis fragment',c:'epidermis',x:75,y:24,d:'قطعة بشرة صغيرة مثلثة أعلى اليمين — نفس نمط القطعة الكبيرة لكن أصغر حجمًا.',v:'منخفضة'},
+ {n:'قطعة نسيج صغيرة بيضاوية',l:'Small oval tissue fragment',c:'tissues',x:60,y:36,d:'قطعة نسيج صغيرة بيضاوية في منتصف الصورة — من القطع المتناثرة الطبيعية في أي مسحوق.',v:'منخفضة'},
+ {n:'نقطة سوداء دائرية (عارض تحضيري)',l:'Dark spot artefact',c:'artefacts',x:37,y:64,d:'نقطة سوداء دائرية أسفل الصورة — عارض تحضيري (غبار على العدسة أو فقاعة)، ليست عنصرًا نباتيًا ويجب تمييزها في الامتحان.',v:'تنبيه'}
+];
+let realMode=false;
+function renderRealHotspots(){
+  const box=$('realHotspots');box.innerHTML='';const list=$('realList');list.innerHTML='';
+  REAL_HOTSPOTS.forEach((e,i)=>{
+    const b=document.createElement('button');b.className='hotspot';b.style.left=e.x+'%';b.style.top=e.y+'%';b.textContent=i+1;
+    b.innerHTML+=`<span class="tip">${e.n}</span>`;b.addEventListener('click',()=>selectReal(e));box.appendChild(b);
+    const item=document.createElement('button');item.className='real-item';
+    item.innerHTML=`<img src="assets/real/powder-real-1.jpg" alt=""><span><b>${i+1}. ${e.n}</b><span>${CATS[e.c]} · القيمة: ${e.v}</span></span>`;
+    item.addEventListener('click',()=>selectReal(e));list.appendChild(item);
+  });
+}
+function selectReal(e){
+  $('realInfo').innerHTML=`<span class="cat-badge">${CATS[e.c]} · صورة حقيقية</span><h3 style="margin-top:10px">${e.n}</h3><div class="latin">${e.l}</div><p style="color:var(--muted)">${e.d}</p><div class="info-grid"><div><span>القيمة التشخيصية</span><b>${e.v}</b></div><div><span>تدريب</span><b>قارنها بعناصر المساحيق في الميكروسكوب بالمحاكاة</b></div></div>`;
+}
+$('realUpload').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{$('realMainImg').src=r.result;$('realInfo').innerHTML=`<span class="cat-badge">صورتك</span><h3 style="margin-top:10px">دي صورتك الحقيقية</h3><p style="color:var(--muted)">قارن القطع الظاهرة فيها بعناصر العينات في المحاكاة والأطلس. ارفع صورة تانية في أي وقت.</p>`;$('realFrame').scrollIntoView({behavior:'smooth'})};r.readAsDataURL(f);
+});
+function setSource(real){
+  realMode=real;
+  $('srcSim').classList.toggle('active',!real);$('srcReal').classList.toggle('active',real);
+  $('stageCanvas').style.display=real?'none':'block';$('realImg').style.display=real?'block':'none';
+  $('srcNote').textContent=real?'وضع الصورة الحقيقية: مسحوق نباتي من ميكروسكوب المعمل — النقاط الصفراء عناصر ظاهرة فعلًا في الصورة.':'الصورة الحقيقية المتاحة حاليًا: مسحوق من ميكروسكوب المعمل.';
+  if(real){renderRealHotspotsIntoStage()}else{renderHotspots()}
+  applyTransform();
+}
+function renderRealHotspotsIntoStage(){
+  const box=$('hotspots');box.innerHTML='';
+  REAL_HOTSPOTS.forEach((e,i)=>{
+    const b=document.createElement('button');b.className='hotspot';b.style.left=e.x+'%';b.style.top=e.y+'%';b.textContent=i+1;
+    b.innerHTML+=`<span class="tip">${e.n}</span>`;b.addEventListener('click',ev=>{ev.stopPropagation();selectReal(e);document.getElementById('real-photos').scrollIntoView({behavior:'smooth'})});box.appendChild(b);
+  });
+}
+$('srcSim').addEventListener('click',()=>setSource(false));
+$('srcReal').addEventListener('click',()=>setSource(true));
+
 /* ============ INIT ============ */
-renderSamples();renderAtlas();loadSample('senna');updateProgressUI();
+renderSamples();renderAtlas();loadSample('senna');updateProgressUI();renderRealHotspots();
 </script>
 </body>
 </html>
