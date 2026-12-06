@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>المعمل الافتراضي للعقاقير · Virtual Pharmacognosy Lab</title>
-<meta name="description" content="معمل عقاقير افتراضي بميكروسكوب ضوئي: افحص 6 عينات نباتية، حدّد العناصر التشخيصية، واختبر نفسك في التعرف العملي.">
+<meta name="description" content="معمل عقاقير افتراضي بميكروسكوب ضوئي: افحص 11 عينة نباتية، حدّد العناصر التشخيصية، واختبر نفسك في التعرف العملي.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
@@ -15,6 +15,8 @@
   --danger:#f87171; --radius:18px; --shadow:0 18px 50px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+.option.selected{border-color:var(--accent);background:#584b19}
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#14532d55,transparent),radial-gradient(900px 500px at 0% 10%,#f2b70514,transparent),var(--bg);color:var(--txt);font-family:'Cairo',system-ui,sans-serif;line-height:1.7}
 a{color:inherit;text-decoration:none}
@@ -169,6 +171,10 @@ dialog::backdrop{background:#000c}
 .dialog-body h3{margin:0 0 4px;font-size:1.4rem}
 .close-x{float:left;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;width:36px;height:36px;font-size:1.1rem}
 @media(max-width:900px){.hero-grid,.lab-grid,.quiz-grid,.real-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.viewport{height:340px}.nav-links{margin-inline-start:0}.hero{padding:36px 0 20px}section{padding:36px 0}}
+.viewport:fullscreen{height:100vh;width:100vw}.image-status{color:var(--muted)}
+#lab .wrap{max-width:1450px}.lab-grid{grid-template-columns:290px minmax(0,1fr)}
+#quizMinutes{background:var(--bg2);color:var(--txt);border:1px solid var(--line);padding:8px;border-radius:8px}
+@media(max-width:900px){.lab-grid{grid-template-columns:1fr}.lab-grid>div{grid-row:1}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}}
 </style>
 </head>
 <body>
@@ -184,17 +190,18 @@ dialog::backdrop{background:#000c}
 <div class="wrap hero">
   <div class="hero-grid">
     <div>
-      <span class="badge">صور حقيقية تحت الميكروسكوب · <span id="heroSamples">11</span> عينات · <span id="heroElements">42</span> عنصر تشخيصي</span>
+      <span class="badge">صور من ملف المراجعة · <span id="heroSamples">11</span> عينات · <span id="heroElements">42</span> عنصر تشخيصي</span>
       <h1>افحص العينة <em>كأنك قاعد في المعمل</em></h1>
-      <p class="lead">معمل عقاقير افتراضي بميكروسكوب ضوئي: حرّك الشريحة، غيّر التكبير من 4× لـ 100×، اضبط التركيز والإضاءة، ثم <b>حدّد العناصر التشخيصية</b> بنفسك واعرف وظيفتها وأهميتها.</p>
+      <p class="lead">معمل عقاقير افتراضي بميكروسكوب ضوئي: حرّك الصورة، وكبّر رقميًا، واضبط التركيز والإضاءة المحاكيين، ثم <b>حدّد العناصر التشخيصية</b> بنفسك واعرف وظيفتها وأهميتها.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#lab">افتح الميكروسكوب</a>
         <a class="btn btn-ghost" href="#samples">استعرض مكتبة العينات</a>
+        <button class="btn btn-ghost" id="continueLearning" hidden>تابع آخر عينة</button>
       </div>
       <div class="stats">
         <div class="stat"><b id="statSamples">11</b><span>عينات نباتية</span></div>
         <div class="stat"><b id="statElements">42</b><span>عنصر تشخيصي</span></div>
-        <div class="stat"><b>4</b><span>مستويات تكبير</span></div>
+        <div class="stat"><b>22</b><span>صورة من المراجعة</span></div>
         <div class="stat"><b id="statDone">0</b><span>عنصر حدّدته</span></div>
       </div>
     </div>
@@ -211,7 +218,7 @@ dialog::backdrop{background:#000c}
         <circle cx="255" cy="60" r="10" fill="#34d399"/><circle cx="275" cy="90" r="7" fill="#f2b705"/><circle cx="240" cy="100" r="6" fill="#7dd3a8"/>
       </svg>
       <div class="scope-view" aria-hidden="true"></div>
-      <p class="scope-caption">عدسة 40× · مجال الرؤية 100 µm · جرّب التكبير والتركيز بنفسك بالأسفل</p>
+      <p class="scope-caption">تكبير رقمي وتركيز محاكى · راجع صور ملف المراجعة</p>
     </div>
   </div>
 </div>
@@ -219,8 +226,8 @@ dialog::backdrop{background:#000c}
 <section><div class="wrap">
   <div class="sec-head"><div><h2>إزاي تشتغل؟</h2><p>ثلاث خطوات من اختيار العينة لحد ما تثبّت التعرف عليها.</p></div></div>
   <div class="steps">
-    <div class="step"><div class="step-num">01</div><h3>اختر العينة</h3><p>من مكتبة العقاقير: أوراق، أعشاب، بذور، زهور، جذور وريزومات، أو ثمار — كل عينة بقطاعها والصبغة المناسبة.</p></div>
-    <div class="step"><div class="step-num">02</div><h3>افحص تحت الميكروسكوب</h3><p>حرّك الشريحة، كبّر من 4× لـ 100×، واضبط التركيز والإضاءة حتى تظهر التفاصيل.</p></div>
+    <div class="step"><div class="step-num">01</div><h3>اختر العينة</h3><p>من مكتبة العقاقير: أوراق، أعشاب، بذور، زهور، جذور وريزومات، أو ثمار — مع بياناتها وصور المراجعة المتاحة.</p></div>
+    <div class="step"><div class="step-num">02</div><h3>افحص تحت الميكروسكوب</h3><p>حرّك الصورة وكبّر رقميًا؛ التركيز والإضاءة تأثيرات محاكاة.</p></div>
     <div class="step"><div class="step-num">03</div><h3>حدّد العناصر</h3><p>اضغط على أي عنصر تشخيصي لتعرف اسمه، تركيبه، وقيمته في التعرف على العينة.</p></div>
   </div>
 </div></section>
@@ -238,6 +245,7 @@ dialog::backdrop{background:#000c}
         <button class="chip" data-f="flower">زهور</button>
         <button class="chip" data-f="root">جذور وريزومات</button>
         <button class="chip" data-f="fruit">ثمار</button>
+        <button class="chip" data-f="saved">★ المحفوظة</button>
       </div>
     </div>
   </div>
@@ -245,7 +253,7 @@ dialog::backdrop{background:#000c}
 </div></section>
 
 <section id="lab"><div class="wrap">
-  <div class="sec-head"><div><h2>الميكروسكوب الضوئي</h2><p>اسحب لتحريك الشريحة · بكرة الماوس للتكبير · اضغط على عنصر لتحديده</p></div></div>
+  <div class="sec-head"><div><h2>الميكروسكوب الضوئي</h2><p>اسحب الصورة لتحريكها · عجلة الماوس للتكبير الرقمي · البيانات غير الموثقة موضحة بالأسفل</p></div></div>
   <div class="lab-grid">
     <aside class="panel">
       <div class="field"><label for="sampleSelect">العينة</label><select id="sampleSelect"></select></div>
@@ -254,22 +262,16 @@ dialog::backdrop{background:#000c}
           <button class="obj" id="srcSim">محاكاة</button>
           <button class="obj active" id="srcReal">صورة حقيقية</button>
         </div>
-        <p style="color:var(--muted);font-size:.8rem;margin:8px 0 0" id="srcNote">الصورة الحقيقية المتاحة حاليًا: مسحوق من ميكروسكوب المعمل.</p>
+        <p style="color:var(--muted);font-size:.8rem;margin:8px 0 0" id="srcNote">صور من ملف المراجعة؛ بعض الصور قد تشمل رسومات.</p>
       </div>
-      <div class="field"><label>العدسة (التكبير)</label>
-        <div class="obj-grid" id="objGrid">
-          <button class="obj" data-mag="1">4×<small>مسح</small></button>
-          <button class="obj" data-mag="1.7">10×<small>منخفض</small></button>
-          <button class="obj active" data-mag="2.7">40×<small>عالي</small></button>
-          <button class="obj" data-mag="4.2">100×<small>غمر زيتي</small></button>
-        </div>
-      </div>
+      <div class="field"><label for="photoSelect">صورة العينة</label><select id="photoSelect"><option value="overview">صورة الملخص</option><option value="lab">صورة من المعمل</option></select></div>
+      <div class="field"><label>التكبير البصري</label><p class="meta">غير موثّق في صور المراجعة؛ لا تتوفر صور مستقلة لعدسات 4× و10× و40× و100×.</p></div>
       <div class="field"><label>التكبير الرقمي: <span id="digitalVal">1.0×</span></label><input type="range" id="digitalZoom" min="1" max="3" step="0.1" value="1"></div>
-      <div class="field"><label>التركيز: <span id="focusVal">50</span> <span style="color:var(--accent3)">(أفضل تركيز عند <span id="bestFocusVal">50</span>)</span></label>
+      <div class="field"><label>التركيز المحاكى: <span id="focusVal">50</span> <span style="color:var(--accent3)">(أفضل تركيز عند <span id="bestFocusVal">50</span>)</span></label>
         <input type="range" id="focusRange" min="0" max="100" value="50">
         <button class="btn btn-ghost btn-sm" id="bestFocusBtn" style="margin-top:8px">ضبط على أفضل تركيز</button>
       </div>
-      <div class="field"><label>شدة الإضاءة: <span id="illumVal">70%</span></label><input type="range" id="illumRange" min="10" max="100" value="70"></div>
+      <div class="field"><label>الإضاءة المحاكاة: <span id="illumVal">70%</span></label><input type="range" id="illumRange" min="10" max="100" value="70"></div>
       <div class="field"><label>تحريك المسرح</label>
         <div class="pad">
           <button data-dx="-30" data-dy="-30">↖</button><button data-dx="0" data-dy="-30">↑</button><button data-dx="30" data-dy="-30">↗</button>
@@ -278,24 +280,25 @@ dialog::backdrop{background:#000c}
         </div>
       </div>
       <div class="toggle-row">
-        <label><input type="checkbox" id="showLabels" checked> إظهار التسميات</label>
-        <label><input type="checkbox" id="showArtefacts" checked> إظهار عيوب التحضير</label>
+        <label><input type="checkbox" id="showLabels" checked> إظهار أسماء العناصر (ألغِه لإخفائها في القائمة)</label>
+        <label><input type="checkbox" id="showArtefacts" checked> إظهار عيوب التحضير في الرسم المحاكى</label>
       </div>
       <p style="color:var(--muted);font-size:.85rem;margin:14px 0 0" id="prepInfo"></p>
     </aside>
     <div>
       <div class="viewport-wrap">
-        <div class="viewport-head"><b id="vpTitle">—</b><span id="vpMag" style="color:var(--accent);font-weight:900">40×</span></div>
+        <div class="viewport-head"><b id="vpTitle">—</b><span id="vpMag" style="color:var(--accent);font-weight:900">1.0× رقمي</span></div>
+        <div class="viewport-head"><button class="btn btn-ghost btn-sm" id="fitBtn">ملاءمة وإعادة التمركز</button><button class="btn btn-ghost btn-sm" id="resetZoomBtn">إعادة التكبير</button><button class="btn btn-ghost btn-sm" id="fullBtn">ملء الشاشة</button></div>
         <div class="viewport" id="viewport">
-          <div class="stage" id="stage"><canvas id="stageCanvas" width="800" height="600"></canvas><img class="real-img" id="realImg" src="assets/real/senna-real.jpg" alt="صورة حقيقية تحت الميكروسكوب"><div id="hotspots"></div></div>
-          <div class="scale-bar"><span id="scaleLabel">100 µm</span><div class="scale-line" id="scaleLine" style="width:90px"></div></div>
+          <div class="stage" id="stage"><canvas id="stageCanvas" width="800" height="600"></canvas><img class="real-img" id="realImg" src="assets/real/senna.jpg" alt="صورة حقيقية تحت الميكروسكوب"><div id="hotspots"></div></div>
+          <div id="imageLoading" class="scale-bar" role="status">جارٍ تحميل الصورة…</div>
         </div>
-        <div class="hint">اسحب داخل المجال لتحريك الشريحة · عجلة الماوس للتكبير الرقمي · النقاط الصفراء عناصر تشخيصية — اضغط عليها</div>
+        <div class="hint">المقياس والتكبير البصري غير معروفين؛ التكبير هنا رقمي فقط. لا توجد تعليقات موضعية موثّقة للصور.</div>
       </div>
       <div class="info-panel" id="infoPanel">
         <span class="cat-badge">لم تُحدَّد عينة بعد</span>
         <h3 style="margin-top:10px">اضغط على أي عنصر في مجال الرؤية</h3>
-        <p style="color:var(--muted);margin:6px 0 0">كل نقطة صفراء تمثّل عنصرًا تشخيصيًا حقيقيًا في العينة. اضغط عليها لقراءة اسمها ووظيفتها وقيمتها في التعرف.</p>
+        <p style="color:var(--muted);margin:6px 0 0">القائمة التعليمية تعرض عناصر العينة؛ مواضعها في الصورة غير موثقة.</p>
       </div>
     </div>
   </div>
@@ -303,18 +306,18 @@ dialog::backdrop{background:#000c}
 
 <section id="real-photos"><div class="wrap">
   <div class="sec-head">
-    <div><h2>صور حقيقية من الميكروسكوب</h2><p>صور طبيعية تحت الميكروسكوب الضوئي لكل عينة — اختر الصورة واضغط على النقاط الصفراء لتحديد العناصر الظاهرة فيها.</p></div>
-    <span class="real-badge">22 صورة حقيقية · 11 عينة</span>
+    <div><h2>صور من ملف المراجعة</h2><p>صور وملخصات بصرية مستخرجة من ملف المراجعة؛ بعض صور الصفحة الملخصة قد تتضمن رسومات. اختر صورة لعرض بياناتها.</p></div>
+    <span class="real-badge">22 صورة مرجعية · 11 عينة</span>
   </div>
   <div class="real-list" id="galleryList" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));display:grid;margin-bottom:16px"></div>
   <div class="real-grid">
     <div class="real-frame" id="realFrame">
-      <img id="realMainImg" src="assets/real/senna-real.jpg" alt="صورة حقيقية تحت الميكروسكوب الضوئي">
+      <img id="realMainImg" src="assets/real/senna.jpg" alt="صورة حقيقية تحت الميكروسكوب الضوئي">
       <div id="realHotspots"></div>
     </div>
     <aside>
       <div class="panel" style="margin-bottom:14px">
-        <h3>العناصر الظاهرة في الصورة</h3>
+        <h3>بيانات الصورة</h3>
         <div class="real-list" id="realList"></div>
       </div>
       <div class="upload-box">
@@ -328,28 +331,31 @@ dialog::backdrop{background:#000c}
   </div>
   <div class="info-panel" id="realInfo" style="margin-top:16px">
     <span class="cat-badge">صورة حقيقية</span>
-    <h3 style="margin-top:10px">اضغط على أي عنصر في الصورة الحقيقية</h3>
+    <h3 style="margin-top:10px">اختر صورة من المعرض</h3>
     <p style="color:var(--muted);margin:6px 0 0">دي صورة طبيعية لمسحوق نباتي تحت الميكروسكوب الضوئي: هتلاقي قطع بشرة كبيرة، وتجمعات نسيجية بنية، وقطع صغيرة متناثرة — قارن كل قطعة بعناصر العينات في المحاكاة (سنامكي / زنجبيل / راوند / يانسون وغيرها) عشان تتدرب على التعرف في الامتحان العملي.</p>
   </div>
 </div></section>
 
 <section id="atlas"><div class="wrap">
   <div class="sec-head">
-    <div><h2>أطلس العناصر التشخيصية</h2><p>كل عنصر مقطوع من نفس الصورة المجهرية — اضغط عليه لتقرأ وظيفته التشخيصية.</p></div>
+    <div><h2>أطلس العناصر التشخيصية</h2><p>ابحث في أسماء العناصر والعينات ثم اضغط للاطلاع على الوصف. صور التفاصيل غير محددة الموضع بعد.</p><input class="search" id="atlasSearch" type="search" placeholder="ابحث عن عنصر أو عينة..."></div>
     <div class="chips" id="atlasFilters"></div>
   </div>
   <div class="atlas-grid" id="atlasGrid"></div>
 </div></section>
 
 <section id="quiz"><div class="wrap">
-  <div class="sec-head"><div><h2>اختبار التعرف العملي</h2><p>أسئلة Spotter مولّدة من نفس الصور: عيّن العنصر، أو نسبة للعينة الصحيحة.</p></div></div>
+  <div class="sec-head"><div><h2>اختبار التعرف العملي</h2><p>تدريب عشوائي على المعلومات من ملف المراجعة. الأسئلة نصية حتى تُراجع مواضع العناصر في الصور.</p></div></div>
   <div class="quiz-grid">
     <div class="score-cards">
       <div class="score"><b id="qCorrect" style="color:var(--accent2)">0</b><span>صح</span></div>
       <div class="score"><b id="qWrong" style="color:var(--danger)">0</b><span>خطأ</span></div>
       <div class="score"><b id="qStreak" style="color:var(--accent)">0</b><span>متتالية</span></div>
       <div class="score"><b id="qCount">سؤال —</b><span>رقم السؤال</span></div>
-      <button class="btn btn-primary" id="newQuizBtn">سؤال جديد</button>
+      <label class="field">النوع <select id="quizType"><option value="mixed">متنوع</option><option value="drug">تحديد العقار</option><option value="element">تحديد العنصر</option><option value="match">ربط العنصر بالعقار</option><option value="differentiate">التمييز</option></select></label>
+      <label class="toggle-row"><input type="checkbox" id="examMode"> وضع الامتحان: الإجابات في النهاية</label>
+      <label class="field">المؤقت (دقائق، صفر لإيقافه)<input type="number" id="quizMinutes" min="0" max="60" value="0" style="width:100%"></label><div id="quizTimer" role="status"></div>
+      <button class="btn btn-primary" id="newQuizBtn">ابدأ اختبارًا من 10 أسئلة</button><button class="btn btn-ghost" id="retryQuiz" hidden>إعادة الأسئلة الخطأ</button>
     </div>
     <div class="quiz-card">
       <p style="color:var(--muted);margin-top:0" id="quizPrompt">اضغط «سؤال جديد» للبدء.</p>
@@ -362,7 +368,7 @@ dialog::backdrop{background:#000c}
 </div></section>
 
 <section><div class="wrap"><div class="note">
-  <b>ملاحظة علمية:</b> كل العينات الإحدى عشرة معروضة بصور حقيقية تحت الميكروسكوب الضوئي مأخوذة من ملف المراجعة (Phytotherapy Revision Clearer Samples). وضع «محاكاة» متاح اختياريًا بنفس العناصر. استخدم الصور للتدريب على <b>التعرف على الأنماط</b>، وارجع دائمًا للشرائح المرجعية في الامتحان العملي.
+  <b>ملاحظة علمية:</b> صور العينات الإحدى عشرة مأخوذة من ملف المراجعة (Phytotherapy Revision Clearer Samples)، وقد تشمل رسومات ومجمّعات؛ لم تُوثّق معايرة أو صبغة الصور أو مواضع العناصر فيها. الرسم في وضع «محاكاة» توضيحي وغير مطابق للشريحة. استخدم الصور للتدريب على <b>التعرف على الأنماط</b>، وارجع دائمًا للشرائح المرجعية في الامتحان العملي.
 </div></div></section>
 </main>
 
@@ -372,7 +378,7 @@ dialog::backdrop{background:#000c}
   <button class="close-x" id="dialogClose" aria-label="إغلاق">×</button>
   <span class="cat-badge" id="dCat"></span>
   <h3 id="dName"></h3><div class="latin" id="dLatin"></div>
-  <p id="dDesc" style="color:var(--muted)"></p>
+  <p id="dDesc" style="color:var(--muted)"></p><p class="meta">الصورة المرجعية للعينة كاملة؛ موضع العنصر غير مُتحقّق منه.</p><img id="dImage" alt="صورة مرجعية للعينة" style="max-width:100%;max-height:220px;object-fit:contain">
   <div class="info-grid">
     <div><span>العينة</span><b id="dSample"></b></div>
     <div><span>القيمة التشخيصية</span><b id="dValue"></b></div>
@@ -383,6 +389,7 @@ dialog::backdrop{background:#000c}
   </div>
 </div></dialog>
 
+<dialog id="sampleDialog"><div class="dialog-body"><button class="close-x" id="sampleClose" aria-label="إغلاق">×</button><div id="sampleDetail"></div><button class="btn btn-primary btn-sm" id="sampleDetailLab">افحص العينة</button></div></dialog>
 <script>
 /* ============ DATA ============ */
 const CATS={fibres:'ألياف',crystals:'بلورات',trichomes:'شُعيرات',tissues:'أنسجة',epidermis:'بشرة',artefacts:'عيوب تحضير',stomata:'ثغور',starch:'نشا',vessels:'أوعية',secretions:'إفرازات'};
@@ -506,18 +513,22 @@ $('heroSamples').textContent=SAMPLES.length;$('heroElements').textContent=totalE
 
 /* ============ SAMPLE LIBRARY ============ */
 let sampleFilter='all',sampleQuery='';
+let bookmarks=[];try{bookmarks=JSON.parse(localStorage.getItem('phyt-bookmarks')||'[]');if(!Array.isArray(bookmarks))bookmarks=[]}catch(e){}
+let detailId=null;
+function openSample(id){const s=SAMPLES.find(x=>x.id===id);detailId=id;$('sampleDetail').innerHTML=`<span class="cat-badge">بيانات العينة</span><h3>${s.name}</h3><div class="latin">${s.latin}</div><p>${s.family} · ${s.part}</p><p><b>العناصر التشخيصية:</b> ${s.elements.map(e=>e.n).join(' · ')}</p><p><b>المكونات الفعالة:</b> ${s.constituents}</p><p><b>الاستخدامات حسب ملف المراجعة:</b> ${s.uses}</p><p class="meta">مادة دراسية وليست نصيحة علاجية.</p>`;$('sampleDialog').showModal()}
+$('sampleClose').onclick=()=>$('sampleDialog').close();$('sampleDetailLab').onclick=()=>{$('sampleDialog').close();loadSample(detailId);$('lab').scrollIntoView({behavior:'smooth'})};
 $('sampleFilters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#sampleFilters .chip').forEach(c=>c.classList.remove('active'));b.classList.add('active');sampleFilter=b.dataset.f;renderSamples()});
 $('sampleSearch').addEventListener('input',e=>{sampleQuery=e.target.value.trim();renderSamples()});
 function renderSamples(){
   const grid=$('sampleGrid');grid.innerHTML='';
-  SAMPLES.filter(s=>(sampleFilter==='all'||s.kind===sampleFilter)&&(!sampleQuery||s.name.includes(sampleQuery)||s.latin.toLowerCase().includes(sampleQuery.toLowerCase()))).forEach(s=>{
+  SAMPLES.filter(s=>(sampleFilter==='all'||s.kind===sampleFilter||(sampleFilter==='saved'&&bookmarks.includes(s.id)))&&(!sampleQuery||s.name.includes(sampleQuery)||s.latin.toLowerCase().includes(sampleQuery.toLowerCase()))).forEach(s=>{
     const done=s.elements.filter(e=>isDone(s.id,e.n)).length;
     const card=document.createElement('article');card.className='card';
-    card.innerHTML=`<div class="card-thumb"><img src="${s.real}" alt="صورة حقيقية لعينة ${s.name} تحت الميكروسكوب" style="width:100%;height:100%;object-fit:cover;display:block"><span class="card-tag">صورة حقيقية · ${done}/${s.elements.length} عناصر</span></div>
+    card.innerHTML=`<div class="card-thumb"><img src="${s.real}" alt="صورة مرجعية لعينة ${s.name} من ملف المراجعة" style="width:100%;height:100%;object-fit:cover;display:block"><span class="card-tag">صورة مرجعية · ${done}/${s.elements.length} عناصر</span></div>
     <div class="card-body"><h3>${s.name}</h3><div class="latin">${s.latin}</div><p class="meta">${s.family} · ${s.part}</p>
     <div class="tags">${s.elements.slice(0,3).map(e=>`<span class="tag">${e.n}</span>`).join('')}</div>
     <div class="bar"><i style="width:${done/s.elements.length*100}%"></i></div><div class="bar-label"><span>تقدّم التعرف</span><span>${Math.round(done/s.elements.length*100)}%</span></div>
-    <div class="card-actions"><button class="btn btn-primary btn-sm" data-act="lab" data-id="${s.id}">افحص بالميكروسكوب</button><button class="btn btn-ghost btn-sm" data-act="atlas" data-id="${s.id}">الأطلس</button></div></div>`;
+    <div class="card-actions"><button class="btn btn-primary btn-sm" data-act="lab" data-id="${s.id}">افحص بالميكروسكوب</button><button class="btn btn-ghost btn-sm" data-act="atlas" data-id="${s.id}">الأطلس</button><button class="btn btn-ghost btn-sm" data-act="details" data-id="${s.id}">تفاصيل العينة</button><button class="btn btn-ghost btn-sm" data-act="bookmark" data-id="${s.id}">${bookmarks.includes(s.id)?"★ محفوظة":"☆ حفظ"}</button></div></div>`;
     grid.appendChild(card);
   });
   if(!grid.children.length)grid.innerHTML='<p style="color:var(--muted)">لا توجد عينات مطابقة للبحث.</p>';
@@ -525,38 +536,29 @@ function renderSamples(){
 $('sampleGrid').addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]');if(!b)return;
   if(b.dataset.act==='lab'){loadSample(b.dataset.id);document.getElementById('lab').scrollIntoView({behavior:'smooth'})}
-  else{atlasSampleFilter=b.dataset.id;renderAtlas();document.getElementById('atlas').scrollIntoView({behavior:'smooth'})}
+  else if(b.dataset.act==='atlas'){atlasSampleFilter=b.dataset.id;renderAtlas();document.getElementById('atlas').scrollIntoView({behavior:'smooth'})}
+  else if(b.dataset.act==='details')openSample(b.dataset.id);
+  else if(b.dataset.act==='bookmark'){bookmarks=bookmarks.includes(b.dataset.id)?bookmarks.filter(x=>x!==b.dataset.id):[...bookmarks,b.dataset.id];localStorage.setItem('phyt-bookmarks',JSON.stringify(bookmarks));renderSamples()}
+
 });
 
 /* ============ MICROSCOPE ============ */
-const state={sampleId:'senna',mag:2.7,magLabel:'40×',digital:1,panX:0,panY:0,focus:50,illum:70,selected:null};
-const MAG_LABELS={'1':'4×','1.7':'10×','2.7':'40×','4.2':'100×'};
-const SCALE={'1':['200 µm',150],'1.7':['150 µm',120],'2.7':['100 µm',90],'4.2':['50 µm',70]};
+const state={sampleId:'senna',mag:1,magLabel:'',digital:1,panX:0,panY:0,focus:50,illum:70,selected:null};
 function currentSample(){return SAMPLES.find(s=>s.id===state.sampleId)}
+let initializing=true;
 function loadSample(id){
+  if(!SAMPLES.some(s=>s.id===id))return;if(!initializing){localStorage.setItem('phyt-last',id);$('continueLearning').hidden=false}
   state.sampleId=id;state.selected=null;state.panX=0;state.panY=0;
   const s=currentSample();state.focus=s.best;$('focusRange').value=s.best;$('focusVal').textContent=s.best;$('bestFocusVal').textContent=s.best;
-  $('sampleSelect').value=id;$('vpTitle').textContent=`${s.name} — ${s.prep}`;$('prepInfo').textContent=`${s.family} · ${s.part} · ${s.stain} · ${s.realCap||''}`;
-  $('realImg').src=s.real;
-  $('realImg').onload=()=>{if(realMode)renderHotspots()};
+  $('sampleSelect').value=id;$('vpTitle').textContent=`${s.name} — صورة مرجعية`;$('prepInfo').textContent=`${s.family} · ${s.part} · التحضير/الصبغة والتكبير: غير موثقة للصورة · المصدر: ملف المراجعة المرفق · حقوق إعادة الاستخدام غير محددة`;
+  $('imageLoading').textContent='جارٍ تحميل الصورة…';$('imageLoading').hidden=false;
+  $('realImg').onload=()=>{$('imageLoading').hidden=true};$('realImg').onerror=()=>{$('imageLoading').textContent='تعذر تحميل الصورة.'};$('realImg').src=$('photoSelect').value==='lab'?s.real.replace('.jpg','-lab.jpg'):s.real;
   drawSample($('stageCanvas').getContext('2d'),s,800,600);
   renderHotspots();applyTransform();showPlaceholder();
 }
 function renderHotspots(){
   const s=currentSample(),box=$('hotspots');box.innerHTML='';
-  if(realMode&&s.rh){
-    const img=$('realImg');
-    const nw=img.naturalWidth||800,nh=img.naturalHeight||600;
-    const sc=Math.min(800/nw,600/nh),dw=nw*sc,dh=nh*sc,ox=(800-dw)/2,oy=(600-dh)/2;
-    s.rh.forEach((h,i)=>{
-      const e=s.elements.find(el=>el.n===h.n)||{n:h.n,l:'',c:'tissues',d:s.realCap||'',v:'—'};
-      const b=document.createElement('button');b.className='hotspot'+(isDone(s.id,e.n)?' done':'')+(state.selected===e.n?' selected':'');
-      b.style.left=(ox+h.x/100*dw)+'px';b.style.top=(oy+h.y/100*dh)+'px';b.textContent=isDone(s.id,e.n)?'✓':(i+1);
-      b.innerHTML+=`<span class="tip">${e.n}</span>`;b.setAttribute('aria-label',e.n);
-      b.addEventListener('click',ev=>{ev.stopPropagation();selectElement(e)});
-      box.appendChild(b);
-    });return;
-  }
+  if(realMode){return;}
   s.elements.forEach((e,i)=>{
     if(e.c==='artefacts'&&!$('showArtefacts').checked)return;
     const b=document.createElement('button');b.className='hotspot'+(isDone(s.id,e.n)?' done':'')+(state.selected===e.n?' selected':'');
@@ -567,14 +569,19 @@ function renderHotspots(){
   });
 }
 function applyTransform(){
-  const scale=state.mag*state.digital;
-  $('stage').style.transform=`translate(${state.panX}px,${state.panY}px) scale(${scale})`;
+  const vp=$('viewport'),fit=Math.min(vp.clientWidth/800,vp.clientHeight/600),scale=fit*state.digital;
+  const x=(vp.clientWidth-800*scale)/2+state.panX,y=(vp.clientHeight-600*scale)/2+state.panY;
+  $('stage').style.transform=`translate(${x}px,${y}px) scale(${scale})`;
   const blur=Math.abs(state.focus-currentSample().best)/12;
-  const filt=`blur(${blur.toFixed(1)}px) brightness(${(0.55+state.illum/100*0.75).toFixed(2)}) contrast(${1+Math.abs(state.focus-currentSample().best)/300})`;
+  const filt=`blur(${blur.toFixed(1)}px) brightness(${(0.55+state.illum/100*0.75).toFixed(2)})`;
   $('stageCanvas').style.filter=filt;$('realImg').style.filter=filt;
-  $('vpMag').textContent=state.magLabel;
-  const sc=SCALE[String(state.mag)]||SCALE['2.7'];$('scaleLabel').textContent=sc[0];$('scaleLine').style.width=sc[1]/state.digital+'px';
+  $('vpMag').textContent=state.digital.toFixed(1)+'× رقمي';
 }
+function fitView(){state.panX=state.panY=0;state.digital=1;$('digitalZoom').value=1;$('digitalVal').textContent='1.0×';applyTransform()}
+$('fitBtn').onclick=fitView;$('resetZoomBtn').onclick=()=>{state.digital=1;$('digitalZoom').value=1;$('digitalVal').textContent='1.0×';applyTransform()};
+$('fullBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('viewport').requestFullscreen()}catch(e){$('imageLoading').hidden=false;$('imageLoading').textContent='ملء الشاشة غير متاح في هذا المتصفح.'}};
+document.addEventListener('fullscreenchange',()=>requestAnimationFrame(applyTransform));window.addEventListener('resize',applyTransform);
+$('continueLearning').onclick=()=>{const id=localStorage.getItem('phyt-last');if(id)loadSample(id);$('lab').scrollIntoView({behavior:'smooth'})};
 function selectElement(e){
   state.selected=e.n;markDone(state.sampleId,e.n);renderHotspots();
   const s=currentSample();
@@ -584,18 +591,20 @@ function selectElement(e){
   <div class="info-grid"><div><span>العينة</span><b>${s.name}</b></div><div><span>القيمة التشخيصية</span><b>${e.v}</b></div><div><span>الحالة</span><b style="color:var(--accent2)">تم التعرف عليها ✓</b></div></div>`;
 }
 function showPlaceholder(){
-  $('infoPanel').innerHTML=`<span class="cat-badge">لم تُحدَّد عينة بعد</span><h3 style="margin-top:10px">اضغط على أي عنصر في مجال الرؤية</h3><p style="color:var(--muted);margin:6px 0 0">كل نقطة صفراء تمثّل عنصرًا تشخيصيًا حقيقيًا في العينة. اضغط عليها لقراءة اسمها ووظيفتها وقيمتها في التعرف.</p>`;
+  const s=currentSample();$('infoPanel').innerHTML=`<span class="cat-badge">عناصر للمراجعة</span><h3>العناصر التشخيصية في ${s.name}</h3><p class="meta">المواضع غير مُتحقَّق منها؛ لا تمثل القائمة تعليقات على الصورة. في وضع المراجعة المخفية افتح كل عنصر بعد محاولتك؛ اسم العينة قد يظهر في الصورة نفسها.</p>${s.elements.map((e,i)=>`<details data-element-index="${i}" ${$('showLabels').checked?'open':''}><summary>${$('showLabels').checked?e.n:'اكشف العنصر'}</summary><b>${e.n}</b> · ${e.l}<p>${e.d}</p><button type="button" class="btn btn-ghost btn-sm" data-reviewed="${i}">تمت المراجعة ✓</button></details>`).join('')}`;
+  $('infoPanel').querySelectorAll('[data-reviewed]').forEach(b=>b.addEventListener('click',()=>{markDone(s.id,s.elements[+b.dataset.reviewed].n);b.textContent='تمت المراجعة ✓';b.disabled=true}));
+
 }
 $('sampleSelect').innerHTML=SAMPLES.map(s=>`<option value="${s.id}">${s.name} — ${s.latin}</option>`).join('');
 $('sampleSelect').addEventListener('change',e=>loadSample(e.target.value));
-$('objGrid').addEventListener('click',e=>{const b=e.target.closest('.obj');if(!b)return;document.querySelectorAll('.obj').forEach(x=>x.classList.remove('active'));b.classList.add('active');state.mag=parseFloat(b.dataset.mag);state.magLabel=MAG_LABELS[b.dataset.mag];applyTransform()});
+$('photoSelect').addEventListener('change',()=>loadSample(state.sampleId));
 $('digitalZoom').addEventListener('input',e=>{state.digital=parseFloat(e.target.value);$('digitalVal').textContent=state.digital.toFixed(1)+'×';applyTransform()});
 $('focusRange').addEventListener('input',e=>{state.focus=+e.target.value;$('focusVal').textContent=e.target.value;applyTransform()});
 $('bestFocusBtn').addEventListener('click',()=>{state.focus=currentSample().best;$('focusRange').value=state.focus;$('focusVal').textContent=state.focus;applyTransform()});
 $('illumRange').addEventListener('input',e=>{state.illum=+e.target.value;$('illumVal').textContent=e.target.value+'%';applyTransform()});
 $('showArtefacts').addEventListener('change',renderHotspots);
-$('showLabels').addEventListener('change',()=>{$('hotspots').style.display=$('showLabels').checked?'block':'none'});
-document.querySelector('.pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.panX+=+b.dataset.dx;state.panY+=+b.dataset.dy;applyTransform()});
+$('showLabels').addEventListener('change',()=>{if(!realMode)$('hotspots').style.display=$('showLabels').checked?'block':'none';showPlaceholder()});
+document.querySelector('.pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.dx===0&&+b.dataset.dy===0){state.panX=state.panY=0}else{state.panX+=+b.dataset.dx;state.panY+=+b.dataset.dy}applyTransform()});
 /* drag + wheel */
 (function(){
   const vp=$('viewport');let drag=null;
@@ -606,15 +615,16 @@ document.querySelector('.pad').addEventListener('click',e=>{const b=e.target.clo
 })();
 
 /* ============ ATLAS ============ */
-let atlasCat='all',atlasSampleFilter='all';
+let atlasCat='all',atlasSampleFilter='all',atlasQuery='';
+$('atlasSearch').addEventListener('input',e=>{atlasQuery=e.target.value.trim().toLowerCase();atlasSampleFilter='all';renderAtlas()});
 (function(){
   const f=$('atlasFilters');
   f.innerHTML=`<button class="chip active" data-c="all">الكل (${totalElements})</button>`+Object.entries(CATS).map(([k,v])=>`<button class="chip" data-c="${k}">${v} (${ALL_ELEMENTS.filter(e=>e.c===k).length})</button>`).join('');
-  f.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));b.classList.add('active');atlasCat=b.dataset.c;renderAtlas()});
+  f.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));b.classList.add('active');atlasCat=b.dataset.c;atlasSampleFilter='all';renderAtlas()});
 })();
 function renderAtlas(){
   const grid=$('atlasGrid');grid.innerHTML='';
-  ALL_ELEMENTS.filter(e=>(atlasCat==='all'||e.c===atlasCat)&&(atlasSampleFilter==='all'||e.sampleId===atlasSampleFilter)).forEach(e=>{
+  ALL_ELEMENTS.filter(e=>(atlasCat==='all'||e.c===atlasCat)&&(atlasSampleFilter==='all'||e.sampleId===atlasSampleFilter)&&(!atlasQuery||[e.n,e.l,e.sampleName,e.d].some(v=>v.toLowerCase().includes(atlasQuery)))).forEach(e=>{
     const b=document.createElement('button');b.className='atlas-card';
     b.innerHTML=`<span class="cat-badge">${CATS[e.c]}</span><h4>${e.n}</h4><div class="latin">${e.l}</div><p>${e.d}</p><p style="color:var(--accent3);font-weight:800;margin-top:10px">${e.sampleName} · القيمة: ${e.v}</p>`;
     b.addEventListener('click',()=>openDialog(e));grid.appendChild(b);
@@ -622,59 +632,49 @@ function renderAtlas(){
   if(!grid.children.length)grid.innerHTML='<p style="color:var(--muted)">لا توجد عناصر في هذا التصنيف.</p>';
 }
 let dialogEl=null;
-function openDialog(e){dialogEl=e;$('dCat').textContent=CATS[e.c];$('dName').textContent=e.n;$('dLatin').textContent=e.l;$('dDesc').textContent=e.d;$('dSample').textContent=e.sampleName;$('dValue').textContent=e.v;$('elDialog').showModal()}
+function openDialog(e){dialogEl=e;$('dImage').src=SAMPLES.find(s=>s.id===e.sampleId).real;$('dCat').textContent=CATS[e.c];$('dName').textContent=e.n;$('dLatin').textContent=e.l;$('dDesc').textContent=e.d;$('dSample').textContent=e.sampleName;$('dValue').textContent=e.v;$('elDialog').showModal()}
 $('dialogClose').addEventListener('click',()=>$('elDialog').close());
 $('dialogClose2').addEventListener('click',()=>$('elDialog').close());
 $('dGoto').addEventListener('click',()=>{if(!dialogEl)return;$('elDialog').close();loadSample(dialogEl.sampleId);const e=dialogEl;setTimeout(()=>selectElement(e),50);document.getElementById('lab').scrollIntoView({behavior:'smooth'})});
 
 /* ============ QUIZ ============ */
-let q={correct:0,wrong:0,streak:0,count:0,current:null,answered:false};
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function newQuestion(){
-  q.count++;q.answered=false;$('qCount').textContent=q.count;$('nextQuizBtn').style.display='none';$('quizFeedback').className='feedback';
-  const el=ALL_ELEMENTS[Math.floor(Math.random()*ALL_ELEMENTS.length)];
-  const sample=SAMPLES.find(s=>s.id===el.sampleId);
-  const mode=Math.random()<.5?'identify':'assign';
-  q.current={el,sample,mode};
-  const cv=$('quizCanvas');cv.style.display='block';
-  const ctx=cv.getContext('2d');
-  const rh=(sample.rh||[]).find(h=>h.n===el.n);
-  const img=new Image();img.crossOrigin='anonymous';
-  img.onload=()=>{
-    const off=document.createElement('canvas');off.width=img.naturalWidth;off.height=img.naturalHeight;
-    off.getContext('2d').drawImage(img,0,0);
-    const px=rh?rh.x:el.x,py=rh?rh.y:el.y;
-    const cx=px/100*off.width,cy=py/100*off.height,sz=Math.min(off.width,off.height)*.42;
-    ctx.drawImage(off,cx-sz/2,cy-sz/2,sz,sz,0,0,340,340);
-    ctx.strokeStyle='#f2b705';ctx.lineWidth=4;ctx.strokeRect(150,150,40,40);
-  };
-  img.onerror=()=>{const off=document.createElement('canvas');off.width=800;off.height=600;drawSample(off.getContext('2d'),sample,800,600);const cx=el.x/100*800,cy=el.y/100*600;ctx.drawImage(off,cx-170,cy-170,340,340,0,0,340,340);ctx.strokeStyle='#f2b705';ctx.lineWidth=4;ctx.strokeRect(150,150,40,40)};
-  img.src=sample.real;
-  let options,prompt,answer;
-  if(mode==='identify'){
-    prompt=`ما اسم العنصر التشخيصي المحدَّد بالمربع الأصفر في عينة «${sample.name}»؟`;
-    options=shuffle([el,...shuffle(ALL_ELEMENTS.filter(e=>e.sampleId===sample.id&&e.n!==el.n)).slice(0,3)]).map(e=>e.n);answer=el.n;
-  }else{
-    prompt=`العنصر «${el.n}» (${el.l}) ينتمي إلى أي عينة؟`;
-    options=shuffle([sample,...shuffle(SAMPLES.filter(s=>s.id!==sample.id)).slice(0,3)]).map(s=>`${s.name} — ${s.latin}`);answer=`${sample.name} — ${sample.latin}`;
-  }
-  q.answer=answer;
-  $('quizPrompt').textContent=prompt;
-  const box=$('quizOptions');box.innerHTML='';
-  options.forEach(o=>{const b=document.createElement('button');b.className='option';b.textContent=o;b.addEventListener('click',()=>answerQ(b,o));box.appendChild(b)});
+let q={queue:[],index:0,correct:0,wrong:0,streak:0,results:[],current:null,answered:false,timer:null,end:0,exam:false};
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function makeQuestion(el,type){
+ const s=SAMPLES.find(x=>x.id===el.sampleId), other=shuffle(SAMPLES.filter(x=>x.id!==s.id&&!x.elements.some(e=>e.n===el.n)));
+ let prompt,answer,options;
+ if(type==='element'||type==='differentiate'){
+   prompt=type==='differentiate'?`أي عنصر يرتبط بـ «${s.name}» بدلًا من «${other[0].name}» وفق قائمة المراجعة؟`:`أي عنصر من عناصر «${s.name}» التشخيصية؟`;
+   answer=el.n;options=shuffle([answer,...shuffle(ALL_ELEMENTS.filter(e=>e.sampleId!==s.id&&!s.elements.some(x=>x.n===e.n)).map(e=>e.n)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3)]);
+ }else{
+   prompt=type==='drug'?`أي عقار يرتبط بالعنصر «${el.n}»؟`:`صِل العنصر «${el.n}» بالعقار المناسب:`;
+   answer=s.name;options=shuffle([answer,...other.slice(0,3).map(x=>x.name)]);
+ }
+ return {el,s,prompt,answer,options,type};
 }
-function answerQ(btn,choice){
-  if(q.answered)return;q.answered=true;
-  const ok=choice===q.answer;
-  document.querySelectorAll('#quizOptions .option').forEach(b=>{b.disabled=true;if(b.textContent===q.answer)b.classList.add('correct');else if(b===btn)b.classList.add('wrong')});
-  if(ok){q.correct++;q.streak++}else{q.wrong++;q.streak=0}
-  $('qCorrect').textContent=q.correct;$('qWrong').textContent=q.wrong;$('qStreak').textContent=q.streak;
-  const fb=$('quizFeedback');fb.className='feedback show '+(ok?'ok':'no');
-  fb.innerHTML=ok?`إجابة صحيحة! ${q.current.el.d}`:`الإجابة الصحيحة: <b>${q.answer}</b> — ${q.current.el.d}`;
-  $('nextQuizBtn').style.display='inline-flex';
+function startQuiz(retry=false){
+ clearInterval(q.timer);const type=$('quizType').value;
+ const wrong=q.results.filter(r=>!r.ok).map(r=>r.question);
+ const chosen=retry?wrong:shuffle(ALL_ELEMENTS).slice(0,10).map(el=>makeQuestion(el,type==='mixed'?shuffle(['drug','element','match','differentiate'])[0]:type));
+ if(!chosen.length)return;
+ q={queue:chosen,index:0,correct:0,wrong:0,streak:0,results:[],current:null,answered:false,timer:null,end:0,exam:$('examMode').checked};
+ $('retryQuiz').hidden=true;$('newQuizBtn').textContent='ابدأ اختبارًا جديدًا';updateScore();
+ const mins=Math.min(60,Math.max(0,Number($('quizMinutes').value)||0));
+ if(mins){q.end=Date.now()+mins*60000;const tick=()=>{const n=Math.max(0,Math.ceil((q.end-Date.now())/1000));$('quizTimer').textContent=`الوقت المتبقي: ${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;if(!n)finishQuiz(true)};tick();q.timer=setInterval(tick,1000)}else $('quizTimer').textContent='بدون مؤقت';
+ showQuestion();
 }
-$('newQuizBtn').addEventListener('click',newQuestion);
-$('nextQuizBtn').addEventListener('click',newQuestion);
+function updateScore(){$('qCorrect').textContent=q.exam?'—':q.correct;$('qWrong').textContent=q.exam?'—':q.wrong;$('qStreak').textContent=q.exam?'—':q.streak;$('qCount').textContent=`${Math.min(q.index+1,q.queue.length)} / ${q.queue.length}`}
+function showQuestion(){
+ if(q.index>=q.queue.length){finishQuiz();return}q.current=q.queue[q.index];q.answered=false;updateScore();$('quizPrompt').textContent=q.current.prompt;$('quizCanvas').style.display='none';$('quizFeedback').className='feedback';$('nextQuizBtn').style.display='none';
+ const box=$('quizOptions');box.innerHTML='';q.current.options.forEach(choice=>{const b=document.createElement('button');b.className='option';b.textContent=choice;b.onclick=()=>answerQ(b,choice);box.appendChild(b)});
+}
+function answerQ(btn,choice){if(q.answered)return;q.answered=true;const ok=choice===q.current.answer;q.results.push({question:q.current,choice,ok});if(ok){q.correct++;q.streak++}else{q.wrong++;q.streak=0}updateScore();
+ document.querySelectorAll('#quizOptions .option').forEach(b=>{b.disabled=true;if(!q.exam){if(b.textContent===q.current.answer)b.classList.add('correct');else if(b===btn)b.classList.add('wrong')}else if(b===btn)b.classList.add('selected')});
+ if(!q.exam){const fb=$('quizFeedback');fb.className='feedback show '+(ok?'ok':'no');fb.textContent=(ok?'إجابة صحيحة. ':'الإجابة الصحيحة: '+q.current.answer+' — ')+q.current.el.d}
+ $('nextQuizBtn').textContent=q.index===q.queue.length-1?'عرض النتيجة':'السؤال التالي ←';$('nextQuizBtn').style.display='inline-flex';
+}
+function finishQuiz(timedOut=false){clearInterval(q.timer);q.timer=null;$('qCorrect').textContent=q.correct;$('qWrong').textContent=q.wrong;$('qStreak').textContent=q.streak;$('quizPrompt').textContent=(timedOut?'انتهى الوقت. ':'انتهى الاختبار. ')+`النتيجة ${q.correct} من ${q.queue.length} — درجة لكل إجابة صحيحة.`;$('quizOptions').innerHTML='';$('nextQuizBtn').style.display='none';const fb=$('quizFeedback');fb.className='feedback show';fb.innerHTML=q.results.map((r,i)=>`<p>${i+1}. ${r.ok?'✓':'✗'} ${r.question.prompt}<br>إجابتك: ${r.choice} · الصحيح: ${r.question.answer}<br>${r.question.el.d}</p>`).join('')+(q.results.length<q.queue.length?`<p>أسئلة لم تُجب: ${q.queue.length-q.results.length}</p>`:'');$('retryQuiz').hidden=!q.results.some(r=>!r.ok)}
+$('newQuizBtn').addEventListener('click',()=>startQuiz(false));$('retryQuiz').addEventListener('click',()=>startQuiz(true));$('nextQuizBtn').addEventListener('click',()=>{q.index++;showQuestion()});
 
 /* ============ REAL PHOTOS ============ */
 const REAL_GALLERY=[
@@ -706,8 +706,8 @@ function renderRealHotspots(){
   const box=$('realHotspots');box.innerHTML='';const list=$('realList');list.innerHTML='';
   const g=REAL_GALLERY[galleryIdx];
   const sample=SAMPLES.find(s=>s.real===g.src);
-  const spots=sample&&sample.rh?sample.rh.map(h=>{const e=sample.elements.find(el=>el.n===h.n)||{n:h.n,l:'',c:'tissues',d:sample.realCap,v:'—'};return{...e,x:h.x,y:h.y}}):[];
-  if(!spots.length){list.innerHTML=`<p style="color:var(--muted);font-size:.9rem">${g.title} — ${g.sub}. قارنها بعناصر العينة في الأطلس.</p>`;return}
+  const spots=[]; // المواضع الأصلية لم تُوثّق بعد
+  if(!spots.length){list.innerHTML=`<p style="color:var(--muted);font-size:.9rem">${g.title} — ${g.sub}. قارنها بعناصر العينة في الأطلس؛ المواضع بحاجة لمراجعة.</p>`;return}
   spots.forEach((e,i)=>{
     const b=document.createElement('button');b.className='hotspot';b.style.left=e.x+'%';b.style.top=e.y+'%';b.textContent=i+1;
     b.innerHTML+=`<span class="tip">${e.n}</span>`;b.addEventListener('click',()=>selectReal(e));box.appendChild(b);
@@ -720,22 +720,22 @@ function selectReal(e){
   $('realInfo').innerHTML=`<span class="cat-badge">${CATS[e.c]||'عنصر'} · صورة حقيقية</span><h3 style="margin-top:10px">${e.n}</h3><div class="latin">${e.l||''}</div><p style="color:var(--muted)">${e.d||''}</p><div class="info-grid"><div><span>القيمة التشخيصية</span><b>${e.v||'—'}</b></div><div><span>تدريب</span><b>قارنها بعناصر العينة في الميكروسكوب والأطلس</b></div></div>`;
 }
 function showGallery(i){
-  galleryIdx=i;const g=REAL_GALLERY[i];
+  galleryIdx=i;const g=REAL_GALLERY[i];const s=SAMPLES.find(x=>g.src===x.real||g.src===x.real.replace('.jpg','-lab.jpg'));
   $('realMainImg').src=g.src;
   document.querySelectorAll('.real-item[data-g]').forEach(el=>el.style.borderColor=+el.dataset.g===i?'var(--accent)':'');
-  $('realInfo').innerHTML=`<span class="cat-badge">صورة حقيقية</span><h3 style="margin-top:10px">${g.title}</h3><p style="color:var(--muted)">${g.sub} — اضغط على النقاط الصفراء لتحديد العناصر الظاهرة في الصورة.</p>`;
+  $('realInfo').innerHTML=`<span class="cat-badge">من ملف المراجعة</span><h3 style="margin-top:10px">${g.title}</h3><p style="color:var(--muted)">${g.sub}</p><p class="meta">العينة: ${s.name} · الجزء: ${s.part} · التحضير، الصبغة والتكبير: غير موثقة · المصدر: ملف Phytotherapy Revision Clearer Samples المرفق · حقوق إعادة الاستخدام غير محددة. أماكن العناصر لم تُراجع بعد.</p>`;
   renderRealHotspots();
 }
 $('realUpload').addEventListener('change',e=>{
-  const f=e.target.files[0];if(!f)return;
+  const f=e.target.files[0];if(!f)return;$('realHotspots').innerHTML='';$('realList').innerHTML='';
   const r=new FileReader();r.onload=()=>{$('realMainImg').src=r.result;$('realInfo').innerHTML=`<span class="cat-badge">صورتك</span><h3 style="margin-top:10px">دي صورتك الحقيقية</h3><p style="color:var(--muted)">قارن القطع الظاهرة فيها بعناصر العينات في المحاكاة والأطلس. ارفع صورة تانية في أي وقت.</p>`;$('realFrame').scrollIntoView({behavior:'smooth'})};r.readAsDataURL(f);
 });
 function setSource(real){
   realMode=real;
   $('srcSim').classList.toggle('active',!real);$('srcReal').classList.toggle('active',real);
   $('stageCanvas').style.display=real?'none':'block';$('realImg').style.display=real?'block':'none';
-  $('srcNote').textContent=real?'وضع الصورة الحقيقية: صورة طبيعية تحت الميكروسكوب لهذه العينة — النقاط الصفراء عناصر ظاهرة فعلًا في الصورة.':'وضع المحاكاة: رسم تفاعلي بنفس العناصر — بدّل للصورة الحقيقية للتدريب على الصورة الطبيعية.';
-  renderHotspots();applyTransform();
+  $('srcNote').textContent=real?'صورة من ملف المراجعة؛ بعض الصور مجمّعات أو رسومات. المواضع غير موثقة، وتفاصيل الصورة قد لا تكون واضحة.':'رسم توضيحي مولّد آليًا للتجربة فقط، ليس تمثيلًا تشريحيًا موثوقًا.';
+  $('imageLoading').hidden=!real||($('realImg').complete&&$('realImg').naturalWidth>0);renderHotspots();applyTransform();showPlaceholder();
 }
 $('srcSim').addEventListener('click',()=>setSource(false));
 $('srcReal').addEventListener('click',()=>setSource(true));
@@ -749,7 +749,7 @@ $('srcReal').addEventListener('click',()=>setSource(true));
     b.addEventListener('click',()=>showGallery(i));list.appendChild(b);
   });
 })();
-renderSamples();renderAtlas();loadSample('senna');setSource(true);updateProgressUI();showGallery(0);
+renderSamples();renderAtlas();loadSample('senna');initializing=false;$('continueLearning').hidden=!SAMPLES.some(s=>s.id===localStorage.getItem('phyt-last'));setSource(true);updateProgressUI();showGallery(0);
 </script>
 </body>
 </html>
