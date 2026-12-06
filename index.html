@@ -97,7 +97,7 @@ input[type=range]{accent-color:var(--accent)}
 .pad button:hover{background:var(--panel2)}
 .toggle-row{display:flex;gap:14px;flex-wrap:wrap}
 .toggle-row label{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.9rem;color:var(--muted)}
-.viewport-wrap{background:#020a05;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.viewport-wrap{background:#020a05;border:2px solid #1f2937;border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 50px #000a,inset 0 0 0 1px #000}
 .viewport-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--panel);flex-wrap:wrap;gap:8px}
 .viewport-head b{font-size:.95rem}
 .viewport{position:relative;height:480px;overflow:hidden;background:#000;cursor:grab;touch-action:none}
@@ -107,13 +107,13 @@ input[type=range]{accent-color:var(--accent)}
 .viewport:active{cursor:grabbing}
 .stage{position:absolute;top:0;left:0;width:800px;height:600px;transform-origin:0 0}
 .stage canvas{width:800px;height:600px;display:block}
-.stage img.real-img{width:800px;height:600px;display:none;object-fit:cover;background:#000}
+.stage img.real-img{width:800px;height:600px;display:none;object-fit:contain;background:#000}
 .real-badge{display:inline-flex;align-items:center;gap:6px;background:#14532d;border:1px solid var(--accent2);color:#d1fae5;border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:800}
 .real-grid{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
-.real-frame{background:#000;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:relative;display:grid;place-items:center;padding:26px 10px}
-.real-frame img{width:min(540px,92%);aspect-ratio:1;display:block;object-fit:cover;background:#000;border-radius:50%;border:10px solid #111827;box-shadow:inset 0 0 60px #000c,0 0 0 2px #374151,0 20px 50px #000b;filter:contrast(1.06) saturate(1.08)}
-.real-frame::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 55%,#00000066 85%,#000);pointer-events:none}
-#realHotspots{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(540px,92%);aspect-ratio:1;display:block}
+.real-frame{background:#000;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:relative}
+.real-frame img{width:100%;display:block;background:#000;filter:contrast(1.06) saturate(1.08)}
+.real-frame::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 62%,#00000055 88%,#000000cc);pointer-events:none;z-index:2}
+#realHotspots{position:absolute;inset:0;display:block;z-index:3}
 #realHotspots .hotspot{position:absolute}
 .real-frame .hotspot{width:38px;height:38px;margin:-19px 0 0 -19px}
 .upload-box{border:2px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;background:var(--panel)}
@@ -168,7 +168,7 @@ dialog::backdrop{background:#000c}
 .dialog-body{padding:24px}
 .dialog-body h3{margin:0 0 4px;font-size:1.4rem}
 .close-x{float:left;background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:10px;width:36px;height:36px;font-size:1.1rem}
-@media(max-width:900px){.hero-grid,.lab-grid,.quiz-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.viewport{height:360px}}
+@media(max-width:900px){.hero-grid,.lab-grid,.quiz-grid,.real-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.viewport{height:340px}.nav-links{margin-inline-start:0}.hero{padding:36px 0 20px}section{padding:36px 0}}
 </style>
 </head>
 <body>
@@ -541,16 +541,20 @@ function loadSample(id){
   const s=currentSample();state.focus=s.best;$('focusRange').value=s.best;$('focusVal').textContent=s.best;$('bestFocusVal').textContent=s.best;
   $('sampleSelect').value=id;$('vpTitle').textContent=`${s.name} — ${s.prep}`;$('prepInfo').textContent=`${s.family} · ${s.part} · ${s.stain} · ${s.realCap||''}`;
   $('realImg').src=s.real;
+  $('realImg').onload=()=>{if(realMode)renderHotspots()};
   drawSample($('stageCanvas').getContext('2d'),s,800,600);
   renderHotspots();applyTransform();showPlaceholder();
 }
 function renderHotspots(){
   const s=currentSample(),box=$('hotspots');box.innerHTML='';
   if(realMode&&s.rh){
+    const img=$('realImg');
+    const nw=img.naturalWidth||800,nh=img.naturalHeight||600;
+    const sc=Math.min(800/nw,600/nh),dw=nw*sc,dh=nh*sc,ox=(800-dw)/2,oy=(600-dh)/2;
     s.rh.forEach((h,i)=>{
       const e=s.elements.find(el=>el.n===h.n)||{n:h.n,l:'',c:'tissues',d:s.realCap||'',v:'—'};
       const b=document.createElement('button');b.className='hotspot'+(isDone(s.id,e.n)?' done':'')+(state.selected===e.n?' selected':'');
-      b.style.left=h.x+'%';b.style.top=h.y+'%';b.textContent=isDone(s.id,e.n)?'✓':(i+1);
+      b.style.left=(ox+h.x/100*dw)+'px';b.style.top=(oy+h.y/100*dh)+'px';b.textContent=isDone(s.id,e.n)?'✓':(i+1);
       b.innerHTML+=`<span class="tip">${e.n}</span>`;b.setAttribute('aria-label',e.n);
       b.addEventListener('click',ev=>{ev.stopPropagation();selectElement(e)});
       box.appendChild(b);
