@@ -1,6 +1,11 @@
 {
   "name": "phyt-virtual-lab",
   "private": true,
-  "scripts": { "test:browser": "node tests/browser-qa.cjs" },
-  "devDependencies": { "playwright-core": "1.54.2" }
+  "scripts": {
+    "test:browser": "node tests/browser-qa.cjs",
+    "test:simulation": "node tests/simulation-qa.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.54.2"
+  }
 }
