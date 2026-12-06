@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>المعمل الافتراضي للعقاقير · Virtual Pharmacognosy Lab</title>
 <meta name="description" content="معمل عقاقير افتراضي بميكروسكوب ضوئي: افحص 11 عينة نباتية، حدّد العناصر التشخيصية، واختبر نفسك في التعرف العملي.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07130d; --bg2:#0a1f16; --panel:#0f2a1e; --panel2:#123524; --line:#1e4d36;
@@ -175,13 +172,15 @@ dialog::backdrop{background:#000c}
 #lab .wrap{max-width:1450px}.lab-grid{grid-template-columns:290px minmax(0,1fr)}
 #quizMinutes{background:var(--bg2);color:var(--txt);border:1px solid var(--line);padding:8px;border-radius:8px}
 @media(max-width:900px){.lab-grid{grid-template-columns:1fr}.lab-grid>div{grid-row:1}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}}
+.osd-viewer{position:absolute;inset:0;z-index:3;background:#000}.viewport::after,.viewport::before{z-index:1}.osd-viewer canvas{outline:none}.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.compare-view{height:360px;background:#000;border-radius:12px;overflow:hidden}.compare-actions{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.compare-actions button{padding:8px 12px}.compare-view:fullscreen{height:100vh}.data-table{width:100%;border-collapse:collapse;text-align:start}.data-table th,.data-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.table-wrap{overflow-x:auto}.atlas-filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.atlas-filters select,.compare-panel select{background:var(--bg2);color:var(--txt);border:1px solid var(--line);padding:9px;border-radius:8px;max-width:100%}.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.dashboard-grid .panel{min-width:0}.data-table th{text-align:start}.diag-unavailable{border:1px dashed var(--line);border-radius:10px;padding:10px;color:var(--muted)}.osd-unavailable{padding:20px;color:#fff}.dialog-body img{max-width:100%}@media(max-width:900px){.compare-grid{grid-template-columns:1fr}.compare-view{height:300px}}
+@media(max-width:600px){header{position:relative}.nav{padding:10px 0;gap:8px}.logo{font-size:1rem}.nav-links{width:100%;flex-wrap:nowrap;overflow-x:auto;margin:0;scrollbar-width:thin}.nav-links a{white-space:nowrap;padding:6px 10px}.progress-pill{padding:4px 10px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="logo" href="#top"><span class="logo-badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22V10M12 10C12 5 8 2 3 2c0 6 3 9 9 8ZM12 10c0-5 4-8 9-8 0 6-3 9-9 8Z" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/></svg></span> Phyt · المعمل الافتراضي للعقاقير</a>
   <nav class="nav-links">
-    <a href="#samples">العينات</a><a href="#lab">الميكروسكوب</a><a href="#real-photos">صور حقيقية</a><a href="#atlas">الأطلس</a><a href="#quiz">الاختبار</a>
+    <a href="#dashboard">تقدمي</a><a href="#samples">العينات</a><a href="#lab">الميكروسكوب</a><a href="#real-photos">صور المراجعة</a><a href="#atlas">الأطلس</a><a href="#quiz">الاختبار</a><a href="#compare">المقارنة</a>
   </nav>
   <span class="progress-pill" id="navProgress">التقدم 0%</span>
 </div></header>
@@ -232,6 +231,7 @@ dialog::backdrop{background:#000c}
   </div>
 </div></section>
 
+<section id="dashboard"><div class="wrap"><div class="sec-head"><div><h2>لوحة المذاكرة</h2><p>محفوظة على هذا الجهاز فقط.</p></div></div><div class="dashboard-grid"><div class="panel"><b>التقدم</b><div id="dashboardProgress"></div></div><div class="panel"><b>آخر العينات</b><div id="dashboardRecent"></div></div><div class="panel"><b>العينات المكتملة</b><div id="dashboardCompleted"></div></div><div class="panel"><b>نتائج الاختبارات</b><div id="dashboardExams"></div></div><div class="panel"><b>اقتراح للمتابعة</b><div id="dashboardNext"></div></div></div></div></section>
 <section id="samples"><div class="wrap">
   <div class="sec-head">
     <div><h2>مكتبة العينات النباتية</h2><p>11 عقارًا طبيًا من ملف المراجعة، كل واحد بعناصره التشخيصية وقطاعه الخاص.</p></div>
@@ -260,7 +260,7 @@ dialog::backdrop{background:#000c}
       <div class="field"><label>مصدر الصورة</label>
         <div class="obj-grid" style="grid-template-columns:1fr 1fr">
           <button class="obj" id="srcSim">محاكاة</button>
-          <button class="obj active" id="srcReal">صورة حقيقية</button>
+          <button class="obj active" id="srcReal">صورة من الملف</button>
         </div>
         <p style="color:var(--muted);font-size:.8rem;margin:8px 0 0" id="srcNote">صور من ملف المراجعة؛ بعض الصور قد تشمل رسومات.</p>
       </div>
@@ -271,6 +271,7 @@ dialog::backdrop{background:#000c}
         <input type="range" id="focusRange" min="0" max="100" value="50">
         <button class="btn btn-ghost btn-sm" id="bestFocusBtn" style="margin-top:8px">ضبط على أفضل تركيز</button>
       </div>
+      <div class="field"><label for="contrastRange">التباين: <span id="contrastVal">100%</span></label><input type="range" id="contrastRange" min="50" max="200" value="100"></div>
       <div class="field"><label>الإضاءة المحاكاة: <span id="illumVal">70%</span></label><input type="range" id="illumRange" min="10" max="100" value="70"></div>
       <div class="field"><label>تحريك المسرح</label>
         <div class="pad">
@@ -288,9 +289,9 @@ dialog::backdrop{background:#000c}
     <div>
       <div class="viewport-wrap">
         <div class="viewport-head"><b id="vpTitle">—</b><span id="vpMag" style="color:var(--accent);font-weight:900">1.0× رقمي</span></div>
-        <div class="viewport-head"><button class="btn btn-ghost btn-sm" id="fitBtn">ملاءمة وإعادة التمركز</button><button class="btn btn-ghost btn-sm" id="resetZoomBtn">إعادة التكبير</button><button class="btn btn-ghost btn-sm" id="fullBtn">ملء الشاشة</button></div>
+        <div class="viewport-head"><button class="btn btn-ghost btn-sm" id="zoomInBtn" aria-label="تكبير الصورة">＋</button><button class="btn btn-ghost btn-sm" id="zoomOutBtn" aria-label="تصغير الصورة">−</button><button class="btn btn-ghost btn-sm" id="fitBtn">ملاءمة وإعادة التمركز</button><button class="btn btn-ghost btn-sm" id="resetZoomBtn">إعادة التكبير</button><button class="btn btn-ghost btn-sm" id="fullBtn">ملء الشاشة</button></div>
         <div class="viewport" id="viewport">
-          <div class="stage" id="stage"><canvas id="stageCanvas" width="800" height="600"></canvas><img class="real-img" id="realImg" src="assets/real/senna.jpg" alt="صورة حقيقية تحت الميكروسكوب"><div id="hotspots"></div></div>
+          <div id="osdMain" class="osd-viewer" role="img" aria-label="عارض صورة العينة؛ اسحب للتحريك واستخدم عجلة الماوس أو زري التكبير"></div><div class="stage" id="stage"><canvas id="stageCanvas" width="800" height="600"></canvas><img class="real-img" id="realImg" src="assets/real/senna.jpg" alt="صورة حقيقية تحت الميكروسكوب"><div id="hotspots"></div></div>
           <div id="imageLoading" class="scale-bar" role="status">جارٍ تحميل الصورة…</div>
         </div>
         <div class="hint">المقياس والتكبير البصري غير معروفين؛ التكبير هنا رقمي فقط. لا توجد تعليقات موضعية موثّقة للصور.</div>
@@ -341,7 +342,7 @@ dialog::backdrop{background:#000c}
     <div><h2>أطلس العناصر التشخيصية</h2><p>ابحث في أسماء العناصر والعينات ثم اضغط للاطلاع على الوصف. صور التفاصيل غير محددة الموضع بعد.</p><input class="search" id="atlasSearch" type="search" placeholder="ابحث عن عنصر أو عينة..."></div>
     <div class="chips" id="atlasFilters"></div>
   </div>
-  <div class="atlas-grid" id="atlasGrid"></div>
+  <div class="atlas-filters"><label>العينة <select id="atlasPlant"><option value="all">كل العينات</option></select></label><label>الجزء <select id="atlasPart"><option value="all">كل الأجزاء</option><option value="leaf">أوراق</option><option value="herb">أعشاب</option><option value="seed">بذور</option><option value="flower">زهور</option><option value="root">جذور وريزومات</option><option value="fruit">ثمار</option></select></label></div><div class="atlas-grid" id="atlasGrid"></div>
 </div></section>
 
 <section id="quiz"><div class="wrap">
@@ -352,6 +353,7 @@ dialog::backdrop{background:#000c}
       <div class="score"><b id="qWrong" style="color:var(--danger)">0</b><span>خطأ</span></div>
       <div class="score"><b id="qStreak" style="color:var(--accent)">0</b><span>متتالية</span></div>
       <div class="score"><b id="qCount">سؤال —</b><span>رقم السؤال</span></div>
+      <label class="field">العينة <select id="quizPlant"><option value="all">كل العينات</option></select></label>
       <label class="field">النوع <select id="quizType"><option value="mixed">متنوع</option><option value="drug">تحديد العقار</option><option value="element">تحديد العنصر</option><option value="match">ربط العنصر بالعقار</option><option value="differentiate">التمييز</option></select></label>
       <label class="toggle-row"><input type="checkbox" id="examMode"> وضع الامتحان: الإجابات في النهاية</label>
       <label class="field">المؤقت (دقائق، صفر لإيقافه)<input type="number" id="quizMinutes" min="0" max="60" value="0" style="width:100%"></label><div id="quizTimer" role="status"></div>
@@ -367,6 +369,7 @@ dialog::backdrop{background:#000c}
   </div>
 </div></section>
 
+<section id="compare"><div class="wrap"><div class="sec-head"><div><h2>معمل المقارنة</h2><p>قارن الصورتين باستخدام تكبير وتحريك مستقلين؛ الدلالات أدناه من ملف المراجعة، لا من مواضع موثّقة بالصورة.</p></div></div><button class="btn btn-primary" id="openCompare">افتح المقارنة</button><div id="compareContent" hidden><div class="compare-grid" id="compareGrid"></div><h3>مقارنة بيانات العينتين</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>البيان</th><th id="compareTitle0"></th><th id="compareTitle1"></th></tr></thead><tbody id="compareTable"></tbody></table></div><p class="meta">المصدر: ملف المراجعة المرفق. النوع والتكبير والصبغة وحقوق الاستخدام تحتاج توثيقًا؛ لا تستنتج الفرق بصريًا من موضع غير مُراجع.</p></div></div></section>
 <section><div class="wrap"><div class="note">
   <b>ملاحظة علمية:</b> صور العينات الإحدى عشرة مأخوذة من ملف المراجعة (Phytotherapy Revision Clearer Samples)، وقد تشمل رسومات ومجمّعات؛ لم تُوثّق معايرة أو صبغة الصور أو مواضع العناصر فيها. الرسم في وضع «محاكاة» توضيحي وغير مطابق للشريحة. استخدم الصور للتدريب على <b>التعرف على الأنماط</b>، وارجع دائمًا للشرائح المرجعية في الامتحان العملي.
 </div></div></section>
@@ -378,7 +381,7 @@ dialog::backdrop{background:#000c}
   <button class="close-x" id="dialogClose" aria-label="إغلاق">×</button>
   <span class="cat-badge" id="dCat"></span>
   <h3 id="dName"></h3><div class="latin" id="dLatin"></div>
-  <p id="dDesc" style="color:var(--muted)"></p><p class="meta">الصورة المرجعية للعينة كاملة؛ موضع العنصر غير مُتحقّق منه.</p><img id="dImage" alt="صورة مرجعية للعينة" style="max-width:100%;max-height:220px;object-fit:contain">
+  <p id="dDesc" style="color:var(--muted)"></p><p class="diag-unavailable">صورة مستقلة مؤكدة وموقع العنصر: غير متاحين حاليًا. الصورة المرجعية للعينة كاملة.</p><img id="dImage" alt="صورة مرجعية للعينة" style="max-width:100%;max-height:220px;object-fit:contain">
   <div class="info-grid">
     <div><span>العينة</span><b id="dSample"></b></div>
     <div><span>القيمة التشخيصية</span><b id="dValue"></b></div>
@@ -389,7 +392,8 @@ dialog::backdrop{background:#000c}
   </div>
 </div></dialog>
 
-<dialog id="sampleDialog"><div class="dialog-body"><button class="close-x" id="sampleClose" aria-label="إغلاق">×</button><div id="sampleDetail"></div><button class="btn btn-primary btn-sm" id="sampleDetailLab">افحص العينة</button></div></dialog>
+<dialog id="sampleDialog"><div class="dialog-body"><button class="close-x" id="sampleClose" aria-label="إغلاق">×</button><div id="sampleDetail"></div><div class="compare-actions"><button class="btn btn-primary btn-sm" id="sampleDetailLab">افحص العينة</button><button class="btn btn-ghost btn-sm" id="sampleDetailCompare">قارن العينة</button><button class="btn btn-ghost btn-sm" id="sampleDetailQuiz">أسئلة عن العينة</button></div></div></dialog>
+<script src="assets/openseadragon.min.js"></script>
 <script>
 /* ============ DATA ============ */
 const CATS={fibres:'ألياف',crystals:'بلورات',trichomes:'شُعيرات',tissues:'أنسجة',epidermis:'بشرة',artefacts:'عيوب تحضير',stomata:'ثغور',starch:'نشا',vessels:'أوعية',secretions:'إفرازات'};
@@ -442,6 +446,15 @@ const SAMPLES=[
 ];
 const ALL_ELEMENTS=SAMPLES.flatMap(s=>s.elements.map(e=>({...e,sampleId:s.id,sampleName:s.name})));
 const totalElements=ALL_ELEMENTS.length;
+// The source contains labelled overview collages and other images; individual element
+// locations, original microscopy method, scale and reuse rights have not been verified.
+const specimenPages={senna:3,rosemary:3,guajava:4,thyme:4,linseed:5,fenugreek:5,chamomile:6,ginger:7,liquorice:7,rhubarb:8,anise:8};
+function imageSource(s,kind){return kind==='lab'?s.real.replace('.jpg','-lab.jpg'):s.real}
+// A documented Deep Zoom .dzi source may be provided in the future; current PDF images are flat JPEGs.
+function tileSourceFor(s,kind){return s.deepZoom?.[kind]||{type:'image',url:imageSource(s,kind)}}
+function imageMetadata(s,kind){return `المصدر: ملف المراجعة المرفق، ${kind==='lab'?'الصفحة '+specimenPages[s.id]:'صفحة الملخص 9'} · نوع الصورة والتحضير والصبغة والتكبير وحقوق إعادة الاستخدام: غير موثقة · مواضع العناصر غير مراجعة`}
+function osdOptions(id){return {id,showNavigationControl:false,showNavigator:false,animationTime:0.2,blendTime:0.1,visibilityRatio:0.5,minZoomImageRatio:0.8,maxZoomPixelRatio:4,gestureSettingsTouch:{pinchToZoom:true},crossOriginPolicy:false}}
+
 
 /* ============ HELPERS ============ */
 const $=id=>document.getElementById(id);
@@ -507,16 +520,26 @@ function isDone(sampleId,elName){return (progress[sampleId]||[]).includes(elName
 function markDone(sampleId,elName){progress[sampleId]=progress[sampleId]||[];if(!progress[sampleId].includes(elName)){progress[sampleId].push(elName);saveProgress();updateProgressUI();renderSamples();renderHotspots()}}
 function updateProgressUI(){
   const done=ALL_ELEMENTS.filter(e=>isDone(e.sampleId,e.n)).length;
-  $('statDone').textContent=done;$('navProgress').textContent=`التقدم ${Math.round(done/totalElements*100)}% · ${done}/${totalElements}`;
+  $('statDone').textContent=done;$('navProgress').textContent=`التقدم ${Math.round(done/totalElements*100)}% · ${done}/${totalElements}`; renderDashboard();
 }
 $('heroSamples').textContent=SAMPLES.length;$('heroElements').textContent=totalElements;$('statSamples').textContent=SAMPLES.length;$('statElements').textContent=totalElements;
 
 /* ============ SAMPLE LIBRARY ============ */
 let sampleFilter='all',sampleQuery='';
 let bookmarks=[];try{bookmarks=JSON.parse(localStorage.getItem('phyt-bookmarks')||'[]');if(!Array.isArray(bookmarks))bookmarks=[]}catch(e){}
-let detailId=null;
-function openSample(id){const s=SAMPLES.find(x=>x.id===id);detailId=id;$('sampleDetail').innerHTML=`<span class="cat-badge">بيانات العينة</span><h3>${s.name}</h3><div class="latin">${s.latin}</div><p>${s.family} · ${s.part}</p><p><b>العناصر التشخيصية:</b> ${s.elements.map(e=>e.n).join(' · ')}</p><p><b>المكونات الفعالة:</b> ${s.constituents}</p><p><b>الاستخدامات حسب ملف المراجعة:</b> ${s.uses}</p><p class="meta">مادة دراسية وليست نصيحة علاجية.</p>`;$('sampleDialog').showModal()}
-$('sampleClose').onclick=()=>$('sampleDialog').close();$('sampleDetailLab').onclick=()=>{$('sampleDialog').close();loadSample(detailId);$('lab').scrollIntoView({behavior:'smooth'})};
+function readList(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+function renderDashboard(){const done=ALL_ELEMENTS.filter(e=>isDone(e.sampleId,e.n)).length,finished=SAMPLES.filter(s=>s.elements.every(e=>isDone(s.id,e.n))),recent=readList('phyt-recent').map(id=>SAMPLES.find(s=>s.id===id)).filter(Boolean),exams=readList('phyt-exams');
+ $('dashboardProgress').textContent=`${done}/${totalElements} عناصر · ${bookmarks.length} محفوظة`;
+ $('dashboardRecent').innerHTML=recent.length?recent.map(s=>`<button class="btn btn-ghost btn-sm" data-recent="${s.id}">${s.name}</button>`).join(' '):'لا توجد عينات حديثة بعد.';
+ $('dashboardCompleted').textContent=`${finished.length} / ${SAMPLES.length}`;
+ $('dashboardExams').innerHTML=exams.length?exams.slice(0,5).map(e=>`<div>${e.correct}/${e.total} · ${new Date(e.date).toLocaleDateString('ar-EG')}</div>`).join(''):'لا توجد اختبارات مكتملة بعد.';
+ const next=SAMPLES.find(s=>!finished.includes(s));$('dashboardNext').innerHTML=next?`<button class="btn btn-ghost btn-sm" data-recent="${next.id}">${next.name}</button>`:'راجعت كل العينات!';
+}
+$('dashboard').addEventListener('click',e=>{const b=e.target.closest('[data-recent]');if(b){loadSample(b.dataset.recent);$('lab').scrollIntoView({behavior:'smooth'})}});
+let detailId=null, compareInitial=null;
+function openSample(id){const s=SAMPLES.find(x=>x.id===id);detailId=id;$('sampleDetail').innerHTML=`<span class="cat-badge">بيانات العينة</span><h3>${s.name}</h3><div class="latin">${s.latin}</div><p>${s.family} · ${s.part}</p><p><b>العناصر التشخيصية:</b> ${s.elements.map(e=>e.n).join(' · ')}</p><p><b>المكونات الفعالة:</b> ${s.constituents}</p><p><b>الاستخدامات حسب ملف المراجعة:</b> ${s.uses}</p><h4>التعرف الظاهري</h4><p>غير موثق في ملف المراجعة المتاح.</p><h4>الصور المتاحة</h4><div class="compare-grid"><figure><img loading="lazy" src="${s.real}" alt="ملخص ${s.name}" style="max-height:180px"><figcaption>ملخص الصفحة 9 (قد يتضمن رسومات)</figcaption></figure><figure><img loading="lazy" src="${imageSource(s,'lab')}" alt="صورة إضافية ${s.name}" style="max-height:180px"><figcaption>صورة إضافية من الملف (تحتاج مراجعة التصنيف)</figcaption></figure></div><p class="diag-unavailable">صور منفصلة مُتحقق منها للعناصر، والمواقع والتكبير: غير متاحة بعد.</p><p class="meta">المرجع: Phytotherapy Revision Clearer Samples، صفحة ${specimenPages[s.id]} والصفحة 9. مادة دراسية وليست نصيحة علاجية.</p>`;$('sampleDialog').showModal()}
+$('sampleClose').onclick=()=>$('sampleDialog').close();
+$('sampleDetailCompare').onclick=()=>{$('sampleDialog').close();compareInitial=detailId;$('openCompare').click();if(compareViewers.length){$('compareSample0').value=detailId;loadCompare(0)}$('compare').scrollIntoView({behavior:'smooth'})};$('sampleDetailQuiz').onclick=()=>{$('sampleDialog').close();$('quizPlant').value=detailId;$('quiz').scrollIntoView({behavior:'smooth'})};$('sampleDetailLab').onclick=()=>{$('sampleDialog').close();loadSample(detailId);$('lab').scrollIntoView({behavior:'smooth'})};
 $('sampleFilters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#sampleFilters .chip').forEach(c=>c.classList.remove('active'));b.classList.add('active');sampleFilter=b.dataset.f;renderSamples()});
 $('sampleSearch').addEventListener('input',e=>{sampleQuery=e.target.value.trim();renderSamples()});
 function renderSamples(){
@@ -524,7 +547,7 @@ function renderSamples(){
   SAMPLES.filter(s=>(sampleFilter==='all'||s.kind===sampleFilter||(sampleFilter==='saved'&&bookmarks.includes(s.id)))&&(!sampleQuery||s.name.includes(sampleQuery)||s.latin.toLowerCase().includes(sampleQuery.toLowerCase()))).forEach(s=>{
     const done=s.elements.filter(e=>isDone(s.id,e.n)).length;
     const card=document.createElement('article');card.className='card';
-    card.innerHTML=`<div class="card-thumb"><img src="${s.real}" alt="صورة مرجعية لعينة ${s.name} من ملف المراجعة" style="width:100%;height:100%;object-fit:cover;display:block"><span class="card-tag">صورة مرجعية · ${done}/${s.elements.length} عناصر</span></div>
+    card.innerHTML=`<div class="card-thumb"><img loading="lazy" src="${s.real}" alt="صورة مرجعية لعينة ${s.name} من ملف المراجعة" style="width:100%;height:100%;object-fit:cover;display:block"><span class="card-tag">صورة مرجعية · ${done}/${s.elements.length} عناصر</span></div>
     <div class="card-body"><h3>${s.name}</h3><div class="latin">${s.latin}</div><p class="meta">${s.family} · ${s.part}</p>
     <div class="tags">${s.elements.slice(0,3).map(e=>`<span class="tag">${e.n}</span>`).join('')}</div>
     <div class="bar"><i style="width:${done/s.elements.length*100}%"></i></div><div class="bar-label"><span>تقدّم التعرف</span><span>${Math.round(done/s.elements.length*100)}%</span></div>
@@ -536,23 +559,28 @@ function renderSamples(){
 $('sampleGrid').addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]');if(!b)return;
   if(b.dataset.act==='lab'){loadSample(b.dataset.id);document.getElementById('lab').scrollIntoView({behavior:'smooth'})}
-  else if(b.dataset.act==='atlas'){atlasSampleFilter=b.dataset.id;renderAtlas();document.getElementById('atlas').scrollIntoView({behavior:'smooth'})}
+  else if(b.dataset.act==='atlas'){atlasSampleFilter=b.dataset.id;$('atlasPlant').value=b.dataset.id;renderAtlas();document.getElementById('atlas').scrollIntoView({behavior:'smooth'})}
   else if(b.dataset.act==='details')openSample(b.dataset.id);
-  else if(b.dataset.act==='bookmark'){bookmarks=bookmarks.includes(b.dataset.id)?bookmarks.filter(x=>x!==b.dataset.id):[...bookmarks,b.dataset.id];localStorage.setItem('phyt-bookmarks',JSON.stringify(bookmarks));renderSamples()}
+  else if(b.dataset.act==='bookmark'){bookmarks=bookmarks.includes(b.dataset.id)?bookmarks.filter(x=>x!==b.dataset.id):[...bookmarks,b.dataset.id];localStorage.setItem('phyt-bookmarks',JSON.stringify(bookmarks));renderSamples();renderDashboard()}
 
 });
 
 /* ============ MICROSCOPE ============ */
-const state={sampleId:'senna',mag:1,magLabel:'',digital:1,panX:0,panY:0,focus:50,illum:70,selected:null};
+const state={sampleId:'senna',mag:1,magLabel:'',digital:1,panX:0,panY:0,focus:50,illum:70,contrast:100,selected:null};
+let mainViewer=null;
+try{if(window.OpenSeadragon){mainViewer=OpenSeadragon(osdOptions('osdMain'));mainViewer.addHandler('open',()=>{$('imageLoading').hidden=true;syncZoom();applyTransform()});mainViewer.addHandler('open-failed',()=>{$('imageLoading').hidden=false;$('imageLoading').textContent='تعذر تحميل الصورة المرجعية.'});mainViewer.addHandler('zoom',syncZoom)}}catch(e){console.error('Viewer unavailable',e)}
+function syncZoom(){if(!mainViewer||!mainViewer.isOpen())return;const v=mainViewer.viewport.getZoom()/mainViewer.viewport.getHomeZoom();$('vpMag').textContent=v.toFixed(1)+'× رقمي';$('digitalVal').textContent=v.toFixed(1)+'×';$('digitalZoom').value=Math.min(3,Math.max(1,v))}
+function openMain(s){if(!mainViewer){$('osdMain').innerHTML='<p class="osd-unavailable">تعذر تحميل عارض الصور المتقدم؛ استخدم معرض الصور.</p>';$('imageLoading').hidden=true;return} mainViewer.open(tileSourceFor(s,$('photoSelect').value));}
+
 function currentSample(){return SAMPLES.find(s=>s.id===state.sampleId)}
 let initializing=true;
 function loadSample(id){
-  if(!SAMPLES.some(s=>s.id===id))return;if(!initializing){localStorage.setItem('phyt-last',id);$('continueLearning').hidden=false}
+  if(!SAMPLES.some(s=>s.id===id))return;if(!initializing){localStorage.setItem('phyt-last',id);localStorage.setItem('phyt-recent',JSON.stringify([id,...readList('phyt-recent').filter(x=>x!==id)].slice(0,5)));$('continueLearning').hidden=false;renderDashboard()}
   state.sampleId=id;state.selected=null;state.panX=0;state.panY=0;
   const s=currentSample();state.focus=s.best;$('focusRange').value=s.best;$('focusVal').textContent=s.best;$('bestFocusVal').textContent=s.best;
   $('sampleSelect').value=id;$('vpTitle').textContent=`${s.name} — صورة مرجعية`;$('prepInfo').textContent=`${s.family} · ${s.part} · التحضير/الصبغة والتكبير: غير موثقة للصورة · المصدر: ملف المراجعة المرفق · حقوق إعادة الاستخدام غير محددة`;
   $('imageLoading').textContent='جارٍ تحميل الصورة…';$('imageLoading').hidden=false;
-  $('realImg').onload=()=>{$('imageLoading').hidden=true};$('realImg').onerror=()=>{$('imageLoading').textContent='تعذر تحميل الصورة.'};$('realImg').src=$('photoSelect').value==='lab'?s.real.replace('.jpg','-lab.jpg'):s.real;
+  $('realImg').src=imageSource(s,$('photoSelect').value);openMain(s);$('prepInfo').textContent=`${s.family} · ${s.part} · ${imageMetadata(s,$('photoSelect').value)}`;
   drawSample($('stageCanvas').getContext('2d'),s,800,600);
   renderHotspots();applyTransform();showPlaceholder();
 }
@@ -573,12 +601,15 @@ function applyTransform(){
   const x=(vp.clientWidth-800*scale)/2+state.panX,y=(vp.clientHeight-600*scale)/2+state.panY;
   $('stage').style.transform=`translate(${x}px,${y}px) scale(${scale})`;
   const blur=Math.abs(state.focus-currentSample().best)/12;
-  const filt=`blur(${blur.toFixed(1)}px) brightness(${(0.55+state.illum/100*0.75).toFixed(2)})`;
-  $('stageCanvas').style.filter=filt;$('realImg').style.filter=filt;
-  $('vpMag').textContent=state.digital.toFixed(1)+'× رقمي';
+  const filt=`blur(${blur.toFixed(1)}px) brightness(${(0.55+state.illum/100*0.75).toFixed(2)}) contrast(${state.contrast/100})`;
+  $('stageCanvas').style.filter=filt;$('realImg').style.filter=filt;const osdCanvas=$('osdMain').querySelector('canvas');if(osdCanvas)osdCanvas.style.filter=filt;
+  if(!realMode)$('vpMag').textContent=state.digital.toFixed(1)+'× رقمي';
 }
-function fitView(){state.panX=state.panY=0;state.digital=1;$('digitalZoom').value=1;$('digitalVal').textContent='1.0×';applyTransform()}
-$('fitBtn').onclick=fitView;$('resetZoomBtn').onclick=()=>{state.digital=1;$('digitalZoom').value=1;$('digitalVal').textContent='1.0×';applyTransform()};
+function fitView(){state.panX=state.panY=0;state.digital=1;$('digitalZoom').value=1;$('digitalVal').textContent='1.0×';if(realMode&&mainViewer&&mainViewer.isOpen())mainViewer.viewport.goHome();applyTransform()}
+$('fitBtn').onclick=fitView;$('resetZoomBtn').onclick=()=>{if(realMode&&mainViewer&&mainViewer.isOpen())mainViewer.viewport.zoomTo(mainViewer.viewport.getHomeZoom());else{state.digital=1;$('digitalZoom').value=1;$('digitalVal').textContent='1.0×';applyTransform()}};
+$('zoomInBtn').onclick=()=>{if(realMode&&mainViewer&&mainViewer.isOpen())mainViewer.viewport.zoomBy(1.4);else{state.digital=Math.min(3,state.digital*1.4);$('digitalZoom').value=state.digital;applyTransform()}};
+$('zoomOutBtn').onclick=()=>{if(realMode&&mainViewer&&mainViewer.isOpen())mainViewer.viewport.zoomBy(1/1.4);else{state.digital=Math.max(1,state.digital/1.4);$('digitalZoom').value=state.digital;applyTransform()}};
+
 $('fullBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('viewport').requestFullscreen()}catch(e){$('imageLoading').hidden=false;$('imageLoading').textContent='ملء الشاشة غير متاح في هذا المتصفح.'}};
 document.addEventListener('fullscreenchange',()=>requestAnimationFrame(applyTransform));window.addEventListener('resize',applyTransform);
 $('continueLearning').onclick=()=>{const id=localStorage.getItem('phyt-last');if(id)loadSample(id);$('lab').scrollIntoView({behavior:'smooth'})};
@@ -598,35 +629,37 @@ function showPlaceholder(){
 $('sampleSelect').innerHTML=SAMPLES.map(s=>`<option value="${s.id}">${s.name} — ${s.latin}</option>`).join('');
 $('sampleSelect').addEventListener('change',e=>loadSample(e.target.value));
 $('photoSelect').addEventListener('change',()=>loadSample(state.sampleId));
-$('digitalZoom').addEventListener('input',e=>{state.digital=parseFloat(e.target.value);$('digitalVal').textContent=state.digital.toFixed(1)+'×';applyTransform()});
+$('digitalZoom').addEventListener('input',e=>{state.digital=parseFloat(e.target.value);$('digitalVal').textContent=state.digital.toFixed(1)+'×';if(realMode&&mainViewer&&mainViewer.isOpen())mainViewer.viewport.zoomTo(mainViewer.viewport.getHomeZoom()*state.digital);applyTransform()});
+$('contrastRange').addEventListener('input',e=>{state.contrast=+e.target.value;$('contrastVal').textContent=e.target.value+'%';applyTransform()});
 $('focusRange').addEventListener('input',e=>{state.focus=+e.target.value;$('focusVal').textContent=e.target.value;applyTransform()});
 $('bestFocusBtn').addEventListener('click',()=>{state.focus=currentSample().best;$('focusRange').value=state.focus;$('focusVal').textContent=state.focus;applyTransform()});
 $('illumRange').addEventListener('input',e=>{state.illum=+e.target.value;$('illumVal').textContent=e.target.value+'%';applyTransform()});
 $('showArtefacts').addEventListener('change',renderHotspots);
 $('showLabels').addEventListener('change',()=>{if(!realMode)$('hotspots').style.display=$('showLabels').checked?'block':'none';showPlaceholder()});
-document.querySelector('.pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.dx===0&&+b.dataset.dy===0){state.panX=state.panY=0}else{state.panX+=+b.dataset.dx;state.panY+=+b.dataset.dy}applyTransform()});
+document.querySelector('.pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(realMode&&mainViewer&&mainViewer.isOpen()){if(+b.dataset.dx===0&&+b.dataset.dy===0)mainViewer.viewport.panTo(mainViewer.viewport.getHomeBounds().getCenter());else mainViewer.viewport.panBy(mainViewer.viewport.deltaPointsFromPixels(new OpenSeadragon.Point(-Number(b.dataset.dx),-Number(b.dataset.dy))));return}if(+b.dataset.dx===0&&+b.dataset.dy===0){state.panX=state.panY=0}else{state.panX+=+b.dataset.dx;state.panY+=+b.dataset.dy}applyTransform()});
 /* drag + wheel */
 (function(){
   const vp=$('viewport');let drag=null;
-  vp.addEventListener('pointerdown',e=>{if(e.target.closest('.hotspot'))return;drag={x:e.clientX,y:e.clientY,px:state.panX,py:state.panY};vp.setPointerCapture(e.pointerId)});
+  vp.addEventListener('pointerdown',e=>{if(realMode||e.target.closest('.hotspot'))return;drag={x:e.clientX,y:e.clientY,px:state.panX,py:state.panY};vp.setPointerCapture(e.pointerId)});
   vp.addEventListener('pointermove',e=>{if(!drag)return;state.panX=drag.px+(e.clientX-drag.x);state.panY=drag.py+(e.clientY-drag.y);applyTransform()});
   vp.addEventListener('pointerup',()=>drag=null);
-  vp.addEventListener('wheel',e=>{e.preventDefault();state.digital=Math.min(3,Math.max(1,state.digital+(e.deltaY<0?.15:-.15)));$('digitalZoom').value=state.digital;$('digitalVal').textContent=state.digital.toFixed(1)+'×';applyTransform()},{passive:false});
+  vp.addEventListener('wheel',e=>{if(realMode)return;e.preventDefault();state.digital=Math.min(3,Math.max(1,state.digital+(e.deltaY<0?.15:-.15)));$('digitalZoom').value=state.digital;$('digitalVal').textContent=state.digital.toFixed(1)+'×';applyTransform()},{passive:false});
 })();
 
 /* ============ ATLAS ============ */
-let atlasCat='all',atlasSampleFilter='all',atlasQuery='';
-$('atlasSearch').addEventListener('input',e=>{atlasQuery=e.target.value.trim().toLowerCase();atlasSampleFilter='all';renderAtlas()});
+let atlasCat='all',atlasSampleFilter='all',atlasQuery='',atlasPart='all';
+$('atlasPlant').innerHTML+=[...SAMPLES].map(s=>`<option value="${s.id}">${s.name}</option>`).join('');$('atlasPlant').onchange=e=>{atlasSampleFilter=e.target.value;renderAtlas()};$('atlasPart').onchange=e=>{atlasPart=e.target.value;renderAtlas()};
+$('atlasSearch').addEventListener('input',e=>{atlasQuery=e.target.value.trim().toLowerCase();renderAtlas()});
 (function(){
   const f=$('atlasFilters');
   f.innerHTML=`<button class="chip active" data-c="all">الكل (${totalElements})</button>`+Object.entries(CATS).map(([k,v])=>`<button class="chip" data-c="${k}">${v} (${ALL_ELEMENTS.filter(e=>e.c===k).length})</button>`).join('');
-  f.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));b.classList.add('active');atlasCat=b.dataset.c;atlasSampleFilter='all';renderAtlas()});
+  f.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));b.classList.add('active');atlasCat=b.dataset.c;renderAtlas()});
 })();
 function renderAtlas(){
   const grid=$('atlasGrid');grid.innerHTML='';
-  ALL_ELEMENTS.filter(e=>(atlasCat==='all'||e.c===atlasCat)&&(atlasSampleFilter==='all'||e.sampleId===atlasSampleFilter)&&(!atlasQuery||[e.n,e.l,e.sampleName,e.d].some(v=>v.toLowerCase().includes(atlasQuery)))).forEach(e=>{
+  ALL_ELEMENTS.filter(e=>(atlasCat==='all'||e.c===atlasCat)&&(atlasSampleFilter==='all'||e.sampleId===atlasSampleFilter)&&(atlasPart==='all'||SAMPLES.find(s=>s.id===e.sampleId).kind===atlasPart)&&(!atlasQuery||[e.n,e.l,e.sampleName,e.d].some(v=>v.toLowerCase().includes(atlasQuery)))).forEach(e=>{
     const b=document.createElement('button');b.className='atlas-card';
-    b.innerHTML=`<span class="cat-badge">${CATS[e.c]}</span><h4>${e.n}</h4><div class="latin">${e.l}</div><p>${e.d}</p><p style="color:var(--accent3);font-weight:800;margin-top:10px">${e.sampleName} · القيمة: ${e.v}</p>`;
+    b.innerHTML=`<img loading="lazy" src="${SAMPLES.find(s=>s.id===e.sampleId).real}" alt="صورة مرجعية للعينة، ليست صورة منفصلة للعنصر" style="width:100%;height:120px;object-fit:contain;background:#000"><span class="cat-badge">${CATS[e.c]}</span><h4>${e.n}</h4><div class="latin">${e.l}</div><p>${e.d}</p><p style="color:var(--accent3);font-weight:800;margin-top:10px">${e.sampleName} · القيمة: ${e.v}</p><p class="diag-unavailable">صورة مستقلة للعنصر أو موضع موثّق: غير متاح حاليًا</p>`;
     b.addEventListener('click',()=>openDialog(e));grid.appendChild(b);
   });
   if(!grid.children.length)grid.innerHTML='<p style="color:var(--muted)">لا توجد عناصر في هذا التصنيف.</p>';
@@ -635,9 +668,10 @@ let dialogEl=null;
 function openDialog(e){dialogEl=e;$('dImage').src=SAMPLES.find(s=>s.id===e.sampleId).real;$('dCat').textContent=CATS[e.c];$('dName').textContent=e.n;$('dLatin').textContent=e.l;$('dDesc').textContent=e.d;$('dSample').textContent=e.sampleName;$('dValue').textContent=e.v;$('elDialog').showModal()}
 $('dialogClose').addEventListener('click',()=>$('elDialog').close());
 $('dialogClose2').addEventListener('click',()=>$('elDialog').close());
-$('dGoto').addEventListener('click',()=>{if(!dialogEl)return;$('elDialog').close();loadSample(dialogEl.sampleId);const e=dialogEl;setTimeout(()=>selectElement(e),50);document.getElementById('lab').scrollIntoView({behavior:'smooth'})});
+$('dGoto').addEventListener('click',()=>{if(!dialogEl)return;$('elDialog').close();loadSample(dialogEl.sampleId);document.getElementById('lab').scrollIntoView({behavior:'smooth'})});
 
 /* ============ QUIZ ============ */
+$('quizPlant').innerHTML+=SAMPLES.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
 let q={queue:[],index:0,correct:0,wrong:0,streak:0,results:[],current:null,answered:false,timer:null,end:0,exam:false};
 function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function makeQuestion(el,type){
@@ -655,7 +689,7 @@ function makeQuestion(el,type){
 function startQuiz(retry=false){
  clearInterval(q.timer);const type=$('quizType').value;
  const wrong=q.results.filter(r=>!r.ok).map(r=>r.question);
- const chosen=retry?wrong:shuffle(ALL_ELEMENTS).slice(0,10).map(el=>makeQuestion(el,type==='mixed'?shuffle(['drug','element','match','differentiate'])[0]:type));
+ const chosen=retry?wrong:shuffle(ALL_ELEMENTS.filter(el=>$('quizPlant').value==='all'||el.sampleId===$('quizPlant').value)).slice(0,10).map(el=>makeQuestion(el,type==='mixed'?shuffle(['drug','element','match','differentiate'])[0]:type));
  if(!chosen.length)return;
  q={queue:chosen,index:0,correct:0,wrong:0,streak:0,results:[],current:null,answered:false,timer:null,end:0,exam:$('examMode').checked};
  $('retryQuiz').hidden=true;$('newQuizBtn').textContent='ابدأ اختبارًا جديدًا';updateScore();
@@ -673,7 +707,7 @@ function answerQ(btn,choice){if(q.answered)return;q.answered=true;const ok=choic
  if(!q.exam){const fb=$('quizFeedback');fb.className='feedback show '+(ok?'ok':'no');fb.textContent=(ok?'إجابة صحيحة. ':'الإجابة الصحيحة: '+q.current.answer+' — ')+q.current.el.d}
  $('nextQuizBtn').textContent=q.index===q.queue.length-1?'عرض النتيجة':'السؤال التالي ←';$('nextQuizBtn').style.display='inline-flex';
 }
-function finishQuiz(timedOut=false){clearInterval(q.timer);q.timer=null;$('qCorrect').textContent=q.correct;$('qWrong').textContent=q.wrong;$('qStreak').textContent=q.streak;$('quizPrompt').textContent=(timedOut?'انتهى الوقت. ':'انتهى الاختبار. ')+`النتيجة ${q.correct} من ${q.queue.length} — درجة لكل إجابة صحيحة.`;$('quizOptions').innerHTML='';$('nextQuizBtn').style.display='none';const fb=$('quizFeedback');fb.className='feedback show';fb.innerHTML=q.results.map((r,i)=>`<p>${i+1}. ${r.ok?'✓':'✗'} ${r.question.prompt}<br>إجابتك: ${r.choice} · الصحيح: ${r.question.answer}<br>${r.question.el.d}</p>`).join('')+(q.results.length<q.queue.length?`<p>أسئلة لم تُجب: ${q.queue.length-q.results.length}</p>`:'');$('retryQuiz').hidden=!q.results.some(r=>!r.ok)}
+function finishQuiz(timedOut=false){if(q.finished)return;q.finished=true;const history=readList('phyt-exams');history.unshift({date:new Date().toISOString(),correct:q.correct,total:q.queue.length});localStorage.setItem('phyt-exams',JSON.stringify(history.slice(0,20)));renderDashboard();clearInterval(q.timer);q.timer=null;$('qCorrect').textContent=q.correct;$('qWrong').textContent=q.wrong;$('qStreak').textContent=q.streak;$('quizPrompt').textContent=(timedOut?'انتهى الوقت. ':'انتهى الاختبار. ')+`النتيجة ${q.correct} من ${q.queue.length} — درجة لكل إجابة صحيحة.`;$('quizOptions').innerHTML='';$('nextQuizBtn').style.display='none';const fb=$('quizFeedback');fb.className='feedback show';fb.innerHTML=q.results.map((r,i)=>`<p>${i+1}. ${r.ok?'✓':'✗'} ${r.question.prompt}<br>إجابتك: ${r.choice} · الصحيح: ${r.question.answer}<br>${r.question.el.d}</p>`).join('')+(q.results.length<q.queue.length?`<p>أسئلة لم تُجب: ${q.queue.length-q.results.length}</p>`:'');$('retryQuiz').hidden=!q.results.some(r=>!r.ok)}
 $('newQuizBtn').addEventListener('click',()=>startQuiz(false));$('retryQuiz').addEventListener('click',()=>startQuiz(true));$('nextQuizBtn').addEventListener('click',()=>{q.index++;showQuestion()});
 
 /* ============ REAL PHOTOS ============ */
@@ -722,8 +756,9 @@ function selectReal(e){
 function showGallery(i){
   galleryIdx=i;const g=REAL_GALLERY[i];const s=SAMPLES.find(x=>g.src===x.real||g.src===x.real.replace('.jpg','-lab.jpg'));
   $('realMainImg').src=g.src;
+  $('realMainImg').onerror=()=>{$('realInfo').textContent='تعذر تحميل الصورة المرجعية.'};
   document.querySelectorAll('.real-item[data-g]').forEach(el=>el.style.borderColor=+el.dataset.g===i?'var(--accent)':'');
-  $('realInfo').innerHTML=`<span class="cat-badge">من ملف المراجعة</span><h3 style="margin-top:10px">${g.title}</h3><p style="color:var(--muted)">${g.sub}</p><p class="meta">العينة: ${s.name} · الجزء: ${s.part} · التحضير، الصبغة والتكبير: غير موثقة · المصدر: ملف Phytotherapy Revision Clearer Samples المرفق · حقوق إعادة الاستخدام غير محددة. أماكن العناصر لم تُراجع بعد.</p>`;
+  $('realInfo').innerHTML=`<span class="cat-badge">من ملف المراجعة</span><h3 style="margin-top:10px">${g.title}</h3><p style="color:var(--muted)">${g.sub}</p><p class="meta">العينة: ${s.name} · الجزء: ${s.part} · ${imageMetadata(s,g.src.endsWith('-lab.jpg')?'lab':'overview')}.</p>`;
   renderRealHotspots();
 }
 $('realUpload').addEventListener('change',e=>{
@@ -733,19 +768,26 @@ $('realUpload').addEventListener('change',e=>{
 function setSource(real){
   realMode=real;
   $('srcSim').classList.toggle('active',!real);$('srcReal').classList.toggle('active',real);
-  $('stageCanvas').style.display=real?'none':'block';$('realImg').style.display=real?'block':'none';
+  $('stage').style.display=real?'none':'block';$('osdMain').style.display=real?'block':'none';$('stageCanvas').style.display=real?'none':'block';$('realImg').style.display='none';
   $('srcNote').textContent=real?'صورة من ملف المراجعة؛ بعض الصور مجمّعات أو رسومات. المواضع غير موثقة، وتفاصيل الصورة قد لا تكون واضحة.':'رسم توضيحي مولّد آليًا للتجربة فقط، ليس تمثيلًا تشريحيًا موثوقًا.';
-  $('imageLoading').hidden=!real||($('realImg').complete&&$('realImg').naturalWidth>0);renderHotspots();applyTransform();showPlaceholder();
+  $('imageLoading').hidden=!real||(mainViewer&&mainViewer.isOpen());renderHotspots();applyTransform();showPlaceholder();
 }
 $('srcSim').addEventListener('click',()=>setSource(false));
 $('srcReal').addEventListener('click',()=>setSource(true));
 
+/* ============ COMPARISON ============ */
+const compareViewers=[];
+function compareChanged(){if(!$('compareSample0')||!$('compareSample1'))return;const a=SAMPLES.find(s=>s.id===$('compareSample0').value),b=SAMPLES.find(s=>s.id===$('compareSample1').value);if(!a||!b)return;[a,b].forEach((s,i)=>{$('compareTitle'+i).textContent=s.name});const rows=[['الاسم العلمي',a.latin,b.latin],['الجزء النباتي',a.part,b.part],['العناصر للمراجعة',a.elements.map(e=>e.n).join(' · '),b.elements.map(e=>e.n).join(' · ')],['المكونات الفعالة',a.constituents,b.constituents]];$('compareTable').innerHTML=rows.map(row=>`<tr>${row.map((v,i)=>i?`<td>${v}</td>`:`<th scope="row">${v}</th>`).join('')}</tr>`).join('')}
+function loadCompare(i){const s=SAMPLES.find(x=>x.id===$('compareSample'+i).value),kind=$('compareKind'+i).value,v=compareViewers[i];$('compareMeta'+i).textContent=imageMetadata(s,kind);$('compareStatus'+i).textContent='جارٍ تحميل الصورة…';v.open(tileSourceFor(s,kind));compareChanged()}
+$('openCompare').onclick=()=>{if(compareViewers.length){$('compareContent').hidden=false;return}if(!window.OpenSeadragon){$('openCompare').textContent='عارض المقارنة غير متاح';return}$('compareContent').hidden=false;$('openCompare').hidden=true;const grid=$('compareGrid');
+ for(let i=0;i<2;i++){const pane=document.createElement('div');pane.className='panel compare-panel';pane.innerHTML=`<label>العينة ${i+1}: <select id="compareSample${i}">${SAMPLES.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select></label> <label>الصورة: <select id="compareKind${i}"><option value="overview">ملخص الصفحة 9</option><option value="lab">صورة إضافية</option></select></label><div class="compare-actions"><button class="btn btn-ghost btn-sm" data-cmd="in" aria-label="تكبير الصورة ${i+1}">＋</button><button class="btn btn-ghost btn-sm" data-cmd="out" aria-label="تصغير الصورة ${i+1}">−</button><button class="btn btn-ghost btn-sm" data-cmd="home">إعادة العرض</button><button class="btn btn-ghost btn-sm" data-cmd="full">ملء الشاشة</button></div><div id="compareView${i}" class="compare-view" role="img" aria-label="صورة المقارنة ${i+1}: اسحب للتحريك"></div><p class="meta" id="compareStatus${i}" role="status"></p><p class="meta" id="compareMeta${i}"></p>`;grid.appendChild(pane);const v=OpenSeadragon(osdOptions('compareView'+i));compareViewers.push(v);v.addHandler('open',()=>{$('compareStatus'+i).textContent='اسحب للتحريك واستخدم الأزرار للتكبير.'});v.addHandler('open-failed',()=>{$('compareStatus'+i).textContent='تعذر تحميل الصورة.'});$('compareSample'+i).value=i===0&&compareInitial?compareInitial:SAMPLES[i].id;$('compareSample'+i).onchange=() =>loadCompare(i);$('compareKind'+i).onchange=()=>loadCompare(i);pane.querySelector('.compare-actions').onclick=async e=>{const action=e.target.dataset.cmd;if(!action)return;if(action==='full'){try{if(document.fullscreenElement)await document.exitFullscreen();else await $('compareView'+i).requestFullscreen()}catch(err){$('compareStatus'+i).textContent='ملء الشاشة غير متاح في هذا المتصفح.'}return}if(!v.isOpen())return;if(action==='home')v.viewport.goHome();if(action==='in')v.viewport.zoomBy(1.4);if(action==='out')v.viewport.zoomBy(1/1.4);v.viewport.applyConstraints()};loadCompare(i)}
+};
 /* ============ INIT ============ */
 (function buildGallery(){
   const list=$('galleryList');
   REAL_GALLERY.forEach((g,i)=>{
     const b=document.createElement('button');b.className='real-item';b.dataset.g=i;
-    b.innerHTML=`<img src="${g.src}" alt=""><span><b>${g.title}</b><span>${g.sub}</span></span>`;
+    b.innerHTML=`<img loading="lazy" src="${g.src}" alt=""><span><b>${g.title}</b><span>${g.sub}</span></span>`;
     b.addEventListener('click',()=>showGallery(i));list.appendChild(b);
   });
 })();
