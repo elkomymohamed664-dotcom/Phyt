@@ -65,7 +65,9 @@ section{padding:52px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.2s}
 .card:hover{transform:translateY(-4px);border-color:#2f7a52}
-.card-thumb{height:190px;position:relative;background:#0b2418}
+.card-thumb{height:210px;position:relative;background:#000;display:grid;place-items:center;overflow:hidden}
+.card-thumb img{width:82%;height:88%;display:block;object-fit:cover;border-radius:50%;border:7px solid #111827;box-shadow:inset 0 0 40px #000c,0 0 0 2px #374151,0 10px 30px #000a;filter:contrast(1.06) saturate(1.08)}
+.card-thumb::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 52%,#00000088 78%,#000);pointer-events:none}
 .card-thumb canvas{width:100%;height:100%;display:block;object-fit:cover}
 .card-tag{position:absolute;top:12px;inset-inline-start:12px;background:#000c;color:#fff;border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:800}
 .card-body{padding:18px}
@@ -98,21 +100,27 @@ input[type=range]{accent-color:var(--accent)}
 .viewport-wrap{background:#020a05;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .viewport-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--panel);flex-wrap:wrap;gap:8px}
 .viewport-head b{font-size:.95rem}
-.viewport{position:relative;height:480px;overflow:hidden;background:#0b2418;cursor:grab;touch-action:none}
+.viewport{position:relative;height:480px;overflow:hidden;background:#000;cursor:grab;touch-action:none}
+.viewport::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 58%,#00000055 82%,#000 100%);pointer-events:none;z-index:2}
+.viewport::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 80px #000;pointer-events:none;z-index:2}
+.stage img.real-img{filter:contrast(1.06) saturate(1.08)}
 .viewport:active{cursor:grabbing}
 .stage{position:absolute;top:0;left:0;width:800px;height:600px;transform-origin:0 0}
 .stage canvas{width:800px;height:600px;display:block}
 .stage img.real-img{width:800px;height:600px;display:none;object-fit:cover;background:#000}
 .real-badge{display:inline-flex;align-items:center;gap:6px;background:#14532d;border:1px solid var(--accent2);color:#d1fae5;border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:800}
 .real-grid{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
-.real-frame{background:#000;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:relative}
-.real-frame img{width:100%;display:block;max-height:640px;object-fit:contain;background:#000}
+.real-frame{background:#000;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;position:relative;display:grid;place-items:center;padding:26px 10px}
+.real-frame img{width:min(540px,92%);aspect-ratio:1;display:block;object-fit:cover;background:#000;border-radius:50%;border:10px solid #111827;box-shadow:inset 0 0 60px #000c,0 0 0 2px #374151,0 20px 50px #000b;filter:contrast(1.06) saturate(1.08)}
+.real-frame::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 55%,#00000066 85%,#000);pointer-events:none}
+#realHotspots{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(540px,92%);aspect-ratio:1;display:block}
+#realHotspots .hotspot{position:absolute}
 .real-frame .hotspot{width:38px;height:38px;margin:-19px 0 0 -19px}
 .upload-box{border:2px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;background:var(--panel)}
 .upload-box:hover{border-color:var(--accent)}
 .real-list{display:grid;gap:10px}
 .real-item{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:start;color:var(--txt);width:100%}
-.real-item img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex-shrink:0}
+.real-item img{width:64px;height:64px;object-fit:cover;border-radius:50%;flex-shrink:0;border:4px solid #111827;box-shadow:0 0 0 1px #374151}
 .real-item b{display:block;font-size:.95rem}
 .real-item span{color:var(--muted);font-size:.82rem}
 @media(max-width:900px){.real-grid{grid-template-columns:1fr}}
@@ -375,7 +383,7 @@ dialog::backdrop{background:#000c}
 /* ============ DATA ============ */
 const CATS={fibres:'ألياف',crystals:'بلورات',trichomes:'شُعيرات',tissues:'أنسجة',epidermis:'بشرة',artefacts:'عيوب تحضير',stomata:'ثغور',starch:'نشا',vessels:'أوعية',secretions:'إفرازات'};
 const SAMPLES=[
-{id:'senna',name:'سنامكي',latin:'Senna alexandrina Mill.',family:'الفصيلة القيصرية',part:'الوريقات المجففة',kind:'leaf',prep:'قطاع عرضي في الورقة (T.S.)',stain:'صبغة: أخضر سريع + سافرونين',best:50,real:'assets/real/senna-real.jpg',realCap:'صورة حقيقية: قطاع عرضي في وريقة السنامكي — الرموز على الصورة: pp عمادي، sp إسفنجي، vb حزمة وعائية، cr بلورة، col كولنشيما، st ثغر.',rh:[{n:'بشرة عليا وكيوتين',x:55,y:8},{n:'نسيج عمادي',x:45,y:22},{n:'نسيج إسفنجي وفواصل هوائية',x:60,y:35},{n:'حزمة ألياف محيطية ووعاء خشبي',x:65,y:68},{n:'بلورة عنقودية (Druse)',x:85,y:62}],
+{id:'senna',name:'سنامكي',latin:'Senna alexandrina Mill.',family:'الفصيلة البقولية — القيصرية (Fabaceae)',part:'الوريقات المجففة',kind:'leaf',prep:'قطاع عرضي في الورقة (T.S.)',stain:'صبغة: أخضر سريع + سافرونين',best:50,real:'assets/real/senna-real.jpg',realCap:'صورة حقيقية: قطاع عرضي في وريقة السنامكي — الرموز على الصورة: pp عمادي، sp إسفنجي، vb حزمة وعائية، cr بلورة، col كولنشيما، st ثغر.',rh:[{n:'بشرة عليا وكيوتين',x:55,y:8},{n:'نسيج عمادي',x:45,y:22},{n:'نسيج إسفنجي وفواصل هوائية',x:60,y:35},{n:'حزمة ألياف محيطية ووعاء خشبي',x:65,y:68},{n:'بلورة عنقودية (Druse)',x:85,y:62}],
  elements:[
   {n:'حزمة ألياف محيطية ووعاء خشبي',l:'Pericyclic fibre bundle & xylem',c:'fibres',x:22,y:30,s:'fibre',d:'حزمة ألياف سميكة الجدر تحيط بالحزمة الوعائية، وتظهر مع وعاء خشبي كبير — علامة مميزة لورقة السنامكي في القطاع العرضي.',v:'عالية'},
   {n:'بلورة عنقودية (Druse)',l:'Calcium oxalate druse',c:'crystals',x:62,y:24,s:'druse',d:'تجمع كروي من بلورات أكسالات الكالسيوم داخل خلية النسيج الإسفنجي، شكله العنقودي ثابت في السنامكي.',v:'عالية'},
@@ -385,7 +393,7 @@ const SAMPLES=[
   {n:'بشرة عليا وكيوتين',l:'Upper epidermis & cuticle',c:'epidermis',x:55,y:10,s:'epidermis',d:'طبقة بشرة عليا مستوية الجدر مغطاة بكيوتين سميك يحمي الورقة من فقد الماء.',v:'متوسطة'},
   {n:'نسيج إسفنجي وفواصل هوائية',l:'Spongy mesophyll & air spaces',c:'tissues',x:68,y:74,s:'spongy',d:'نسيج إسفنجي فضفاض أسفل الورقة به فواصل هوائية كبيرة لتبادل الغازات.',v:'منخفضة'},
   {n:'فقاعة هواء (عارض تحضيري)',l:'Air bubble artefact',c:'artefacts',x:85,y:82,s:'bubble',d:'فقاعة هواء محبوسة أثناء التحضير — ليست عنصرًا نباتيًا، لكن يجب تمييزها حتى لا تُخطئ في التعرف.',v:'تنبيه'}]},
-{id:'datura',name:'داتورة',latin:'Datura stramonium L.',family:'الفصيلة الباذنجانية',part:'الأوراق المجففة',kind:'leaf',prep:'منظر سطحي للبشرة + قطاع عرضي',stain:'صبغة: أخضر سريع + سافرونين',best:55,real:'assets/real/datura-real.png',realCap:'صورة حقيقية: منظر سطحي لبشرة ورقة وثغورها — لاحظ الثغور الشاذة والجدر المتعرجة. اللوحات A وB وC من نفس العينة.',rh:[{n:'ثغر شاذ (Anomocytic)',x:50,y:45},{n:'جدر بشرة متعرجة',x:82,y:40},{n:'ثغر شاذ (Anomocytic)',x:18,y:40}],
+{id:'datura',name:'داتورة',latin:'Datura stramonium L.',family:'الفصيلة الباذنجانية (Solanaceae)',part:'الأوراق المجففة',kind:'leaf',prep:'منظر سطحي للبشرة + قطاع عرضي',stain:'صبغة: أخضر سريع + سافرونين',best:55,real:'assets/real/datura-real.png',realCap:'صورة حقيقية: منظر سطحي لبشرة ورقة وثغورها — لاحظ الثغور الشاذة والجدر المتعرجة. اللوحات A وB وC من نفس العينة.',rh:[{n:'ثغر شاذ (Anomocytic)',x:50,y:45},{n:'جدر بشرة متعرجة',x:82,y:40},{n:'ثغر شاذ (Anomocytic)',x:18,y:40}],
  elements:[
   {n:'ثغر شاذ (Anomocytic)',l:'Anomocytic stoma',c:'stomata',x:35,y:38,s:'stoma',d:'ثغر محاط بخلايا مساعدة غير مميزة الشكل (شاذ) — النمط السائد في الفصيلة الباذنجانية.',v:'عالية'},
   {n:'جدر بشرة متعرجة',l:'Sinuous epidermal walls',c:'epidermis',x:60,y:18,s:'epidermis',d:'جدر الخلايا البشرية متعرجة بشدة في المنظر السطحي، علامة واضحة لأوراق الداتورة.',v:'عالية'},
@@ -393,7 +401,7 @@ const SAMPLES=[
   {n:'شعيرة غدية ناديّة',l:'Clavate glandular trichome',c:'trichomes',x:74,y:44,s:'glandular',d:'شعيرة غدية قصيرة تنتهي برأس نادٍ (Clavate) إفرازي — مرتبطة بالرائحة المميزة للداتورة.',v:'عالية'},
   {n:'نسيج عمادي',l:'Palisade tissue',c:'tissues',x:48,y:70,s:'palisade',d:'طبقة عمادية واحدة أسفل البشرة العليا في ورقة الداتورة.',v:'منخفضة'},
   {n:'بلورات رملية (Microsphenoidal)',l:'Microsphenoidal sandy crystals',c:'crystals',x:82,y:78,s:'micro',d:'بلورات صغيرة جدًا تشبه حبيبات الرمل تملأ خلايا النسيج — مميزة للباذنجانيات.',v:'عالية'}]},
-{id:'digitalis',name:'دِيجِيتالِيس (قفاز الثعلب)',latin:'Digitalis purpurea L.',family:'الفصيلة الحمحمية',part:'الأوراق المجففة',kind:'leaf',prep:'قطاع عرضي في الورقة (T.S.)',stain:'صبغة: أخضر سريع + سافرونين',best:45,real:'assets/real/digitalis-real.jpg',realCap:'صورة حقيقية: قطاع عرضي في ورقة الديجيتاليس — الشعيرات الطويلة متعددة الخلايا (وردية) على البشرة العليا هي العلامة الأشهر.',rh:[{n:'شعيرة طويلة متعددة الخلايا وارتية',x:24,y:38},{n:'شعيرة طويلة متعددة الخلايا وارتية',x:76,y:32},{n:'بشرة عليا وكيوتين',x:50,y:68},{n:'نسيج عمادي مزدوج الطبقة',x:45,y:78}],
+{id:'digitalis',name:'دِيجِيتالِيس (قفاز الثعلب)',latin:'Digitalis purpurea L.',family:'الفصيلة الحملية (Plantaginaceae)',part:'الأوراق المجففة',kind:'leaf',prep:'قطاع عرضي في الورقة (T.S.)',stain:'صبغة: أخضر سريع + سافرونين',best:45,real:'assets/real/digitalis-real.jpg',realCap:'صورة حقيقية: قطاع عرضي في ورقة الديجيتاليس — الشعيرات الطويلة متعددة الخلايا (وردية) على البشرة العليا هي العلامة الأشهر.',rh:[{n:'شعيرة طويلة متعددة الخلايا وارتية',x:24,y:38},{n:'شعيرة طويلة متعددة الخلايا وارتية',x:76,y:32},{n:'بشرة عليا وكيوتين',x:50,y:68},{n:'نسيج عمادي مزدوج الطبقة',x:45,y:78}],
  elements:[
   {n:'شعيرة طويلة متعددة الخلايا وارتية',l:'Long septate warty trichome',c:'trichomes',x:28,y:26,s:'trichome',d:'شعيرة طويلة مقسمة إلى خلايا متعددة (Septate) جدارها وارتي — العلامة الأشهر للديجيتاليس.',v:'عالية جدًا'},
   {n:'شعيرة غدية صغيرة',l:'Small glandular trichome',c:'trichomes',x:66,y:20,s:'glandular',d:'شعيرة غدية صغيرة برأس كروي، تظهر بجانب الشعيرات الطويلة.',v:'متوسطة'},
@@ -402,7 +410,7 @@ const SAMPLES=[
   {n:'نسيج إسفنجي',l:'Spongy mesophyll',c:'tissues',x:70,y:68,s:'spongy',d:'نسيج إسفنجي أسفل الورقة بفواصل هوائية متوسطة.',v:'منخفضة'},
   {n:'تجمعات بلورات أكسالات الكالسيوم',l:'Ca-oxalate crystal aggregates',c:'crystals',x:84,y:40,s:'druse',d:'تجمعات بلورية داخل خلايا النسيج الإسفنجي.',v:'متوسطة'},
   {n:'ثغر في البشرة السفلية',l:'Stoma on lower epidermis',c:'stomata',x:58,y:84,s:'stoma',d:'ثغور تقع أسفل الورقة فقط (Hypostomatic) — نمط ثابت في الديجيتاليس.',v:'متوسطة'}]},
-{id:'ginger',name:'زنجبيل',latin:'Zingiber officinale Roscoe',family:'الفصيلة الزنجبيلية',part:'الريزوم المجفف (مسحوق)',kind:'powder',prep:'مسحوق خام مرطب بالجلسرين',stain:'صبغة: محلول يود للنشا',best:60,real:'assets/real/ginger-real.jpg',realCap:'صورة حقيقية: أنسجة ريزوم الزنجبيل تحت الميكروسكوب — sg حبيبات نشا، xv أوعية خشبية، og غدة زيتية، f ألياف. اللوحات A–I من نفس العينة.',rh:[{n:'حبيبة نشا مفردة + Hilum منزاح',x:85,y:85},{n:'وعاء خشبي حلزوني',x:50,y:52},{n:'خلية زيتية راتنجية',x:50,y:85},{n:'ألياف حاجزية سميكة',x:18,y:78}],
+{id:'ginger',name:'زنجبيل',latin:'Zingiber officinale Roscoe',family:'الفصيلة الزنجبيلية (Zingiberaceae)',part:'الريزوم المجفف (مسحوق)',kind:'powder',prep:'مسحوق خام مرطب بالجلسرين',stain:'صبغة: محلول يود للنشا',best:60,real:'assets/real/ginger-real.jpg',realCap:'صورة حقيقية: أنسجة ريزوم الزنجبيل تحت الميكروسكوب — sg حبيبات نشا، xv أوعية خشبية، og غدة زيتية، f ألياف. اللوحات A–I من نفس العينة.',rh:[{n:'حبيبة نشا مفردة + Hilum منزاح',x:85,y:85},{n:'وعاء خشبي حلزوني',x:50,y:52},{n:'خلية زيتية راتنجية',x:50,y:85},{n:'ألياف حاجزية سميكة',x:18,y:78}],
  elements:[
   {n:'حبيبة نشا مفردة + Hilum منزاح',l:'Simple starch grain, eccentric hilum',c:'starch',x:30,y:34,s:'starch',d:'حبيبة نشا بيضاوية كبيرة بنواة (Hilum) منزاحة عن المركز — العلامة الأولى لمسحوق الزنجبيل.',v:'عالية جدًا'},
   {n:'حبيبة نشا مركبة',l:'Compound starch grain',c:'starch',x:62,y:58,s:'starch',d:'حبيبة مركبة من حبيبتين أو أكثر ملتصقتين، تظهر مع المفردة.',v:'متوسطة'},
@@ -410,7 +418,7 @@ const SAMPLES=[
   {n:'وعاء شبكي/منقّر',l:'Reticulate / pitted vessel',c:'vessels',x:22,y:72,s:'vessel-pitted',d:'وعاء بسماكات شبكية أو منقّرة على الجدار.',v:'متوسطة'},
   {n:'ألياف حاجزية سميكة',l:'Septate thick-walled fibres',c:'fibres',x:48,y:82,s:'fibre',d:'ألياف سميكة الجدر مقسمة بحواجز (Septate) — مميزة لمسحوق الزنجبيل.',v:'عالية'},
   {n:'خلية زيتية راتنجية',l:'Oleoresin cell',c:'secretions',x:70,y:80,s:'oil',d:'خلية تحتوي زيتًا راتنجيًا أصفر — مصدر النكهة والرائحة الحارة للزنجبيل.',v:'متوسطة'}]},
-{id:'clove',name:'قرنفل',latin:'Syzygium aromaticum (L.) Merr. & L.M.Perry',family:'الفصيلة الآسية',part:'البراعم الزهرية المجففة (مسحوق)',kind:'powder',prep:'مسحوق خام مرطب بالجلسرين',stain:'صبغة: سودان III للزيوت',best:50,real:'assets/real/clove-real.jpg',realCap:'صورة حقيقية من ميكروسكوب المعمل: مسحوق براعم زهرية — قطعة البشرة الكبيرة في المنتصف وتجمعات النسيج البنية حولها.',rh:[{n:'بشرة الحامل (epidermis fragment)',x:48,y:52},{n:'غدة زيتية شيزوجينية',x:56,y:25},{n:'ألياف متلجننة مدببة',x:29,y:33}],
+{id:'clove',name:'قرنفل',latin:'Syzygium aromaticum (L.) Merr. & L.M.Perry',family:'الفصيلة الآسية (Myrtaceae)',part:'البراعم الزهرية المجففة (مسحوق)',kind:'powder',prep:'مسحوق خام مرطب بالجلسرين',stain:'صبغة: سودان III للزيوت',best:50,real:'assets/real/clove-real.jpg',realCap:'صورة حقيقية من ميكروسكوب المعمل: مسحوق براعم زهرية — قطعة البشرة الكبيرة في المنتصف وتجمعات النسيج البنية حولها.',rh:[{n:'بشرة الحامل (epidermis fragment)',x:48,y:52},{n:'غدة زيتية شيزوجينية',x:56,y:25},{n:'ألياف متلجننة مدببة',x:29,y:33}],
  elements:[
   {n:'غدة زيتية شيزوجينية',l:'Schizogenous oil gland',c:'secretions',x:36,y:30,s:'oil',d:'غدة زيتية تتكون بالانشقاق (Schizogenous) تحتوي زيت الأوجينول — أساس رائحة القرنفل.',v:'عالية جدًا'},
   {n:'بلورة روزيت (Rosette)',l:'Rosette cluster crystal',c:'crystals',x:64,y:22,s:'rosette',d:'بلورة روزيت: تجمع بلوري على شكل وردة من أكسالات الكالسيوم — علامة مميزة للقرنفل.',v:'عالية جدًا'},
@@ -419,7 +427,7 @@ const SAMPLES=[
   {n:'أوعية حلزونية ومنقّرة',l:'Spiral & pitted vessels',c:'vessels',x:52,y:76,s:'vessel-spiral',d:'أوعية خشبية حلزونية ومنقّرة من أنسجة البرعم الزهري.',v:'متوسطة'},
   {n:'حبيبات نشا صغيرة مركبة',l:'Small compound starch grains',c:'starch',x:72,y:84,s:'starch',d:'حبيبات نشا صغيرة مركبة — تختلف عن نشا الزنجبيل الكبير.',v:'متوسطة'},
   {n:'بشرة الحامل (epidermis fragment)',l:'Hypanthium epidermis',c:'epidermis',x:14,y:44,s:'epidermis',d:'قطعة بشرة من حامل البرعم الزهري (Hypanthium) بثغور.',v:'منخفضة'}]},
-{id:'turmeric',name:'كركم',latin:'Curcuma longa L.',family:'الفصيلة الزنجبيلية',part:'الريزوم المجفف (مسحوق)',kind:'powder',prep:'مسحوق خام مرطب بالجلسرين',stain:'صبغة: محلول يود + ملاحظة اللون الأصفر',best:55,real:'assets/real/turmeric-real.jpg',realCap:'صورة حقيقية: مسحوق الكركم تحت الميكروسكوب — حبيبات النشا الضخمة غير المنتظمة محددة بالدوائر الحمراء.',rh:[{n:'حبيبة نشا ضخمة غير منتظمة',x:48,y:18},{n:'حبيبة نشا ضخمة غير منتظمة',x:62,y:28},{n:'حبيبة نشا ضخمة غير منتظمة',x:75,y:35},{n:'حبيبات نشا صغيرة',x:18,y:45},{n:'حبيبات نشا صغيرة',x:35,y:65}],
+{id:'turmeric',name:'كركم',latin:'Curcuma longa L.',family:'الفصيلة الزنجبيلية (Zingiberaceae)',part:'الريزوم المجفف (مسحوق)',kind:'powder',prep:'مسحوق خام مرطب بالجلسرين',stain:'صبغة: محلول يود + ملاحظة اللون الأصفر',best:55,real:'assets/real/turmeric-real.jpg',realCap:'صورة حقيقية: مسحوق الكركم تحت الميكروسكوب — حبيبات النشا الضخمة غير المنتظمة محددة بالدوائر الحمراء.',rh:[{n:'حبيبة نشا ضخمة غير منتظمة',x:48,y:18},{n:'حبيبة نشا ضخمة غير منتظمة',x:62,y:28},{n:'حبيبة نشا ضخمة غير منتظمة',x:75,y:35},{n:'حبيبات نشا صغيرة',x:18,y:45},{n:'حبيبات نشا صغيرة',x:35,y:65}],
  elements:[
   {n:'حبيبة نشا ضخمة غير منتظمة',l:'Large irregular starch grain',c:'starch',x:34,y:36,s:'starch',d:'حبيبة نشا ضخمة غير منتظمة الشكل — العلامة الأولى لمسحوق الكركم، أكبر من نشا الزنجبيل.',v:'عالية جدًا'},
   {n:'حبيبات نشا صغيرة',l:'Small starch grains',c:'starch',x:66,y:60,s:'starch',d:'حبيبات نشا صغيرة مرافقة للحبيبة الضخمة.',v:'متوسطة'},
