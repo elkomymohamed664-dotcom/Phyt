@@ -184,7 +184,7 @@ dialog::backdrop{background:#000c}
 <div class="wrap hero">
   <div class="hero-grid">
     <div>
-      <span class="badge">صور حقيقية تحت الميكروسكوب · <span id="heroSamples">6</span> عينات · <span id="heroElements">42</span> عنصر تشخيصي</span>
+      <span class="badge">صور حقيقية تحت الميكروسكوب · <span id="heroSamples">11</span> عينات · <span id="heroElements">42</span> عنصر تشخيصي</span>
       <h1>افحص العينة <em>كأنك قاعد في المعمل</em></h1>
       <p class="lead">معمل عقاقير افتراضي بميكروسكوب ضوئي: حرّك الشريحة، غيّر التكبير من 4× لـ 100×، اضبط التركيز والإضاءة، ثم <b>حدّد العناصر التشخيصية</b> بنفسك واعرف وظيفتها وأهميتها.</p>
       <div class="hero-actions">
@@ -192,7 +192,7 @@ dialog::backdrop{background:#000c}
         <a class="btn btn-ghost" href="#samples">استعرض مكتبة العينات</a>
       </div>
       <div class="stats">
-        <div class="stat"><b id="statSamples">6</b><span>عينات نباتية</span></div>
+        <div class="stat"><b id="statSamples">11</b><span>عينات نباتية</span></div>
         <div class="stat"><b id="statElements">42</b><span>عنصر تشخيصي</span></div>
         <div class="stat"><b>4</b><span>مستويات تكبير</span></div>
         <div class="stat"><b id="statDone">0</b><span>عنصر حدّدته</span></div>
@@ -233,7 +233,11 @@ dialog::backdrop{background:#000c}
       <div class="chips" id="sampleFilters">
         <button class="chip active" data-f="all">الكل</button>
         <button class="chip" data-f="leaf">أوراق</button>
-        <button class="chip" data-f="powder">مساحيق</button>
+        <button class="chip" data-f="herb">أعشاب</button>
+        <button class="chip" data-f="seed">بذور</button>
+        <button class="chip" data-f="flower">زهور</button>
+        <button class="chip" data-f="root">جذور وريزومات</button>
+        <button class="chip" data-f="fruit">ثمار</button>
       </div>
     </div>
   </div>
@@ -300,7 +304,7 @@ dialog::backdrop{background:#000c}
 <section id="real-photos"><div class="wrap">
   <div class="sec-head">
     <div><h2>صور حقيقية من الميكروسكوب</h2><p>صور طبيعية تحت الميكروسكوب الضوئي لكل عينة — اختر الصورة واضغط على النقاط الصفراء لتحديد العناصر الظاهرة فيها.</p></div>
-    <span class="real-badge">8 صور حقيقية · 6 عينات</span>
+    <span class="real-badge">22 صورة حقيقية · 11 عينة</span>
   </div>
   <div class="real-list" id="galleryList" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));display:grid;margin-bottom:16px"></div>
   <div class="real-grid">
@@ -325,7 +329,7 @@ dialog::backdrop{background:#000c}
   <div class="info-panel" id="realInfo" style="margin-top:16px">
     <span class="cat-badge">صورة حقيقية</span>
     <h3 style="margin-top:10px">اضغط على أي عنصر في الصورة الحقيقية</h3>
-    <p style="color:var(--muted);margin:6px 0 0">دي صورة طبيعية لمسحوق نباتي تحت الميكروسكوب الضوئي: هتلاقي قطع بشرة كبيرة، وتجمعات نسيجية بنية، وقطع صغيرة متناثرة — قارن كل قطعة بعناصر المساحيق في المحاكاة (زنجبيل / قرنفل / كركم) عشان تتدرب على التعرف في الامتحان العملي.</p>
+    <p style="color:var(--muted);margin:6px 0 0">دي صورة طبيعية لمسحوق نباتي تحت الميكروسكوب الضوئي: هتلاقي قطع بشرة كبيرة، وتجمعات نسيجية بنية، وقطع صغيرة متناثرة — قارن كل قطعة بعناصر العينات في المحاكاة (سنامكي / زنجبيل / راوند / يانسون وغيرها) عشان تتدرب على التعرف في الامتحان العملي.</p>
   </div>
 </div></section>
 
@@ -358,7 +362,7 @@ dialog::backdrop{background:#000c}
 </div></section>
 
 <section><div class="wrap"><div class="note">
-  <b>ملاحظة علمية:</b> كل العينات الست معروضة بصور حقيقية تحت الميكروسكوب الضوئي (منها صورة مسحوق القرنفل من ميكروسكوب معمل الجامعة). وضع «محاكاة» متاح اختياريًا بنفس العناصر. استخدم الصور للتدريب على <b>التعرف على الأنماط</b>، وارجع دائمًا للشرائح المرجعية في الامتحان العملي. مصادر الصور مذكورة في README.
+  <b>ملاحظة علمية:</b> كل العينات الإحدى عشرة معروضة بصور حقيقية تحت الميكروسكوب الضوئي مأخوذة من ملف المراجعة (Phytotherapy Revision Clearer Samples). وضع «محاكاة» متاح اختياريًا بنفس العناصر. استخدم الصور للتدريب على <b>التعرف على الأنماط</b>، وارجع دائمًا للشرائح المرجعية في الامتحان العملي.
 </div></div></section>
 </main>
 
@@ -383,58 +387,51 @@ dialog::backdrop{background:#000c}
 /* ============ DATA ============ */
 const CATS={fibres:'ألياف',crystals:'بلورات',trichomes:'شُعيرات',tissues:'أنسجة',epidermis:'بشرة',artefacts:'عيوب تحضير',stomata:'ثغور',starch:'نشا',vessels:'أوعية',secretions:'إفرازات'};
 const SAMPLES=[
-{id:'senna',name:'سنامكي',latin:'Senna alexandrina Mill.',family:'الفصيلة البقولية — القيصرية (Fabaceae)',part:'الوريقات المجففة',kind:'leaf',prep:'قطاع عرضي في الورقة (T.S.)',stain:'صبغة: أخضر سريع + سافرونين',best:50,real:'assets/real/senna-real.jpg',realCap:'صورة حقيقية: قطاع عرضي في وريقة السنامكي — الرموز على الصورة: pp عمادي، sp إسفنجي، vb حزمة وعائية، cr بلورة، col كولنشيما، st ثغر.',rh:[{n:'بشرة عليا وكيوتين',x:55,y:8},{n:'نسيج عمادي',x:45,y:22},{n:'نسيج إسفنجي وفواصل هوائية',x:60,y:35},{n:'حزمة ألياف محيطية ووعاء خشبي',x:65,y:68},{n:'بلورة عنقودية (Druse)',x:85,y:62}],
+{id:'senna',name:'سنامكي',latin:'Senna alexandrina Mill.',family:'الفصيلة البقولية — القيصرية (Fabaceae)',part:'الأوراق (الوريقات)',kind:'leaf',prep:'مسحوق الأوراق',stain:'صبغة: أخضر سريع + سافرونين',best:50,real:'assets/real/senna.jpg',realCap:'صورة حقيقية من ملف المراجعة: السنامكي — غمد بلوري حقيقي + شعيرة أحادية الخلية بكيوتين وارتي.',rh:[{n:'غمد بلوري حقيقي (True crystal sheath)',x:45,y:30},{n:'شعيرة أحادية الخلية بكيوتين وارتي',x:70,y:65}],constituents:'Anthraquinone glycosides · Kaempferol (Flavonoid) · Mucilage',uses:'جرعة صغيرة: ملين (Laxative) · جرعة كبيرة: مسهل قوي (Purgative) في الإمساك المزمن',
  elements:[
-  {n:'حزمة ألياف محيطية ووعاء خشبي',l:'Pericyclic fibre bundle & xylem',c:'fibres',x:22,y:30,s:'fibre',d:'حزمة ألياف سميكة الجدر تحيط بالحزمة الوعائية، وتظهر مع وعاء خشبي كبير — علامة مميزة لورقة السنامكي في القطاع العرضي.',v:'عالية'},
-  {n:'بلورة عنقودية (Druse)',l:'Calcium oxalate druse',c:'crystals',x:62,y:24,s:'druse',d:'تجمع كروي من بلورات أكسالات الكالسيوم داخل خلية النسيج الإسفنجي، شكله العنقودي ثابت في السنامكي.',v:'عالية'},
-  {n:'بلورة منشورية',l:'Prismatic crystal',c:'crystals',x:78,y:52,s:'prism',d:'بلورة منشورية كبيرة مفردة في خلية النسيج العمادي، تختلف عن العنقودية في الشكل والحجم.',v:'متوسطة'},
-  {n:'شعيرة وارتية منحنية',l:'Warty non-glandular trichome',c:'trichomes',x:40,y:16,s:'trichome',d:'شعيرة غير غدية قصيرة منحنية، جدارها الخارجي وارتي (مغطى بنتوءات)، تنشأ من البشرة العليا.',v:'عالية'},
-  {n:'نسيج عمادي',l:'Palisade mesophyll',c:'tissues',x:30,y:55,s:'palisade',d:'طبقة خلايا عمادية طويلة تحت البشرة العليا مباشرة، غنية بالكلوروفيل — أساس عملية التمثيل الضوئي في الورقة.',v:'متوسطة'},
-  {n:'بشرة عليا وكيوتين',l:'Upper epidermis & cuticle',c:'epidermis',x:55,y:10,s:'epidermis',d:'طبقة بشرة عليا مستوية الجدر مغطاة بكيوتين سميك يحمي الورقة من فقد الماء.',v:'متوسطة'},
-  {n:'نسيج إسفنجي وفواصل هوائية',l:'Spongy mesophyll & air spaces',c:'tissues',x:68,y:74,s:'spongy',d:'نسيج إسفنجي فضفاض أسفل الورقة به فواصل هوائية كبيرة لتبادل الغازات.',v:'منخفضة'},
-  {n:'فقاعة هواء (عارض تحضيري)',l:'Air bubble artefact',c:'artefacts',x:85,y:82,s:'bubble',d:'فقاعة هواء محبوسة أثناء التحضير — ليست عنصرًا نباتيًا، لكن يجب تمييزها حتى لا تُخطئ في التعرف.',v:'تنبيه'}]},
-{id:'datura',name:'داتورة',latin:'Datura stramonium L.',family:'الفصيلة الباذنجانية (Solanaceae)',part:'الأوراق المجففة',kind:'leaf',prep:'منظر سطحي للبشرة + قطاع عرضي',stain:'صبغة: أخضر سريع + سافرونين',best:55,real:'assets/real/datura-real.png',realCap:'صورة حقيقية: منظر سطحي لبشرة ورقة وثغورها — لاحظ الثغور الشاذة والجدر المتعرجة. اللوحات A وB وC من نفس العينة.',rh:[{n:'ثغر شاذ (Anomocytic)',x:50,y:45},{n:'جدر بشرة متعرجة',x:82,y:40},{n:'ثغر شاذ (Anomocytic)',x:18,y:40}],
+  {n:'غمد بلوري حقيقي (True crystal sheath)',l:'True crystal sheath',c:'crystals',x:45,y:30,s:'druse',d:'غمد من بلورات أكسالات الكالسيوم يحيط بالحزمة الوعائية في وريقة السنامكي — العنصر المفتاحي الأول للتعرف.',v:'عالية جدًا'},
+  {n:'شعيرة أحادية الخلية بكيوتين وارتي',l:'Unicellular hair with warty cuticle',c:'trichomes',x:70,y:65,s:'trichome',d:'شعيرة أحادية الخلية جدارها الخارجي وارتي (مغطى بنتوءات) — العنصر المفتاحي الثاني للسنامكي.',v:'عالية جدًا'},
+  {n:'نسيج عمادي وإسفنجي',l:'Palisade & spongy mesophyll',c:'tissues',x:30,y:60,s:'palisade',d:'نسيج عمادي تحت البشرة العليا وإسفنجي أسفل الورقة — بنية الورقة القياسية.',v:'متوسطة'}]},
+{id:'rosemary',name:'إكليل الجبل (حصا لبان)',latin:'Rosmarinus officinalis L.',family:'الفصيلة الشفوية (Lamiaceae)',part:'الأوراق',kind:'leaf',prep:'مسحوق الأوراق',stain:'صبغة: أخضر سريع + سافرونين',best:50,real:'assets/real/rosemary.jpg',realCap:'صورة حقيقية: إكليل الجبل — شعيرة شمعدانية (Candelabra trichome) متفرعة كالشمعدان.',rh:[{n:'شعيرة شمعدانية (Candelabra trichome)',x:50,y:40}],constituents:'Catechol tannin · Volatile oil · Flavonoids',uses:'مضاد تشنج (Antispasmodic) · طارد غازات (Carminative)',
  elements:[
-  {n:'ثغر شاذ (Anomocytic)',l:'Anomocytic stoma',c:'stomata',x:35,y:38,s:'stoma',d:'ثغر محاط بخلايا مساعدة غير مميزة الشكل (شاذ) — النمط السائد في الفصيلة الباذنجانية.',v:'عالية'},
-  {n:'جدر بشرة متعرجة',l:'Sinuous epidermal walls',c:'epidermis',x:60,y:18,s:'epidermis',d:'جدر الخلايا البشرية متعرجة بشدة في المنظر السطحي، علامة واضحة لأوراق الداتورة.',v:'عالية'},
-  {n:'شعيرة طويلة غير غدية',l:'Long non-glandular trichome',c:'trichomes',x:24,y:62,s:'trichome',d:'شعيرة طويلة رفيعة غير غدية على سطح الورقة، جدارها أملس.',v:'متوسطة'},
-  {n:'شعيرة غدية ناديّة',l:'Clavate glandular trichome',c:'trichomes',x:74,y:44,s:'glandular',d:'شعيرة غدية قصيرة تنتهي برأس نادٍ (Clavate) إفرازي — مرتبطة بالرائحة المميزة للداتورة.',v:'عالية'},
-  {n:'نسيج عمادي',l:'Palisade tissue',c:'tissues',x:48,y:70,s:'palisade',d:'طبقة عمادية واحدة أسفل البشرة العليا في ورقة الداتورة.',v:'منخفضة'},
-  {n:'بلورات رملية (Microsphenoidal)',l:'Microsphenoidal sandy crystals',c:'crystals',x:82,y:78,s:'micro',d:'بلورات صغيرة جدًا تشبه حبيبات الرمل تملأ خلايا النسيج — مميزة للباذنجانيات.',v:'عالية'}]},
-{id:'digitalis',name:'دِيجِيتالِيس (قفاز الثعلب)',latin:'Digitalis purpurea L.',family:'الفصيلة الحملية (Plantaginaceae)',part:'الأوراق المجففة',kind:'leaf',prep:'قطاع عرضي في الورقة (T.S.)',stain:'صبغة: أخضر سريع + سافرونين',best:45,real:'assets/real/digitalis-real.jpg',realCap:'صورة حقيقية: قطاع عرضي في ورقة الديجيتاليس — الشعيرات الطويلة متعددة الخلايا (وردية) على البشرة العليا هي العلامة الأشهر.',rh:[{n:'شعيرة طويلة متعددة الخلايا وارتية',x:24,y:38},{n:'شعيرة طويلة متعددة الخلايا وارتية',x:76,y:32},{n:'بشرة عليا وكيوتين',x:50,y:68},{n:'نسيج عمادي مزدوج الطبقة',x:45,y:78}],
+  {n:'شعيرة شمعدانية (Candelabra trichome)',l:'Candelabra trichome',c:'trichomes',x:50,y:40,s:'trichome',d:'شعيرة متفرعة على شكل شمعدان — العنصر المفتاحي المميز لإكليل الجبل وحده.',v:'عالية جدًا'},
+  {n:'بشرة ونسيج ورقي',l:'Epidermis & mesophyll',c:'epidermis',x:35,y:70,s:'epidermis',d:'بشرة ورقة إكليل الجبل مع النسيج الورقي أسفلها.',v:'منخفضة'}]},
+{id:'guajava',name:'جوافة',latin:'Psidium guajava L.',family:'الفصيلة الآسية (Myrtaceae)',part:'الأوراق',kind:'leaf',prep:'مسحوق الأوراق',stain:'صبغة: أخضر سريع + سافرونين',best:55,real:'assets/real/guajava.jpg',realCap:'صورة حقيقية: الجوافة — شعيرة أحادية الخلية طويلة منحنية.',rh:[{n:'شعيرة أحادية الخلية',x:55,y:40}],constituents:'Pyrogallol tannin · Volatile oil · Flavonoids',uses:'مضاد سعال (Anti-cough) · طارد غازات · مضاد تشنج',
  elements:[
-  {n:'شعيرة طويلة متعددة الخلايا وارتية',l:'Long septate warty trichome',c:'trichomes',x:28,y:26,s:'trichome',d:'شعيرة طويلة مقسمة إلى خلايا متعددة (Septate) جدارها وارتي — العلامة الأشهر للديجيتاليس.',v:'عالية جدًا'},
-  {n:'شعيرة غدية صغيرة',l:'Small glandular trichome',c:'trichomes',x:66,y:20,s:'glandular',d:'شعيرة غدية صغيرة برأس كروي، تظهر بجانب الشعيرات الطويلة.',v:'متوسطة'},
-  {n:'بشرة عليا وكيوتين',l:'Upper epidermis & cuticle',c:'epidermis',x:50,y:10,s:'epidermis',d:'بشرة عليا بكيوتين رقيق نسبيًا في ورقة الديجيتاليس.',v:'منخفضة'},
-  {n:'نسيج عمادي مزدوج الطبقة',l:'Bi-stratified palisade',c:'tissues',x:38,y:52,s:'palisade',d:'نسيج عمادي من طبقتين — صفة تشخيصية مهمة تميز الديجيتاليس عن غيرها.',v:'عالية'},
-  {n:'نسيج إسفنجي',l:'Spongy mesophyll',c:'tissues',x:70,y:68,s:'spongy',d:'نسيج إسفنجي أسفل الورقة بفواصل هوائية متوسطة.',v:'منخفضة'},
-  {n:'تجمعات بلورات أكسالات الكالسيوم',l:'Ca-oxalate crystal aggregates',c:'crystals',x:84,y:40,s:'druse',d:'تجمعات بلورية داخل خلايا النسيج الإسفنجي.',v:'متوسطة'},
-  {n:'ثغر في البشرة السفلية',l:'Stoma on lower epidermis',c:'stomata',x:58,y:84,s:'stoma',d:'ثغور تقع أسفل الورقة فقط (Hypostomatic) — نمط ثابت في الديجيتاليس.',v:'متوسطة'}]},
-{id:'ginger',name:'زنجبيل',latin:'Zingiber officinale Roscoe',family:'الفصيلة الزنجبيلية (Zingiberaceae)',part:'الريزوم المجفف (مسحوق)',kind:'powder',prep:'مسحوق خام مرطب بالجلسرين',stain:'صبغة: محلول يود للنشا',best:60,real:'assets/real/ginger-real.jpg',realCap:'صورة حقيقية: أنسجة ريزوم الزنجبيل تحت الميكروسكوب — sg حبيبات نشا، xv أوعية خشبية، og غدة زيتية، f ألياف. اللوحات A–I من نفس العينة.',rh:[{n:'حبيبة نشا مفردة + Hilum منزاح',x:85,y:85},{n:'وعاء خشبي حلزوني',x:50,y:52},{n:'خلية زيتية راتنجية',x:50,y:85},{n:'ألياف حاجزية سميكة',x:18,y:78}],
+  {n:'شعيرة أحادية الخلية',l:'Unicellular trichome',c:'trichomes',x:55,y:40,s:'trichome',d:'شعيرة أحادية الخلية طويلة منحنية — العنصر المفتاحي للجوافة.',v:'عالية جدًا'},
+  {n:'بشرة ورقية',l:'Leaf epidermis',c:'epidermis',x:30,y:70,s:'epidermis',d:'بشرة ورقة الجوافة في منظر سطحي.',v:'منخفضة'}]},
+{id:'thyme',name:'زعتر',latin:'Thymus vulgaris L.',family:'الفصيلة الشفوية (Lamiaceae)',part:'الأعشاب',kind:'herb',prep:'مسحوق الأعشاب',stain:'صبغة: أخضر سريع + سافرونين',best:50,real:'assets/real/thyme.jpg',realCap:'صورة حقيقية: الزعتر — شعيرة شفوية (Labiaceous) وشعيرة منحنية برتقالية.',rh:[{n:'شعيرة شفوية (Labiaceous trichome)',x:35,y:40},{n:'شعيرة منحنية برتقالية',x:75,y:40}],constituents:'Catechol tannin · Volatile oil · Flavonoids',uses:'مطهر (Antiseptic) · طارد بلغم (Expectorant) · مضاد فطري · التهاب الشعب الهوائية',
  elements:[
-  {n:'حبيبة نشا مفردة + Hilum منزاح',l:'Simple starch grain, eccentric hilum',c:'starch',x:30,y:34,s:'starch',d:'حبيبة نشا بيضاوية كبيرة بنواة (Hilum) منزاحة عن المركز — العلامة الأولى لمسحوق الزنجبيل.',v:'عالية جدًا'},
-  {n:'حبيبة نشا مركبة',l:'Compound starch grain',c:'starch',x:62,y:58,s:'starch',d:'حبيبة مركبة من حبيبتين أو أكثر ملتصقتين، تظهر مع المفردة.',v:'متوسطة'},
-  {n:'وعاء خشبي حلزوني',l:'Spiral xylem vessel',c:'vessels',x:80,y:28,s:'vessel-spiral',d:'وعاء خشبي بسماكات حلزونية (Spiral) — يظهر في مسحوق الريزوم.',v:'عالية'},
-  {n:'وعاء شبكي/منقّر',l:'Reticulate / pitted vessel',c:'vessels',x:22,y:72,s:'vessel-pitted',d:'وعاء بسماكات شبكية أو منقّرة على الجدار.',v:'متوسطة'},
-  {n:'ألياف حاجزية سميكة',l:'Septate thick-walled fibres',c:'fibres',x:48,y:82,s:'fibre',d:'ألياف سميكة الجدر مقسمة بحواجز (Septate) — مميزة لمسحوق الزنجبيل.',v:'عالية'},
-  {n:'خلية زيتية راتنجية',l:'Oleoresin cell',c:'secretions',x:70,y:80,s:'oil',d:'خلية تحتوي زيتًا راتنجيًا أصفر — مصدر النكهة والرائحة الحارة للزنجبيل.',v:'متوسطة'}]},
-{id:'clove',name:'قرنفل',latin:'Syzygium aromaticum (L.) Merr. & L.M.Perry',family:'الفصيلة الآسية (Myrtaceae)',part:'البراعم الزهرية المجففة (مسحوق)',kind:'powder',prep:'مسحوق خام مرطب بالجلسرين',stain:'صبغة: سودان III للزيوت',best:50,real:'assets/real/clove-real.jpg',realCap:'صورة حقيقية من ميكروسكوب المعمل: مسحوق براعم زهرية — قطعة البشرة الكبيرة في المنتصف وتجمعات النسيج البنية حولها.',rh:[{n:'بشرة الحامل (epidermis fragment)',x:48,y:52},{n:'غدة زيتية شيزوجينية',x:56,y:25},{n:'ألياف متلجننة مدببة',x:29,y:33}],
+  {n:'شعيرة شفوية (Labiaceous trichome)',l:'Labiaceous trichome',c:'trichomes',x:35,y:40,s:'glandular',d:'شعيرة غدية شفوية الشكل — العنصر المفتاحي الأول للزعتر.',v:'عالية جدًا'},
+  {n:'شعيرة منحنية برتقالية',l:'(Orange) bent trichome',c:'trichomes',x:75,y:40,s:'trichome',d:'شعيرة منحنية لونها برتقالي مميز — العنصر المفتاحي الثاني للزعتر.',v:'عالية جدًا'}]},
+{id:'linseed',name:'كتان',latin:'Linum usitatissimum L.',family:'الفصيلة الكتانية (Linaceae)',part:'البذور',kind:'seed',prep:'مسحوق البذور',stain:'صبغة: سودان III للزيوت',best:50,real:'assets/real/linseed.jpg',realCap:'صورة حقيقية: الكتان — طبقة صباغية (Pigment layer) برتقالية من قشرة البذرة.',rh:[{n:'طبقة صباغية (Pigment layer)',x:50,y:45}],constituents:'Fixed oils · Mucilage (Pectose) · Cyanogenic glycosides (Linamarin) · Omega-3',uses:'ملطف (Demulcent) في مخاليط السعال · ملين للإمساك المزمن · خافض كوليسترول',
  elements:[
-  {n:'غدة زيتية شيزوجينية',l:'Schizogenous oil gland',c:'secretions',x:36,y:30,s:'oil',d:'غدة زيتية تتكون بالانشقاق (Schizogenous) تحتوي زيت الأوجينول — أساس رائحة القرنفل.',v:'عالية جدًا'},
-  {n:'بلورة روزيت (Rosette)',l:'Rosette cluster crystal',c:'crystals',x:64,y:22,s:'rosette',d:'بلورة روزيت: تجمع بلوري على شكل وردة من أكسالات الكالسيوم — علامة مميزة للقرنفل.',v:'عالية جدًا'},
-  {n:'بلورة روزيت أخرى!',l:'Rosette cluster crystal',c:'crystals',x:82,y:56,s:'rosette',d:'بلورة روزيت ثانية في نفس المسحوق — تكرار النمط يؤكد التعرف.',v:'عالية'},
-  {n:'ألياف متلجننة مدببة',l:'Lignified pointed fibres',c:'fibres',x:24,y:64,s:'fibre',d:'ألياف متلجننة (متصلبة باللجنين) تنتهي بطرف مدبب.',v:'متوسطة'},
-  {n:'أوعية حلزونية ومنقّرة',l:'Spiral & pitted vessels',c:'vessels',x:52,y:76,s:'vessel-spiral',d:'أوعية خشبية حلزونية ومنقّرة من أنسجة البرعم الزهري.',v:'متوسطة'},
-  {n:'حبيبات نشا صغيرة مركبة',l:'Small compound starch grains',c:'starch',x:72,y:84,s:'starch',d:'حبيبات نشا صغيرة مركبة — تختلف عن نشا الزنجبيل الكبير.',v:'متوسطة'},
-  {n:'بشرة الحامل (epidermis fragment)',l:'Hypanthium epidermis',c:'epidermis',x:14,y:44,s:'epidermis',d:'قطعة بشرة من حامل البرعم الزهري (Hypanthium) بثغور.',v:'منخفضة'}]},
-{id:'turmeric',name:'كركم',latin:'Curcuma longa L.',family:'الفصيلة الزنجبيلية (Zingiberaceae)',part:'الريزوم المجفف (مسحوق)',kind:'powder',prep:'مسحوق خام مرطب بالجلسرين',stain:'صبغة: محلول يود + ملاحظة اللون الأصفر',best:55,real:'assets/real/turmeric-real.jpg',realCap:'صورة حقيقية: مسحوق الكركم تحت الميكروسكوب — حبيبات النشا الضخمة غير المنتظمة محددة بالدوائر الحمراء.',rh:[{n:'حبيبة نشا ضخمة غير منتظمة',x:48,y:18},{n:'حبيبة نشا ضخمة غير منتظمة',x:62,y:28},{n:'حبيبة نشا ضخمة غير منتظمة',x:75,y:35},{n:'حبيبات نشا صغيرة',x:18,y:45},{n:'حبيبات نشا صغيرة',x:35,y:65}],
+  {n:'طبقة صباغية (Pigment layer)',l:'Pigment layer',c:'epidermis',x:50,y:45,s:'epidermis',d:'طبقة صباغية برتقالية من قشرة بذرة الكتان — العنصر المفتاحي للكتان.',v:'عالية جدًا'},
+  {n:'خلايا قشرية',l:'Seed coat cells',c:'tissues',x:35,y:70,s:'spongy',d:'خلايا قشرة البذرة أسفل الطبقة الصباغية.',v:'متوسطة'}]},
+{id:'fenugreek',name:'حلبة',latin:'Trigonella foenum-graecum L.',family:'الفصيلة البقولية (Fabaceae)',part:'البذور',kind:'seed',prep:'مسحوق البذور',stain:'صبغة: محلول يود',best:55,real:'assets/real/fenugreek.jpg',realCap:'صورة حقيقية: الحلبة — خلايا عمادية في منظر قاعدي (Palisade cells, basal view).',rh:[{n:'خلايا عمادية (منظر قاعدي)',x:50,y:45}],constituents:'Mucilage (Callose) · Fixed oil · Protein · Alkaloids (Trigonelline, Choline) · Saponin',uses:'ملطف ساخن · مدر لبن (Lactagogue) · خافض سكر الدم · هضم',
  elements:[
-  {n:'حبيبة نشا ضخمة غير منتظمة',l:'Large irregular starch grain',c:'starch',x:34,y:36,s:'starch',d:'حبيبة نشا ضخمة غير منتظمة الشكل — العلامة الأولى لمسحوق الكركم، أكبر من نشا الزنجبيل.',v:'عالية جدًا'},
-  {n:'حبيبات نشا صغيرة',l:'Small starch grains',c:'starch',x:66,y:60,s:'starch',d:'حبيبات نشا صغيرة مرافقة للحبيبة الضخمة.',v:'متوسطة'},
-  {n:'وعاء سلمي/شبكي',l:'Scalariform vessel',c:'vessels',x:82,y:30,s:'vessel-scalariform',d:'وعاء بسماكات سلمية (Scalariform) تشبه السلم — مميز للكركم.',v:'عالية'},
-  {n:'كتل راتنج/زيت صفراء',l:'Yellow oleoresin masses',c:'secretions',x:50,y:80,s:'oil',d:'كتل صفراء من الزيت الراتنجي المحتوي على الكركمين — يعطي المسحوق لونه الأصفر.',v:'عالية'},
-  {n:'خلايا فلينية (Cork) بسطحية',l:'Cork cells in surface view',c:'epidermis',x:20,y:66,s:'cork',d:'خلايا فلينية في منظر سطحي على شكل طوب — من قشرة الريزوم.',v:'متوسطة'},
-  {n:'ألياف رقيقة',l:'Slender fibres',c:'fibres',x:74,y:82,s:'fibre',d:'ألياف رقيقة الجدر من النسيج الأرضي للريزوم.',v:'منخفضة'}]}
+  {n:'خلايا عمادية (منظر قاعدي)',l:'Palisade cells (basal view)',c:'tissues',x:50,y:45,s:'palisade',d:'خلايا عمادية ظاهرة من القاعدة — العنصر المفتاحي للحلبة (جلد النمر).',v:'عالية جدًا'},
+  {n:'خلايا قشرية',l:'Seed coat cells',c:'epidermis',x:35,y:70,s:'epidermis',d:'خلايا قشرة بذرة الحلبة.',v:'متوسطة'}]},
+{id:'chamomile',name:'بابونج',latin:'Matricaria chamomilla L.',family:'الفصيلة النجمية (Asteraceae)',part:'الزهور',kind:'flower',prep:'مسحوق الزهور',stain:'صبغة: أخضر سريع + سافرونين',best:50,real:'assets/real/chamomile.jpg',realCap:'صورة حقيقية: البابونج — حبيبات لقاح + وصمة حليمية (Papillose stigma).',rh:[{n:'حبيبات لقاح (Pollen grains)',x:40,y:45},{n:'وصمة حليمية (Papillose stigma)',x:70,y:55}],constituents:'Volatile oil (Azulene, Camazulene, α-Bisabolol) · Coumarin (Umbelliferon) · Mucilage',uses:'طارد غازات · مضاد تشنج · مضاد التهاب للحروق والدمامل',
+ elements:[
+  {n:'حبيبات لقاح (Pollen grains)',l:'Pollen grains',c:'secretions',x:40,y:45,s:'starch',d:'حبيبات لقاح زهرة البابونج — العنصر المفتاحي الأول.',v:'عالية جدًا'},
+  {n:'وصمة حليمية (Papillose stigma)',l:'Papillose stigma',c:'trichomes',x:70,y:55,s:'trichome',d:'وصمة مغطاة بحليمات — العنصر المفتاحي الثاني للبابونج.',v:'عالية جدًا'}]},
+{id:'ginger',name:'زنجبيل',latin:'Zingiber officinale Roscoe',family:'الفصيلة الزنجبيلية (Zingiberaceae)',part:'الجذور والريزومات',kind:'root',prep:'مسحوق الريزوم',stain:'صبغة: محلول يود للنشا',best:60,real:'assets/real/ginger.jpg',realCap:'صورة حقيقية: الزنجبيل — حبيبات نشا ستامينية (Staminaceous starch granules).',rh:[{n:'حبيبات نشا ستامينية',x:50,y:45}],constituents:'Volatile oil 1–3% · Starch resin · Mucilage · Gingerol',uses:'مضاد قيء (Antiemetic) · هاضم · طارد غازات · منكه',
+ elements:[
+  {n:'حبيبات نشا ستامينية',l:'Staminaceous starch granules',c:'starch',x:50,y:45,s:'starch',d:'حبيبات نشا كبيرة بيضاوية بنواة منزاحة — العنصر المفتاحي للزنجبيل.',v:'عالية جدًا'},
+  {n:'ألياف وأوعية',l:'Fibres & vessels',c:'fibres',x:35,y:70,s:'fibre',d:'ألياف وأوعية خشبية من نسيج الريزوم.',v:'متوسطة'}]},
+{id:'liquorice',name:'عرق الحلاوة',latin:'Glycyrrhiza glabra L.',family:'الفصيلة البقولية (Fabaceae)',part:'الجذور والريزومات',kind:'root',prep:'مسحوق الجذور',stain:'صبغة: أخضر سريع + سافرونين',best:50,real:'assets/real/liquorice.jpg',realCap:'صورة حقيقية: عرق الحلاوة — غمد بلوري كاذب + وعاء خشبي منقّر حدّي.',rh:[{n:'غمد بلوري كاذب (Pseudo crystal sheath)',x:35,y:45},{n:'وعاء خشبي منقّر حدّي',x:65,y:55}],constituents:'Triterpene saponins (Glycyrrhizin) · Flavonoids · Bitter principle (Glycyramarin)',uses:'ملطف في التهاب المعدة والقرحة · طارد بلغم · مضاد التهاب',
+ elements:[
+  {n:'غمد بلوري كاذب (Pseudo crystal sheath)',l:'Pseudo crystal sheath',c:'crystals',x:35,y:45,s:'druse',d:'غمد بلوري كاذب يحيط بالألياف — العنصر المفتاحي الأول لعرق الحلاوة.',v:'عالية جدًا'},
+  {n:'وعاء خشبي منقّر حدّي',l:'Bordered pitted xylem vessel',c:'vessels',x:65,y:55,s:'vessel-pitted',d:'وعاء خشبي منقّر بحدود — العنصر المفتاحي الثاني لعرق الحلاوة.',v:'عالية جدًا'}]},
+{id:'rhubarb',name:'راوند',latin:'Rheum palmatum L.',family:'الفصيلة البطباطية (Polygonaceae)',part:'الجذور والريزومات',kind:'root',prep:'مسحوق الجذور',stain:'صبغة: أخضر سريع + سافرونين',best:55,real:'assets/real/rhubarb.jpg',realCap:'صورة حقيقية: الراوند — عنقود ضخم من أكسالات الكالسيوم + وعاء شبكي.',rh:[{n:'عنقود ضخم من أكسالات الكالسيوم',x:45,y:40},{n:'وعاء خشبي شبكي',x:65,y:60}],constituents:'Anthraquinone 3–5% (Rhein, Emodin, Aloe-emodin) · Flavonoids · Tannin',uses:'مسهل (Purgative) — لا يستخدم في الإمساك المزمن · منبه مر · قابض',
+ elements:[
+  {n:'عنقود ضخم من أكسالات الكالسيوم',l:'Giant CaOx cluster',c:'crystals',x:45,y:40,s:'rosette',d:'عنقود ضخم من بلورات أكسالات الكالسيوم — العنصر المفتاحي الأول للراوند.',v:'عالية جدًا'},
+  {n:'وعاء خشبي شبكي',l:'Reticulate xylem vessel',c:'vessels',x:65,y:60,s:'vessel-pitted',d:'وعاء خشبي شبكي التسميك — العنصر المفتاحي الثاني للراوند.',v:'عالية جدًا'}]},
+{id:'anise',name:'يانسون',latin:'Pimpinella anisum L.',family:'الفصيلة الخيمية (Apiaceae)',part:'الثمار',kind:'fruit',prep:'مسحوق الثمار',stain:'صبغة: سودان III للزيوت',best:50,real:'assets/real/anise.jpg',realCap:'صورة حقيقية: اليانسون — قنوات زيتية متفرعة (Branched vittae).',rh:[{n:'قنوات زيتية متفرعة (Branched vittae)',x:50,y:45}],constituents:'Volatile oil (Anethole 80–95%) · Flavonoids · Triterpene',uses:'طارد غازات · مضاد تشنج · هضم · سعال',
+ elements:[
+  {n:'قنوات زيتية متفرعة (Branched vittae)',l:'Branched vittae',c:'secretions',x:50,y:45,s:'oil',d:'قنوات زيتية متفرعة في ثمرة اليانسون — العنصر المفتاحي المميز.',v:'عالية جدًا'},
+  {n:'خلايا قشرية للثمرة',l:'Fruit coat cells',c:'epidermis',x:35,y:70,s:'epidermis',d:'خلايا قشرة الثمرة حول القنوات الزيتية.',v:'متوسطة'}]}
 ];
 const ALL_ELEMENTS=SAMPLES.flatMap(s=>s.elements.map(e=>({...e,sampleId:s.id,sampleName:s.name})));
 const totalElements=ALL_ELEMENTS.length;
@@ -681,14 +678,28 @@ $('nextQuizBtn').addEventListener('click',newQuestion);
 
 /* ============ REAL PHOTOS ============ */
 const REAL_GALLERY=[
- {src:'assets/real/senna-real.jpg',title:'سنامكي — قطاع عرضي',sub:'T.S. وريقة · pp/sp/vb/cr'},
- {src:'assets/real/senna-real-2.png',title:'سنامكي — بشرة وثغور وشعيرات',sub:'منظر سطحي + قطاع · tr/st/ani'},
- {src:'assets/real/datura-real.png',title:'داتورة — ثغور شاذة',sub:'منظر سطحي للبشرة · A/B/C'},
- {src:'assets/real/datura-real-2.jpg',title:'داتورة — بشرة وثغور',sub:'منظر سطحي · ثغور وجدر متعرجة'},
- {src:'assets/real/digitalis-real.jpg',title:'ديجيتاليس — شعيرات',sub:'قطاع عرضي · شعيرات متعددة الخلايا'},
- {src:'assets/real/ginger-real.jpg',title:'زنجبيل — أنسجة الريزوم',sub:'sg نشا · xv أوعية · og غدة زيتية'},
- {src:'assets/real/clove-real.jpg',title:'قرنفل — مسحوق (صورة معملك)',sub:'قطعة بشرة كبيرة · من ميكروسكوب الجامعة'},
- {src:'assets/real/turmeric-real.jpg',title:'كركم — حبيبات نشا',sub:'مسحوق · نشا ضخم غير منتظم'}
+ {src:'assets/real/senna.jpg',title:'سنامكي — غمد بلوري وشعيرة',sub:'True crystal sheath + warty hair'},
+ {src:'assets/real/senna-lab.jpg',title:'سنامكي — صورة معمل',sub:'مسحوق الأوراق تحت الميكروسكوب'},
+ {src:'assets/real/rosemary.jpg',title:'إكليل الجبل — شعيرة شمعدانية',sub:'Candelabra trichome'},
+ {src:'assets/real/rosemary-lab.jpg',title:'إكليل الجبل — صورة معمل',sub:'مسحوق الأوراق'},
+ {src:'assets/real/guajava.jpg',title:'جوافة — شعيرة أحادية الخلية',sub:'Unicellular trichome'},
+ {src:'assets/real/guajava-lab.jpg',title:'جوافة — صورة معمل',sub:'مجال دائري · مسحوق الأوراق'},
+ {src:'assets/real/thyme.jpg',title:'زعتر — شعيرة شفوية ومنحنية',sub:'Labiaceous + bent trichome'},
+ {src:'assets/real/thyme-lab.jpg',title:'زعتر — صورة معمل',sub:'مسحوق الأعشاب'},
+ {src:'assets/real/linseed.jpg',title:'كتان — طبقة صباغية',sub:'Pigment layer'},
+ {src:'assets/real/linseed-lab.jpg',title:'كتان — صورة معمل',sub:'مسحوق البذور'},
+ {src:'assets/real/fenugreek.jpg',title:'حلبة — خلايا عمادية قاعدية',sub:'Palisade cells (basal view)'},
+ {src:'assets/real/fenugreek-lab.jpg',title:'حلبة — صورة معمل',sub:'مسحوق البذور'},
+ {src:'assets/real/chamomile.jpg',title:'بابونج — لقاح ووصمة حليمية',sub:'Pollen + papillose stigma'},
+ {src:'assets/real/chamomile-lab.jpg',title:'بابونج — صورة معمل',sub:'مسحوق الزهور'},
+ {src:'assets/real/ginger.jpg',title:'زنجبيل — نشا ستاميني',sub:'Staminaceous starch granules'},
+ {src:'assets/real/ginger-lab.jpg',title:'زنجبيل — صورة معمل',sub:'مسحوق الريزوم'},
+ {src:'assets/real/liquorice.jpg',title:'عرق الحلاوة — غمد كاذب ووعاء منقّر',sub:'Pseudo sheath + bordered vessel'},
+ {src:'assets/real/liquorice-lab.jpg',title:'عرق الحلاوة — صورة معمل',sub:'مسحوق الجذور'},
+ {src:'assets/real/rhubarb.jpg',title:'راوند — عنقود ضخم ووعاء شبكي',sub:'Giant CaOx cluster + reticulate vessel'},
+ {src:'assets/real/rhubarb-lab.jpg',title:'راوند — صورة معمل',sub:'مسحوق الجذور'},
+ {src:'assets/real/anise.jpg',title:'يانسون — قنوات زيتية متفرعة',sub:'Branched vittae'},
+ {src:'assets/real/anise-lab.jpg',title:'يانسون — صورة معمل',sub:'مسحوق الثمار'}
 ];
 let realMode=true, galleryIdx=0;
 function renderRealHotspots(){
